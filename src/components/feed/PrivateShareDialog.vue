@@ -215,7 +215,7 @@ async function sendCard() {
   margin: 0;
   padding: 8px 12px;
   border-radius: var(--radius-card);
-  background: rgba(239, 68, 68, 0.08);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
   color: var(--danger);
   font-size: var(--font-size-sub);
   line-height: 1.45;

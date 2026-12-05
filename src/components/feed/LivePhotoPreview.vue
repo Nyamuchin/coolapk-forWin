@@ -486,9 +486,9 @@ watch(() => props.gifAutoPlay, enabled => {
 }
 
 .live-photo-preview.is-playing .live-badge {
-  background: rgba(16, 185, 129, 0.9);
+  background: color-mix(in srgb, var(--brand-primary) 90%, transparent);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--brand-primary) 45%, transparent);
 }
 
 .gif-error-placeholder {

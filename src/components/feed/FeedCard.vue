@@ -2393,7 +2393,7 @@ defineExpose({
 
 .quoted-author {
   font-weight: 600;
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
 }
 
 .quoted-message {
@@ -2408,7 +2408,7 @@ defineExpose({
 }
 
 .quoted-message :deep(a) {
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-weight: 500;
   text-decoration: none;
   padding: 0 2px;
@@ -2455,7 +2455,7 @@ defineExpose({
 
 .feed-target-chip:hover {
   background: var(--surface-hover, var(--background-secondary));
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: color-mix(in srgb, var(--brand-primary) 35%, transparent);
   transform: translateY(-1px);
 }
 
@@ -2495,8 +2495,8 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  color: var(--brand-primary);
   font-size: var(--font-size-micro);
   flex-shrink: 0;
 }
@@ -2539,7 +2539,7 @@ defineExpose({
 
 .feed-target-chip:hover .target-chip-arrow {
   transform: translateX(2px);
-  color: #10b981;
+  color: var(--brand-primary);
   opacity: 1;
 }
 
@@ -2577,11 +2577,11 @@ defineExpose({
 }
 
 .btn-floating-collapse:hover {
-  background: var(--brand-primary, #10b981);
-  border-color: var(--brand-primary, #10b981);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
   color: #ffffff;
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-primary) 35%, transparent);
 }
 
 .btn-floating-collapse:active {
@@ -2727,9 +2727,9 @@ defineExpose({
 }
 
 .history-diff-badge.is-diff {
-  background: var(--brand-soft, rgba(16, 185, 129, 0.12));
-  color: var(--brand-primary, #10b981);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: var(--brand-soft, color-mix(in srgb, var(--brand-primary) 12%, transparent));
+  color: var(--brand-primary);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 20%, transparent);
 }
 
 .history-diff-badge.is-same {
@@ -2751,10 +2751,10 @@ defineExpose({
 
 /* Diff 标签高亮样式：新增绿底+删除红底删除线 */
 .history-text :deep(.diff-tag-insert) {
-  background-color: var(--diff-insert-bg, rgba(16, 185, 129, 0.16));
-  color: var(--diff-insert-text, #059669);
+  background-color: var(--diff-insert-bg, color-mix(in srgb, var(--brand-primary) 16%, transparent));
+  color: var(--diff-insert-text, var(--brand-hover));
   text-decoration: none;
-  border-bottom: 1.5px solid var(--diff-insert-border, #10b981);
+  border-bottom: 1.5px solid var(--diff-insert-border, var(--brand-primary));
   padding: 1px 4px;
   margin: 0 1px;
   border-radius: var(--radius-xs);
@@ -2763,7 +2763,7 @@ defineExpose({
 }
 
 .history-text :deep(.diff-tag-delete) {
-  background-color: var(--diff-delete-bg, rgba(239, 68, 68, 0.14));
+  background-color: var(--diff-delete-bg, color-mix(in srgb, var(--danger) 14%, transparent));
   color: var(--diff-delete-text, #dc2626);
   text-decoration: line-through;
   opacity: 0.85;

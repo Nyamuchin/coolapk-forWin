@@ -285,12 +285,12 @@ defineExpose({ notifyShareSuccess });
 }
 
 .like-btn:hover {
-  color: #ef4444;
-  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 8%, transparent);
 }
 
 .like-btn.is-liked {
-  color: #ef4444;
+  color: var(--danger);
   font-weight: 600;
 }
 
@@ -299,13 +299,13 @@ defineExpose({ notifyShareSuccess });
 }
 
 .comment-btn:hover {
-  color: var(--brand-primary, #10b981);
-  background-color: rgba(16, 185, 129, 0.08);
+  color: var(--brand-primary);
+  background-color: color-mix(in srgb, var(--brand-primary) 8%, transparent);
 }
 
 .share-btn:hover {
-  color: #3b82f6;
-  background-color: rgba(59, 130, 246, 0.08);
+  color: var(--info);
+  background-color: color-mix(in srgb, var(--info) 8%, transparent);
 }
 
 .action-group {
@@ -338,12 +338,12 @@ defineExpose({ notifyShareSuccess });
 }
 
 .fav-btn:hover {
-  color: #f59e0b;
-  background-color: rgba(245, 158, 11, 0.08);
+  color: var(--warning);
+  background-color: color-mix(in srgb, var(--warning) 8%, transparent);
 }
 
 .fav-btn.is-fav {
-  color: #f59e0b;
+  color: var(--warning);
   font-weight: 600;
 }
 
@@ -424,8 +424,8 @@ defineExpose({ notifyShareSuccess });
 .official-detail-actions > .comment-btn { order: 1; }
 .official-detail-actions > .fav-btn { order: 3; }
 .official-detail-actions > .action-group:last-of-type { order: 4; }
-.official-detail-actions .is-liked { color: #ef4444; }
-.official-detail-actions .is-fav { color: #f59e0b; }
+.official-detail-actions .is-liked { color: var(--danger); }
+.official-detail-actions .is-fav { color: var(--warning); }
 :global([data-theme="dark"] .official-detail-actions) { --detail-glass-tint: color-mix(in srgb, var(--surface) 72%, transparent); --detail-glass-edge: #ffffff30; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .official-detail-actions::before, .official-detail-actions .official-write-comment { background: var(--surface); }

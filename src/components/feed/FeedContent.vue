@@ -224,8 +224,8 @@ watch(
   margin-right: 7px;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
-  color: var(--brand-primary, #10b981);
-  background: var(--brand-soft, rgba(16, 185, 129, 0.1));
+  color: var(--brand-primary);
+  background: var(--brand-soft, color-mix(in srgb, var(--brand-primary) 10%, transparent));
   font-size: var(--font-size-caption);
   font-weight: 600;
   line-height: 1.35;
@@ -261,7 +261,7 @@ watch(
 }
 
 .feed-body :deep(a) {
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-weight: 600;
   text-decoration: none;
   padding: 0 4px;
@@ -270,7 +270,7 @@ watch(
 }
 
 .feed-body :deep(a):hover {
-  background-color: var(--brand-soft, rgba(16, 185, 129, 0.12));
+  background-color: var(--brand-soft, color-mix(in srgb, var(--brand-primary) 12%, transparent));
   text-decoration: underline;
 }
 
@@ -282,25 +282,25 @@ watch(
 }
 
 .expand-btn {
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-size: var(--font-size-body);
   font-weight: 600;
   margin-top: 6px;
   padding: 3px 10px;
   border-radius: var(--radius-sm);
-  background: var(--brand-soft, rgba(16, 185, 129, 0.08));
+  background: var(--brand-soft, color-mix(in srgb, var(--brand-primary) 8%, transparent));
   border: none;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .expand-btn:hover {
-  background: rgba(16, 185, 129, 0.16);
+  background: color-mix(in srgb, var(--brand-primary) 16%, transparent);
 }
 
 .feed-body :deep(mark.search-highlight),
 .feed-body :deep(.search-highlight) {
-  background-color: rgba(245, 158, 11, 0.22);
+  background-color: color-mix(in srgb, var(--warning) 22%, transparent);
   color: #d97706;
   font-weight: 700;
   border-radius: var(--radius-xs);
@@ -310,7 +310,7 @@ watch(
 
 [data-theme='dark'] .feed-body :deep(mark.search-highlight),
 [data-theme='dark'] .feed-body :deep(.search-highlight) {
-  background-color: rgba(245, 158, 11, 0.35);
+  background-color: color-mix(in srgb, var(--warning) 35%, transparent);
   color: #fbbf24;
 }
 </style>

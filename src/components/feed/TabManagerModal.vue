@@ -604,8 +604,8 @@ useAndroidBackButton(() => props.visible, handleClose);
   width: 38px;
   height: 38px;
   border-radius: var(--radius-card);
-  background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  color: var(--brand-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -729,8 +729,8 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .edit-toggle-btn.is-active {
-  background: #10b981;
-  border-color: #10b981;
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
   color: #ffffff;
 }
 
@@ -788,12 +788,12 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .channel-tile.is-current {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.4);
+  background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  border-color: color-mix(in srgb, var(--brand-primary) 40%, transparent);
 }
 
 .channel-tile.is-current .tile-label {
-  color: #10b981;
+  color: var(--brand-primary);
   font-weight: 700;
 }
 
@@ -801,7 +801,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   position: absolute;
   top: -8px;
   left: 6px;
-  background: #10b981;
+  background: var(--brand-primary);
   color: #ffffff;
   font-size: 9px;
   font-weight: 600;
@@ -810,7 +810,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: flex;
   align-items: center;
   gap: 3px;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-primary) 30%, transparent);
 }
 
 .tile-content {
@@ -834,19 +834,19 @@ useAndroidBackButton(() => props.visible, handleClose);
 .channel-tile.is-editing {
   cursor: grab;
   border-style: dashed;
-  border-color: rgba(16, 185, 129, 0.5);
+  border-color: color-mix(in srgb, var(--brand-primary) 50%, transparent);
 }
 
 .channel-tile.is-editing:hover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.04);
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 4%, transparent);
 }
 
 /* 占位槽位样式（保持布局稳定） */
 .channel-tile.is-placeholder {
   opacity: 0.2;
-  border: 1.5px dashed #10b981;
-  background: rgba(16, 185, 129, 0.05);
+  border: 1.5px dashed var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 5%, transparent);
 }
 
 /* 绝对置顶悬浮镜像层（绝对精准跟随鼠标，零漂移） */
@@ -854,8 +854,8 @@ useAndroidBackButton(() => props.visible, handleClose);
   pointer-events: none;
   background: var(--surface, #ffffff);
   border-radius: var(--radius-card);
-  border: 1.5px solid #10b981;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(16, 185, 129, 0.4);
+  border: 1.5px solid var(--brand-primary);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25), 0 0 0 2px color-mix(in srgb, var(--brand-primary) 40%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -866,7 +866,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 .channel-floating-mirror .tile-label {
   font-size: var(--font-size-body);
   font-weight: 600;
-  color: #10b981;
+  color: var(--brand-primary);
 }
 
 .tile-edit-actions {
@@ -879,7 +879,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ef4444;
+  background: var(--danger);
   color: #ffffff;
   border: 1.5px solid var(--surface, #ffffff);
   display: flex;
@@ -887,7 +887,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   justify-content: center;
   font-size: var(--font-size-micro);
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--danger) 40%, transparent);
   transition: transform 0.15s ease;
 }
 
@@ -903,14 +903,14 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .is-hidden-tile:hover {
-  border-color: #10b981;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.04);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 4%, transparent);
 }
 
 .add-icon {
   font-size: var(--font-size-micro);
-  color: #10b981;
+  color: var(--brand-primary);
 }
 
 /* 底栏 */
@@ -947,14 +947,14 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .primary-btn {
-  background: #10b981;
+  background: var(--brand-primary);
   border: none;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-primary) 25%, transparent);
 }
 
 .primary-btn:hover {
-  background: #059669;
+  background: var(--brand-hover);
 }
 
 @keyframes fadeIn {

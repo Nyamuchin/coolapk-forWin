@@ -932,7 +932,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .star-rating-stars .active {
-  color: #f59e0b;
+  color: var(--warning);
 }
 
 .score-text {
@@ -973,7 +973,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .sub-stars .active {
-  color: #f59e0b;
+  color: var(--warning);
 }
 
 .sub-score {
@@ -990,9 +990,9 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   align-self: flex-end;
   margin-top: -4px;
   padding: 2px 7px;
-  border: 1px solid color-mix(in srgb, var(--danger, #ef4444) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
   border-radius: var(--radius-pill);
-  color: var(--danger, #ef4444);
+  color: var(--danger);
   font-size: var(--font-size-micro);
 }
 
@@ -1020,7 +1020,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 
 .rating-comment-label {
   flex: 0 0 auto;
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-size: var(--font-size-caption);
   font-weight: 700;
   line-height: 1.8;
@@ -1032,7 +1032,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .rating-comment-text :deep(a) {
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
 }
 
 .target-device-card {
@@ -1142,11 +1142,11 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .btn-floating-collapse:hover {
-  background: var(--brand-primary, #10b981);
-  border-color: var(--brand-primary, #10b981);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
   color: #ffffff;
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-primary) 35%, transparent);
 }
 
 .btn-floating-collapse:active {

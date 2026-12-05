@@ -330,7 +330,7 @@ function normalizeTimestamp(value: number | string): number | null {
   align-items: center;
   gap: 6px;
   padding: 0 2px;
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-size: var(--font-size-title-sm);
   font-weight: 600;
   line-height: 1.4;
@@ -346,11 +346,11 @@ function normalizeTimestamp(value: number | string): number | null {
   align-items: center;
   gap: 3px;
   font-size: var(--font-size-caption);
-  color: #f59e0b;
-  background: rgba(245, 158, 11, 0.12);
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
   padding: 1px 7px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent);
   line-height: 1.2;
 }
 
@@ -364,9 +364,9 @@ function normalizeTimestamp(value: number | string): number | null {
   padding: 1px 7px;
   border-radius: var(--radius-sm);
   color: #ffffff;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-hover) 100%);
   line-height: 1.2;
-  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--brand-primary) 25%, transparent);
   font-style: italic;
 }
 
@@ -414,10 +414,10 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .source-tag {
-  color: var(--brand-primary, #10b981);
+  color: var(--brand-primary);
   font-size: var(--font-size-caption);
   font-weight: 500;
-  background-color: var(--brand-soft, rgba(16, 185, 129, 0.1));
+  background-color: var(--brand-soft, color-mix(in srgb, var(--brand-primary) 10%, transparent));
   padding: 1px 8px;
   border-radius: var(--radius-sm);
   display: inline-flex;
@@ -435,7 +435,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .source-tag.clickable:hover {
-  background-color: rgba(16, 185, 129, 0.2);
+  background-color: color-mix(in srgb, var(--brand-primary) 20%, transparent);
   transform: translateY(-1px);
 }
 
@@ -460,13 +460,13 @@ function normalizeTimestamp(value: number | string): number | null {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
   color: #ffffff;
   padding: 3px 10px;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-caption);
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--danger) 30%, transparent);
   font-style: italic;
   letter-spacing: 0.5px;
 }
