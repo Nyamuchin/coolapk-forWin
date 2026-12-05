@@ -22,13 +22,21 @@
       </div>
     </div>
 
-    <div class="top-bar-center" data-tauri-drag-region="false">
+    <div class="top-bar-left" data-tauri-drag-region="false">
       <PageNavigation />
+    </div>
+
+    <div class="top-bar-center" data-tauri-drag-region="false">
       <button type="button" class="search-input-wrapper" data-overlay-trigger="search" aria-label="搜索应用、动态、用户、话题" @click="openSearchFromTrigger">
         <SidebarNavIcon name="search" class="search-icon" />
         <span class="placeholder-text">搜索应用、动态、用户、话题</span>
         <kbd v-if="showShortcutHints" class="shortcut-kbd">{{ formatShortcut('Ctrl+K') }}</kbd>
       </button>
+    </div>
+
+    <div class="titlebar-drag-spacer" data-tauri-drag-region></div>
+
+    <div class="top-bar-right" data-tauri-drag-region="false">
       <AppIconButton
         :title="isDark ? '切换日间模式' : '切换夜间模式'"
         :aria-label="isDark ? '切换日间模式' : '切换夜间模式'"
@@ -38,9 +46,7 @@
       >
         <SidebarNavIcon :name="isDark ? 'sun' : 'moon'" />
       </AppIconButton>
-    </div>
 
-    <div class="top-bar-right" data-tauri-drag-region="false">
       <AppIconButton
         v-if="!authStore.isWebDemo"
         class="publish-action"
@@ -321,8 +327,6 @@
         </Teleport>
       </div>
     </div>
-
-    <div class="titlebar-drag-spacer" data-tauri-drag-region></div>
 
     <WindowControls
       v-if="showWindowControls"
@@ -1194,28 +1198,41 @@ function handleUserClick() {
   display: none;
 }
 
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: var(--space-2);
+}
+
+/* 搜索框相对整个窗口居中：左右两组宽度不等（右侧还带窗口按钮），
+   用 flex 均分会把搜索框推偏，这里用绝对定位锁定中心。 */
 .top-bar-center {
-  flex: 0 1 640px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(180px, 32vw, 460px);
   min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  overflow: hidden;
 }
 
 .top-bar.is-macos .top-bar-center {
-  flex-basis: 620px;
+  width: clamp(180px, 30vw, 440px);
 }
 
 .titlebar-drag-spacer {
   align-self: stretch;
-  flex: 1 1 40px;
+  flex: 1 1 auto;
   min-width: var(--space-2);
 }
 
 .search-input-wrapper {
-  flex: 1 1 260px;
-  min-width: 88px;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1543,7 +1560,7 @@ function handleUserClick() {
   }
 
   .top-bar-center {
-    flex-basis: 520px;
+    width: clamp(180px, 30vw, 380px);
   }
 
   .top-bar-right :deep(.app-button .icon-left) {
@@ -1556,8 +1573,11 @@ function handleUserClick() {
     display: none;
   }
 
+  .top-bar-center {
+    width: 120px;
+  }
+
   .search-input-wrapper {
-    flex-basis: 120px;
     justify-content: space-between;
     padding: 0 10px 0 12px;
   }
@@ -1584,8 +1604,12 @@ function handleUserClick() {
 }
 
 @media (max-width: 720px) {
+  .top-bar-center {
+    width: 36px;
+  }
+
   .search-input-wrapper {
-    flex: 0 0 36px;
+    width: 36px;
     min-width: 36px;
     padding: 0;
     justify-content: center;

@@ -79,9 +79,11 @@ describe('顶部导航按钮状态', () => {
   it('顶栏导航、搜索与右侧工具按钮均使用统一线性矢量图标', () => {
     const wrapper = mount(TopBar);
     try {
+      // 三段式：左侧前进后退刷新、中间只有搜索、右侧主题与工具按钮。
       expect(wrapper.get('button.search-input-wrapper').find('svg.sidebar-nav-icon').exists()).toBe(true);
-      expect(wrapper.findAll('.top-bar-center svg.sidebar-nav-icon').length).toBeGreaterThanOrEqual(6);
-      expect(wrapper.findAll('.top-bar-right > .app-icon-button svg.sidebar-nav-icon, .notification-wrapper > .app-icon-button svg.sidebar-nav-icon, .message-wrapper > .app-icon-button svg.sidebar-nav-icon')).toHaveLength(3);
+      expect(wrapper.findAll('.top-bar-left svg.sidebar-nav-icon').length).toBeGreaterThanOrEqual(3);
+      expect(wrapper.findAll('.top-bar-center svg.sidebar-nav-icon')).toHaveLength(1);
+      expect(wrapper.findAll('.top-bar-right > .app-icon-button svg.sidebar-nav-icon, .notification-wrapper > .app-icon-button svg.sidebar-nav-icon, .message-wrapper > .app-icon-button svg.sidebar-nav-icon')).toHaveLength(4);
       expect(wrapper.find('.top-bar-center .fas, .top-bar-right > .app-icon-button .fas').exists()).toBe(false);
     } finally { wrapper.unmount(); }
   });
