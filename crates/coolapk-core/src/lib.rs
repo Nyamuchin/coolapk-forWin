@@ -5,6 +5,7 @@
 
 pub mod auth;
 pub mod client;
+pub mod credential_store;
 pub mod http_session;
 pub mod network_proxy;
 mod native_device;

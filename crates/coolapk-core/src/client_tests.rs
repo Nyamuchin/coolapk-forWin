@@ -2176,8 +2176,10 @@ async fn test_login_cookie_dirty_input_sanitized() {
     assert!(stored.contains("SESSID=abc") && stored.contains("uid=10086"));
     // 落盘 JSON 账户库中的 cookie 字段必须是清洗后的安全形态
     let accounts_file: PathBuf = dir.join("accounts.json");
-    let root: serde_json::Value =
+    let mut root: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&accounts_file).unwrap()).unwrap();
+    // 磁盘上 cookie 是 DPAPI 密文，断言前先按运行时路径解开
+    crate::credential_store::unprotect_accounts_root(&mut root);
     let cookie = root["accounts"][0]["cookie"].as_str().unwrap_or("");
     assert!(
         !cookie.contains('\r') && !cookie.contains('\n'),

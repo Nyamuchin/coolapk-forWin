@@ -22,7 +22,6 @@ sha1 = "0.10"
 chrono = "0.4"
 log = "0.4"
 
-# 按平台选择 TLS 校验来源，规则与主 crate 保持一致。
-[target.'cfg(target_vendor = "apple")'.dependencies]
-rustls = { version = "0.23", default-features = false }
-rustls-platform-verifier = "0.7"
+# 登录凭据用 DPAPI 加密落盘（CryptProtectData），密钥由 Windows 按当前用户托管。
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }

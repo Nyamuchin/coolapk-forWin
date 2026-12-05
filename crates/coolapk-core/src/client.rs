@@ -1538,21 +1538,13 @@ fn image_source_url(value: &Value) -> Option<String> {
     None
 }
 
-/// 构造 HTTP 客户端：Apple 平台改用系统信任库校验 TLS 证书，
-/// 使 Rust 侧与 WKWebView 对系统根证书（含本机 MITM 代理、企业 CA）的信任决策一致。
-/// 其余平台保持 reqwest 默认的内置 Mozilla 根证书。
+/// 构造 HTTP 客户端：保持 reqwest 默认的内置 Mozilla 根证书。
 pub fn http_client_builder() -> reqwest::ClientBuilder {
     super::network_proxy::configure(base_http_client_builder())
 }
 
 pub fn base_http_client_builder() -> reqwest::ClientBuilder {
-    let builder = Client::builder();
-    #[cfg(target_vendor = "apple")]
-    let builder = match apple_platform_tls_config() {
-        Some(config) => builder.use_preconfigured_tls(config),
-        None => builder,
-    };
-    builder
+    Client::builder()
 }
 
 fn build_api_clients(profile: &DeviceProfile) -> Result<(Client, Client), String> {
@@ -1571,20 +1563,6 @@ fn build_api_clients(profile: &DeviceProfile) -> Result<(Client, Client), String
     let client = http_client_builder().default_headers(headers.clone()).build().map_err(|_| "创建酷安 HTTP 客户端失败".to_string())?;
     let redirect_client = http_client_builder().default_headers(headers).redirect(reqwest::redirect::Policy::none()).build().map_err(|_| "创建酷安重定向客户端失败".to_string())?;
     Ok((client, redirect_client))
-}
-
-/// Apple 平台经 Security.framework 校验证书；初始化失败时回退内置根证书，
-/// 避免客户端直接不可用（此时行为与旧版本一致）。
-#[cfg(target_vendor = "apple")]
-fn apple_platform_tls_config() -> Option<rustls::ClientConfig> {
-    use rustls_platform_verifier::ConfigVerifierExt;
-    match rustls::ClientConfig::with_platform_verifier() {
-        Ok(config) => Some(config),
-        Err(error) => {
-            log::warn!("tls.platform_verifier_unavailable reason={error}");
-            None
-        }
-    }
 }
 
 impl CoolapkClient {
@@ -1897,7 +1875,11 @@ impl CoolapkClient {
             return Ok(());
         }
         let path = self.accounts_file_path().ok_or("设备 ID 存储尚未初始化，请重启应用后重试")?;
-        let text = serde_json::to_string_pretty(root).map_err(|_| "无法保存设备 ID")?;
+        // root 来自 load_accounts_root（已解密），落盘前必须重新加密，否则设备 ID
+        // 这类小改动会把整个账户库变回明文。
+        let mut sealed = root.clone();
+        super::credential_store::protect_accounts_root(&mut sealed);
+        let text = serde_json::to_string_pretty(&sealed).map_err(|_| "无法保存设备 ID")?;
         let temporary = path.with_extension("device-id.tmp");
         std::fs::write(&temporary, text).map_err(|_| "无法保存设备 ID，请检查应用数据目录权限".to_string())?;
         std::fs::rename(&temporary, path).map_err(|_| "无法保存设备 ID，请检查应用数据目录权限".to_string())
@@ -2118,7 +2100,9 @@ impl CoolapkClient {
         let accounts_path = dir.as_ref().map(|d| d.join("accounts.json"));
         if let Some(ap) = accounts_path {
             if let Ok(content) = std::fs::read_to_string(&ap) {
-                if let Ok(root) = serde_json::from_str::<Value>(&content) {
+                if let Ok(mut root) = serde_json::from_str::<Value>(&content) {
+                    // 磁盘上是 DPAPI 密文，取用前先解开。
+                    super::credential_store::unprotect_accounts_root(&mut root);
                     if let Some(validation) = root.get("captchaValidation").and_then(Value::as_str).filter(|value| !value.trim().is_empty()) {
                         if let Ok(mut stored) = self.captcha_validation.write() {
                             *stored = Some(validation.to_string());
@@ -2174,10 +2158,11 @@ impl CoolapkClient {
                         "userAvatar": "",
                         "cookie": content,
                     });
-                    let root = json!({
+                    let mut root = json!({
                         "lastLoginUid": uid,
                         "accounts": [entry],
                     });
+                    super::credential_store::protect_accounts_root(&mut root);
                     if let Some(dir) = dir {
                         if let Ok(json_str) = serde_json::to_string_pretty(&root) {
                             let _ = std::fs::write(dir.join("accounts.json"), json_str);
@@ -2240,10 +2225,13 @@ impl CoolapkClient {
         let Some(path) = self.accounts_file_path() else {
             return json!({ "lastLoginUid": "", "accounts": [] });
         };
-        std::fs::read_to_string(&path)
+        let mut root = std::fs::read_to_string(&path)
             .ok()
             .and_then(|c| serde_json::from_str::<Value>(&c).ok())
-            .unwrap_or_else(|| json!({ "lastLoginUid": "", "accounts": [] }))
+            .unwrap_or_else(|| json!({ "lastLoginUid": "", "accounts": [] }));
+        // 磁盘上的 Cookie 是 DPAPI 密文，内存里统一使用明文副本。
+        super::credential_store::unprotect_accounts_root(&mut root);
+        root
     }
 
     fn save_accounts_root(&self, root: &Value) {
@@ -2253,7 +2241,10 @@ impl CoolapkClient {
             return;
         }
         if let Some(path) = self.accounts_file_path() {
-            if let Ok(json) = serde_json::to_string_pretty(root) {
+            // 写盘前把全部凭据加密，磁盘上不出现明文 Cookie。
+            let mut sealed = root.clone();
+            super::credential_store::protect_accounts_root(&mut sealed);
+            if let Ok(json) = serde_json::to_string_pretty(&sealed) {
                 let _ = std::fs::write(&path, json);
             }
         }
