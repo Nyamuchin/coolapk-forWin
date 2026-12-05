@@ -64,7 +64,7 @@
       <LoadingState text="正在加载话题概况..." />
     </div>
 
-    <div v-if="!isRatingView && (topicTabs.length > 1 || isDiscussionTab(activeTopicTab))" class="topic-sticky-controls" :inert="readingNavigationHidden || undefined" :aria-hidden="readingNavigationHidden || undefined">
+    <div v-if="!isRatingView && (topicTabs.length > 1 || isDiscussionTab(activeTopicTab))" ref="stickyControlsRef" class="topic-sticky-controls" :class="{ 'is-docked': shy.collapsed.value }" :inert="readingNavigationHidden || undefined" :aria-hidden="readingNavigationHidden || undefined">
       <!-- APK 话题页由 tabList 下发栏目，展示方式与设备页 Tab 保持一致。 -->
       <div v-if="topicTabs.length > 1" class="topic-sub-tabs custom-scrollbar">
         <button
@@ -158,6 +158,7 @@ import { useAppStore } from '../stores/app';
 import { useAuthStore } from '../stores/auth';
 import { useSettingsStore } from '../stores/settings';
 import { useMobileLayout } from '../composables/useOfficialMobileFeedDetail';
+import { useShyHeader } from '../composables/useShyHeader';
 import type { TopicPublishContext } from '../types/publish';
 import FeedCard from '../components/feed/FeedCard.vue';
 import DiscoveryEntityCard from '../components/discovery/DiscoveryEntityCard.vue';
@@ -816,6 +817,9 @@ watch(() => settingsStore.settings.topicDiscussionDefaultSortMode, (sortMode) =>
 });
 
 const pageContainerRef = ref<HTMLElement | null>(null);
+const stickyControlsRef = ref<HTMLElement | null>(null);
+// 话题页的大封面滚走后，栏目条自己吸顶并换成玻璃底；阈值按栏目条相对滚动容器的位置算。
+const shy = useShyHeader({ scrollContainer: pageContainerRef, dock: stickyControlsRef });
 let savedScrollTop = 0;
 
 function handleScroll(e: Event) {
@@ -1131,7 +1135,7 @@ async function refreshMobilePage() { page.value = 1; noMore.value = false; await
 /* 2. Sub-Tabs 分类栏 */
 .topic-sticky-controls {
   /* 整块工具栏共用一个玻璃表面，内部间隙也经过模糊，不让正文从缝隙直接透出。 */
-  --topic-glass-tint: color-mix(in srgb, var(--surface) 45%, transparent);
+  --topic-glass-tint: color-mix(in srgb, var(--surface) 62%, transparent);
   --topic-glass-edge: rgba(255, 255, 255, .65);
   position: sticky;
   /* 吸顶位置抵消滚动容器的顶部内边距，避免与上方标题栏之间露出正文。 */
@@ -1141,8 +1145,15 @@ async function refreshMobilePage() { page.value = 1; noMore.value = false; await
   flex-direction: column;
   gap: 0;
   padding: 0 12px 8px;
-  background: var(--topic-glass-tint);
+  /* 未吸顶时不透光：栏目条还在封面下方，透出大图会显得脏。 */
+  background: var(--surface);
   border-radius: 0 0 16px 16px;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+/* 吸顶后才启用玻璃底，与 Windows 11 的 Mica 观感一致。 */
+.topic-sticky-controls.is-docked {
+  background: var(--topic-glass-tint);
   box-shadow: 0 6px 18px #0000000a, inset 0 -1px 0 var(--topic-glass-edge);
   -webkit-backdrop-filter: blur(24px) saturate(165%);
   backdrop-filter: blur(24px) saturate(165%);

@@ -191,7 +191,9 @@ const defaultSettings: AppSettings = {
   homeSidebarRankPeriod: 'day',
   showHomeHotTopics: true,
   autoHideMobileNavigation: true,
-  headerGlass: false,
+  // Windows 版默认开启：WebView2 的 backdrop-filter 走 DWM 合成，开销远低于移动端，
+  // 而 Fluent / Mica 观感正是这个客户端要找的东西。关掉时各导航条退回实色。
+  headerGlass: true,
   defaultHomeTab: 'digest',
   liveTileEnabled: false,
   liveTileSource: 'index_v8',
