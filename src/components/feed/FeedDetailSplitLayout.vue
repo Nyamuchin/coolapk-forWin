@@ -78,6 +78,11 @@ onUnmounted(() => { stopObserving?.(); });
   display: flex;
   height: 100%;
   min-width: 0;
+  /* 2560 宽窗口下左栏 420 + 右栏 1982 会把两栏拉成两个孤岛，中间留下 1000px 空白。
+     给整个分栏一个可读上限并居中：左栏 420 + 分隔 8 + 右栏 972 = 1400，
+     右栏内部再用 padding 把评论收进 900px 列。窗口更窄时不生效。 */
+  max-width: 1400px;
+  margin-inline: auto;
 }
 
 .feed-detail-split-left {

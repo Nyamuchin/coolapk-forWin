@@ -306,7 +306,10 @@ onMounted(() => {
   min-height: 0;
   overflow-y: auto;
   box-sizing: border-box;
-  padding: 0 16px 24px;
+  /* 右栏会随窗口一起变宽，2560 下评论行长会到 1900px 以上。
+     用 max() 让内边距在宽窗口下自动撑开，把内容收在 900px 的可读列里并居中；
+     窄窗口下仍是固定的 16px，不会挤压评论。 */
+  padding: 0 max(16px, calc((100% - 900px) / 2)) 24px;
   background: var(--surface);
   border-left: 1px solid var(--border-light);
 }
