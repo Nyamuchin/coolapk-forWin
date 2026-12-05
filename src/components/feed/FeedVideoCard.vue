@@ -187,7 +187,7 @@ function retryVideo() {
   margin: 6px 0 12px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: #111827;
 }
 
@@ -270,7 +270,7 @@ function retryVideo() {
   right: 10px;
   bottom: 10px;
   padding: 2px 7px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: #fff;
   background: rgba(0, 0, 0, 0.68);
   font-size: 12px;
@@ -282,7 +282,7 @@ function retryVideo() {
   right: 10px;
   bottom: 10px;
   padding: 2px 7px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: #fff;
   background: rgba(127, 29, 29, 0.82);
   font-size: 12px;

@@ -311,7 +311,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .username {
-  font-size: 15px;
+  font-size: var(--font-size-title-sm);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;
@@ -331,7 +331,7 @@ function normalizeTimestamp(value: number | string): number | null {
   gap: 6px;
   padding: 0 2px;
   color: var(--brand-primary, #10b981);
-  font-size: 15px;
+  font-size: var(--font-size-title-sm);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -349,7 +349,7 @@ function normalizeTimestamp(value: number | string): number | null {
   color: #f59e0b;
   background: rgba(245, 158, 11, 0.12);
   padding: 1px 7px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(245, 158, 11, 0.2);
   line-height: 1.2;
 }
@@ -362,7 +362,7 @@ function normalizeTimestamp(value: number | string): number | null {
   font-size: 11px;
   font-weight: 800;
   padding: 1px 7px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: #ffffff;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   line-height: 1.2;
@@ -419,7 +419,7 @@ function normalizeTimestamp(value: number | string): number | null {
   font-weight: 500;
   background-color: var(--brand-soft, rgba(16, 185, 129, 0.1));
   padding: 1px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -447,7 +447,7 @@ function normalizeTimestamp(value: number | string): number | null {
   color: var(--text-secondary);
   font-size: 12px;
   padding: 1px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
 
@@ -463,7 +463,7 @@ function normalizeTimestamp(value: number | string): number | null {
   background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
   color: #ffffff;
   padding: 3px 10px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 800;
   box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
@@ -484,7 +484,7 @@ function normalizeTimestamp(value: number | string): number | null {
   color: var(--text-secondary);
   font-size: 12px;
   padding: 1px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
 

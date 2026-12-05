@@ -181,7 +181,7 @@ function openViewer(index: number, event?: MouseEvent) {
   width: 100%;
   height: auto;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .count-1 .grid-item.is-long-image {
@@ -239,7 +239,7 @@ function openViewer(index: number, event?: MouseEvent) {
 }
 
 .feed-image-grid.variant-comment .grid-item {
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 
@@ -261,7 +261,7 @@ function openViewer(index: number, event?: MouseEvent) {
 
 .feed-image-grid.variant-comment.count-1 :deep(.live-photo-preview.is-single .grid-img img) {
   max-height: 160px;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
 }
 
 .feed-image-grid.variant-comment.count-1 :deep(.live-photo-preview.is-single.is-long .grid-img img) {
@@ -277,7 +277,7 @@ function openViewer(index: number, event?: MouseEvent) {
 .grid-item {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   isolation: isolate;
   /* 宫格保持正常布局；整张卡片统一回收离屏内容，避免嵌套跳过绘制引起滚动补偿。 */
@@ -301,7 +301,7 @@ function openViewer(index: number, event?: MouseEvent) {
   font-size: 11px;
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.2);

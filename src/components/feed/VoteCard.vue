@@ -257,7 +257,7 @@ async function submitVote() {
   padding: 14px 16px;
   width: min(520px, 100%);
   border: 1px solid var(--border-light);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--background);
 }
 
@@ -333,7 +333,7 @@ async function submitVote() {
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   transition: border-color var(--duration-fast) var(--ease-default), background-color var(--duration-fast) var(--ease-default);
 }

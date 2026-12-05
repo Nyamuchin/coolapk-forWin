@@ -223,7 +223,7 @@ watch(
   gap: 4px;
   margin-right: 7px;
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--brand-primary, #10b981);
   background: var(--brand-soft, rgba(16, 185, 129, 0.1));
   font-size: 12px;
@@ -254,7 +254,7 @@ watch(
 
 .feed-body :deep(img):not(.coolapk-emoji) {
   max-width: 100%;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   margin: 8px 0;
   display: block;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -265,7 +265,7 @@ watch(
   font-weight: 600;
   text-decoration: none;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -287,7 +287,7 @@ watch(
   font-weight: 600;
   margin-top: 6px;
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--brand-soft, rgba(16, 185, 129, 0.08));
   border: none;
   cursor: pointer;
@@ -303,7 +303,7 @@ watch(
   background-color: rgba(245, 158, 11, 0.22);
   color: #d97706;
   font-weight: 700;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   padding: 1px 3px;
   margin: 0 1px;
 }
