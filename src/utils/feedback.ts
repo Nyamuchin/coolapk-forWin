@@ -1,6 +1,6 @@
 import { APP_VERSION } from '../constants/version';
 
-export const GITHUB_ISSUES_URL = 'https://github.com/coolapk-desktop/coolapk-desktop/issues';
+export const GITHUB_ISSUES_URL = 'https://github.com/Nyamuchin/coolapk-forWin/issues';
 
 export function createFeedbackIssueUrl(): string {
   const url = new URL(`${GITHUB_ISSUES_URL}/new`);

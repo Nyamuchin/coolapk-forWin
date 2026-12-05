@@ -2,11 +2,11 @@
 name = "coolapk_desktop"
 version = "1.50.0"
 description = "基于 Tauri 2、Vue 3 和 Rust 的非官方酷安 Windows 客户端"
-authors = ["coolapk-desktop"]
+authors = ["Nyamuchin"]
 edition = "2024"
 default-run = "coolapk_desktop"
 license = "MIT"
-repository = "https://github.com/coolapk-desktop/coolapk-desktop"
+repository = "https://github.com/Nyamuchin/coolapk-forWin"
 
 [lib]
 name = "coolapk_desktop_lib"

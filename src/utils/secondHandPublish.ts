@@ -1,4 +1,3 @@
-import { isTauri } from '@tauri-apps/api/core';
 import type { PublishSecondHand } from '../types/publish';
 
 export function emptySecondHand(): PublishSecondHand {
@@ -32,18 +31,8 @@ export function getSecondHandRecoveryConfigId(info: Record<string, unknown>): st
 
 export async function getSecondHandCoordinates(): Promise<{ latitude: number; longitude: number }> {
   const options = { enableHighAccuracy: false, maximumAge: 60_000, timeout: 12_000 };
-  if (isTauri() && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-    const geolocation = await import('@tauri-apps/plugin-geolocation');
-    let permission = await geolocation.checkPermissions();
-    if (permission.coarseLocation === 'prompt' || permission.coarseLocation === 'prompt-with-rationale') {
-      permission = await geolocation.requestPermissions(['coarseLocation']);
-    }
-    if (permission.coarseLocation !== 'granted' && permission.location !== 'granted') {
-      throw new Error('请允许应用访问大致位置，或选择按网络位置查找');
-    }
-    const position = await geolocation.getCurrentPosition(options);
-    return { latitude: position.coords.latitude, longitude: position.coords.longitude };
-  }
+  // Windows 版只跑在 WebView2 里：浏览器地理位置接口直接走系统的位置服务，
+  // 不再需要 Android / iOS 那套 Tauri 位置插件与运行时权限申请。
   if (!navigator.geolocation) throw new Error('当前环境无法获取设备位置，请选择按网络位置查找');
   const position = await new Promise<GeolocationPosition>((resolve, reject) => {
     navigator.geolocation.getCurrentPosition(resolve, reject, options);

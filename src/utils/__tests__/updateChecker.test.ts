@@ -255,13 +255,13 @@ describe('updateChecker', () => {
   });
 
   describe('GitHub 更新源', () => {
-    const repository = 'coolapk-desktop/coolapk-desktop';
+    const repository = 'Nyamuchin/coolapk-forWin';
     const releasesUrl = `https://api.github.com/repos/${repository}/releases`;
     const platform = { os: 'windows', arch: 'x86_64' } as const;
     const release = (version: string, arch = 'x64') => ({
       tag_name: `v${version}`, body: repository,
       html_url: `https://github.com/${repository}/releases/tag/v${version}`,
-      assets: [{ name: `coolapk-desktop_${version}_${arch}-setup.exe`, browser_download_url: `https://github.com/${repository}/releases/download/v${version}/coolapk-desktop_${version}_${arch}-setup.exe` }],
+      assets: [{ name: `酷安_${version}_${arch}-setup.exe`, browser_download_url: `https://github.com/${repository}/releases/download/v${version}/酷安_${version}_${arch}-setup.exe` }],
     });
     const response = (value: any, status = 200) => ({ ok: status === 200, status, json: async () => value }) as Response;
 

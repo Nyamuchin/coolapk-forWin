@@ -82,14 +82,14 @@
           <span class="row-label">项目主页</span>
           <span class="row-sub">GitHub 仓库 · 源码与 Release</span>
         </div>
-        <AppIconButton icon="fas fa-arrow-up-right-from-square" size="sm" title="打开项目主页" @click="open('https://github.com/coolapk-desktop/coolapk-desktop')" />
+        <AppIconButton icon="fas fa-arrow-up-right-from-square" size="sm" title="打开项目主页" @click="open('https://github.com/Nyamuchin/coolapk-forWin')" />
       </div>
       <div class="setting-row">
         <div class="row-info">
-          <span class="row-label">项目组织</span>
-          <span class="row-sub">coolapk-desktop · GitHub</span>
+          <span class="row-label">上游项目</span>
+          <span class="row-sub">coolapk-desktop · 跨平台版本（MIT）</span>
         </div>
-        <AppIconButton icon="fas fa-users" size="sm" title="打开项目组织主页" @click="open('https://github.com/coolapk-desktop')" />
+        <AppIconButton icon="fas fa-code-branch" size="sm" title="打开上游项目主页" @click="open('https://github.com/coolapk-desktop/coolapk-desktop')" />
       </div>
     </div>
 
@@ -104,7 +104,7 @@
       </div>
     </div>
 
-    <p class="copyright">© 2026 coolapk-desktop · MIT License</p>
+    <p class="copyright">© 2026 coolapk-forWin · MIT License</p>
   </div>
 </template>
 
@@ -147,7 +147,7 @@ function checkUpdate() {
 }
 
 onMounted(() => {
-  fetch('https://api.github.com/repos/coolapk-desktop/coolapk-desktop', {
+  fetch('https://api.github.com/repos/Nyamuchin/coolapk-forWin', {
     headers: { Accept: 'application/vnd.github.v3+json' },
   })
     .then((res) => (res.ok ? res.json() : null))

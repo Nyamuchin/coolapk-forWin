@@ -712,14 +712,14 @@ describe('设置页面交互', () => {
     await wrapper.get('.about-head button').trigger('click');
     expect(eventSpy).toHaveBeenCalled();
     await wrapper.find('[title="打开项目主页"]').trigger('click');
-    expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/coolapk-desktop/coolapk-desktop', 'system');
-    expect(wrapper.text()).toContain('coolapk-desktop · GitHub');
+    expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Nyamuchin/coolapk-forWin', 'system');
+    expect(wrapper.text()).toContain('coolapk-desktop · 跨平台版本（MIT）');
     mocks.openUrl.mockClear();
     const feedbackButton = wrapper.findAll('button').find(button => button.text().includes('提交反馈'))!;
     await feedbackButton.trigger('click');
     const [issueUrl, target] = mocks.openUrl.mock.calls[0]!;
     expect(target).toBe('system');
-    expect(new URL(String(issueUrl)).href).toContain('github.com/coolapk-desktop/coolapk-desktop/issues/new');
+    expect(new URL(String(issueUrl)).href).toContain('github.com/Nyamuchin/coolapk-forWin/issues/new');
     expect(new URL(String(issueUrl)).searchParams.get('body')).toContain(APP_VERSION);
     vi.unstubAllGlobals();
   });

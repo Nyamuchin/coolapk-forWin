@@ -3,7 +3,7 @@ import type { UpdateChannel } from '../types/settings';
 import { getPlatformInfo, type PlatformInfo } from './platform';
 
 export { APP_VERSION };
-const UPDATE_REPOSITORY = 'coolapk-desktop/coolapk-desktop';
+const UPDATE_REPOSITORY = 'Nyamuchin/coolapk-forWin';
 const RELEASES_URL = `https://api.github.com/repos/${UPDATE_REPOSITORY}/releases`;
 const RELEASE_PAGE_SIZE = 100;
 const RELEASE_LIST_URL = `${RELEASES_URL}?per_page=${RELEASE_PAGE_SIZE}`;
@@ -370,7 +370,8 @@ export async function checkLatestRelease(
 }
 
 export function versionFromAssetName(name: string) {
-  const desktopMatch = name.match(/^coolapk-desktop[_-](v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:_(?:x64|amd64|x86_64|arm64|aarch64)|-\d+\.(?:x86_64|aarch64))/i);
+  // 安装包名取自 productName（酷安_x.y.z_x64-setup.exe），同时兼容旧命名。
+  const desktopMatch = name.match(/^(?:酷安|coolapk-desktop|coolapk-forwin)[_-](v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:_(?:x64|amd64|x86_64|arm64|aarch64)|-\d+\.(?:x86_64|aarch64))/i);
   if (desktopMatch) return normalizeVersion(desktopMatch[1]) || undefined;
   const androidMatch = name.match(/^coolapk-(v?.+)-android-(?:arm64|aarch64)(?:-\d+-\d+)?\.apk$/i);
   if (androidMatch) return normalizeVersion(androidMatch[1]) || undefined;
