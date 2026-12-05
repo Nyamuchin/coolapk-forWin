@@ -10,7 +10,6 @@ import { resolveDesktopCommentsOnRight } from '../utils/desktopCommentsPreferenc
 import { normalizeSearchTabOrder } from '../utils/searchTabOrder';
 import { normalizeLightBackground, buildLightBackground } from '../utils/lightBackground';
 import { buildCustomThemeColors } from '../utils/themeColors';
-import { isLinuxDesktopRuntime, observeLinuxSystemTheme, type SystemTheme } from '../utils/linuxSystemTheme';
 import { isTouchMobilePlatform } from '../utils/platform';
 import { normalizeLikeNotificationMuteUntil } from '../utils/likeNotificationMute';
 import { showToast } from '../utils/toast';
@@ -482,7 +481,6 @@ function notifyPersistenceFailure() {
 export const useSettingsStore = defineStore('settings', () => {
   const settings = ref<AppSettings>(cloneDefaultSettings());
   const resolvedTheme = ref<'dark' | 'light'>('light');
-  const linuxSystemTheme = ref<SystemTheme>(null);
   const androidProfileBackground = ref(false);
   const androidSystemBarDimOwners = new Set<symbol>();
   let androidImageViewerBackground = false;
@@ -795,8 +793,7 @@ export const useSettingsStore = defineStore('settings', () => {
       windowTheme = 'light';
     } else {
       // Follow system
-      const prefersDark = linuxSystemTheme.value !== null ? linuxSystemTheme.value === 'dark'
-        : typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      const prefersDark = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-color-scheme: dark)').matches
         : false;
       if (prefersDark) {
@@ -804,8 +801,8 @@ export const useSettingsStore = defineStore('settings', () => {
       } else {
         root.removeAttribute('data-theme');
       }
-      // Linux setTheme(null) 可能把 GTK 重置为浅色，让原生窗口与最终页面主题一致。
-      windowTheme = isLinuxDesktopRuntime() ? (prefersDark ? 'dark' : 'light') : null;
+      // 传 null 让 Tauri 把窗口主题交回系统决定，材质由 Rust 侧再按系统深浅色施加。
+      windowTheme = null;
     }
     resolvedTheme.value = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     syncWindowTheme(windowTheme);
@@ -821,15 +818,6 @@ export const useSettingsStore = defineStore('settings', () => {
   };
   const stopSystemTheme = systemThemeMedia ? listenMediaQuery(systemThemeMedia, onSystemThemeChange) : undefined;
   onScopeDispose(() => stopSystemTheme?.());
-  if (isLinuxDesktopRuntime()) {
-    const stop = observeLinuxSystemTheme(theme => {
-      linuxSystemTheme.value = theme;
-      if (settings.value.theme !== 'system') return;
-      applyTheme('system');
-      applyAccent(settings.value.accentColor);
-    });
-    onScopeDispose(stop);
-  }
 
   function applyAccent(color: AccentColor) {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';

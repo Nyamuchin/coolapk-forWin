@@ -175,6 +175,27 @@ async function prepareWebImageRequests() {
   }
 }
 
+/**
+ * 让页面知道窗口当前有没有系统材质。
+ *
+ * 原生层在窗口创建时就决定了用 Mica 还是纯色兜底，WebView 自身底色也随之设成透明
+ * 或实色；但页面自己的 html/body 仍然是不透明底色，会把材质整个盖住。
+ * 这里把材质名写到根元素上，由 mica.css 用它切换到半透明色板。
+ */
+async function applyWindowBackdrop() {
+  if (!isTauri()) return;
+  try {
+    const backdrop = await invoke<string>('get_window_backdrop');
+    if (backdrop && backdrop !== 'solid') {
+      document.documentElement.dataset.backdrop = backdrop;
+    } else {
+      delete document.documentElement.dataset.backdrop;
+    }
+  } catch (error) {
+    logDiagnostic('warn', 'app', 'window_backdrop_unavailable', summarizeDiagnosticError(error));
+  }
+}
+
 async function bootstrap() {
   const webImageRequestsReady = prepareWebImageRequests();
   await androidIconStylesReady;
@@ -190,6 +211,7 @@ async function bootstrap() {
   app.mount('#app');
   // 设置文件在应用挂载前读取；缩放等依赖 #app 的外观设置需在挂载后再应用一次。
   settingsStore.applyAppearance();
+  await applyWindowBackdrop();
   await setupDeepLinkHandling();
   logDiagnostic('info', 'app', 'ready');
   const readyAt = Date.now();

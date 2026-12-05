@@ -8,7 +8,6 @@ pub mod download_manager;
 mod windows_tile;
 #[cfg(windows)]
 mod windows_appearance;
-mod system_theme;
 
 use coolapk::client::CoolapkClient;
 use coolapk::commands::{get_user_plugins, save_user_plugins, claim_user_plugin};
@@ -624,6 +623,19 @@ fn set_snap_button_rect(app: tauri::AppHandle, x: i32, y: i32, width: i32, heigh
     let _ = (app, x, y, width, height);
 }
 
+/// 回报本次运行实际生效的窗口材质，前端据此决定页面底色要不要透出。
+#[tauri::command]
+fn get_window_backdrop() -> String {
+    #[cfg(windows)]
+    {
+        windows_appearance::active_backdrop()
+    }
+    #[cfg(not(windows))]
+    {
+        "solid".to_string()
+    }
+}
+
 #[tauri::command]
 fn set_window_theme(app: tauri::AppHandle, theme: Option<String>) -> Result<(), String> {
     if let Some(w) = app.get_webview_window("main") {
@@ -636,7 +648,25 @@ fn set_window_theme(app: tauri::AppHandle, theme: Option<String>) -> Result<(), 
         // 无边框窗口没有系统标题栏，但系统绘制的边框、圆角与阴影仍跟随
         // `DWMWA_USE_IMMERSIVE_DARK_MODE`；不一起切换会留下一条浅色边。
         #[cfg(windows)]
-        windows_appearance::set_dark_titlebar(&w, theme.as_deref() == Some("dark"));
+        {
+            // theme 为 None 表示「跟随系统」，材质与底色也按系统当前深浅色来算，
+            // 直接当成浅色会让深色系统上留下一层浅色材质。
+            let dark = match theme.as_deref() {
+                Some("dark") => true,
+                Some("light") => false,
+                _ => windows_appearance::system_is_dark(),
+            };
+            windows_appearance::set_dark_titlebar(&w, dark);
+            // Mica 的着色跟随系统深浅色，切换主题后必须重新施加一次，
+            // 否则会停留在上一次的材质与底色上，和页面主题对不上。
+            let backdrop = windows_appearance::apply_backdrop(&w, dark);
+            let background = if backdrop == "mica" || backdrop == "mica-alt" {
+                tauri::window::Color(0, 0, 0, 0)
+            } else {
+                windows_appearance::window_background(dark)
+            };
+            let _ = w.set_background_color(Some(background));
+        }
     }
     Ok(())
 }
@@ -1143,16 +1173,19 @@ pub fn run() {
                 if let Some(window) = app.get_webview_window("main") {
                     // 启动时按启动状态文件里的主题预判，避免先白后黑。
                     let dark = startup_theme_is_dark(app.handle());
-                    // 材质不可用（Win10）或 WebView 尚未绘制时，先铺一层与主题一致的底色，
-                    // 否则会先闪一帧白。
-                    let _ = window.set_background_color(Some(windows_appearance::window_background(dark)));
                     let backdrop = windows_appearance::apply_backdrop(&window, dark);
+                    // 材质生效时 WebView 自身底色必须是全透明，否则 Mica 会被
+                    // WebView2 的默认不透明底色整片盖住；材质不可用时退回实色底色。
+                    let background = if backdrop == "mica" || backdrop == "mica-alt" {
+                        tauri::window::Color(0, 0, 0, 0)
+                    } else {
+                        windows_appearance::window_background(dark)
+                    };
+                    let _ = window.set_background_color(Some(background));
                     log::info!("窗口材质：{backdrop}");
                     windows_appearance::install_snap_hook(&window);
                 }
             }
-            #[cfg(target_os = "linux")]
-            system_theme::monitor(app.handle().clone());
             #[cfg(any(target_os = "windows", target_os = "linux"))]
             {
                 use tauri_plugin_deep_link::DeepLinkExt;
@@ -1648,8 +1681,8 @@ pub fn run() {
             set_close_to_tray,
             set_window_theme,
             set_snap_button_rect,
+            get_window_backdrop,
             set_window_background_color,
-            system_theme::get_linux_system_theme,
             set_android_system_bar_theme,
             get_android_safe_area,
             log_android_runtime_info,

@@ -49,7 +49,9 @@
   --sidebar-collapsed-width: 56px;
   --feed-max-width: 720px;
   --right-sidebar-width: 270px;
-  --app-titlebar-height: 56px;
+  /* Windows 自绘标题栏：44–48px 是 Fluent 应用（文件资源管理器、设置、终端）
+   * 的实际高度区间，56px 会显得过于厚重，也与下方内容区失去比例感。 */
+  --app-titlebar-height: 48px;
   --macos-traffic-light-safe-width: 86px;
   --topbar-height: var(--app-titlebar-height);
   --window-control-width: 36px;

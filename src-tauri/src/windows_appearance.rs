@@ -88,6 +88,17 @@ fn hwnd_of(window: &tauri::WebviewWindow) -> Option<HWND> {
     Some(HWND(hwnd.0))
 }
 
+/// 本次运行实际生效的材质名，供前端决定是否让底色透出。
+static ACTIVE_BACKDROP: Mutex<&'static str> = Mutex::new("solid");
+
+/// 读取启动时施加的材质结果。前端据此决定标题栏与侧栏是否半透明。
+pub fn active_backdrop() -> String {
+    ACTIVE_BACKDROP
+        .lock()
+        .map(|guard| guard.to_string())
+        .unwrap_or_else(|_| "solid".to_string())
+}
+
 /// 施加系统背景材质，返回实际生效的材质名，便于日志核对。
 pub fn apply_backdrop(window: &tauri::WebviewWindow, dark: bool) -> &'static str {
     let Some(hwnd) = hwnd_of(window) else { return "unavailable" };
@@ -143,6 +154,9 @@ pub fn apply_backdrop(window: &tauri::WebviewWindow, dark: bool) -> &'static str
         );
     }
     set_dark_titlebar_hwnd(hwnd, dark);
+    if let Ok(mut guard) = ACTIVE_BACKDROP.lock() {
+        *guard = applied;
+    }
     applied
 }
 

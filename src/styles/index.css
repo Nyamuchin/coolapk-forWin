@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './themes.css';
 @import './reset.css';
+@import './mica.css';
 @import './utilities.css';
 @import './touch.css';
 @import './pullRefresh.css';

@@ -40,3 +40,8 @@ raw_debug.json
 Thumbs.db
 desktop.ini
 coolapk_all_decompiled/
+
+# 本地调试产物（截图、构建日志）
+.shot-*.png
+.build-out.txt
+.build-err.txt
