@@ -1,7 +1,7 @@
 <template>
   <div v-pull-refresh="{ refresh: refreshMobilePage, disabled: mobileRefreshBusy }" ref="pageContainerRef" data-resource-scroll-root class="page-container custom-scrollbar" @scroll.passive="handlePageScroll">
     <div class="page-header">
-      <div class="notification-title-row">
+      <div ref="titleRowRef" class="notification-title-row" :class="{ 'is-docked': shy.collapsed.value }">
         <div class="notification-heading" :class="{ 'notification-tab-heading': !subNoteType }">
           <button type="button" class="header-action-btn" :aria-label="isNotificationRoot ? '返回' : '返回通知中心'" @click="goBack"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
           <h2 class="page-title">{{ currentTabTitle }}</h2>
@@ -227,6 +227,7 @@ import LoadingState from '../components/common/LoadingState.vue';
 import EmptyState from '../components/common/EmptyState.vue';
 import ErrorState from '../components/common/ErrorState.vue';
 import FeedCommentSection from '../components/feed/FeedCommentSection.vue';
+import { useShyHeader } from '../composables/useShyHeader';
 
 const router = useRouter();
 const route = useRoute();
@@ -532,6 +533,9 @@ function stopLikeMuteClock() {
 }
 
 const pageContainerRef = ref<HTMLElement | null>(null);
+const titleRowRef = ref<HTMLElement | null>(null);
+// 通知标题行本身一直贴在顶部，内容滚到它下面时才换成玻璃底，避免与正文硬碰硬。
+const shy = useShyHeader({ scrollContainer: pageContainerRef, dock: titleRowRef });
 
 /** 兼容旧入口，回复和两种 @ 均归入官方统一通知列表。 */
 function normalizeNotificationTab(value: unknown): string {
@@ -1265,6 +1269,28 @@ async function refreshMobilePage() { await refreshNotifications(); }
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+/* 内容滚到标题行下面之后才上玻璃底：通知列表很长，实色条会在长滚动里显得很硬。 */
+.notification-title-row.is-docked {
+  --notification-glass-tint: color-mix(in srgb, var(--surface) 62%, transparent);
+  background: var(--notification-glass-tint);
+  box-shadow: 0 6px 18px #0000000a, inset 0 -1px 0 color-mix(in srgb, var(--border) 70%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .notification-title-row.is-docked { background: var(--surface); }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .notification-title-row.is-docked {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .notification-heading, .notification-actions { display: flex; align-items: center; gap: 6px; }
 .notification-heading { min-height: 56px; }
