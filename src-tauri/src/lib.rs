@@ -8,6 +8,7 @@ pub mod download_manager;
 mod windows_tile;
 #[cfg(windows)]
 mod windows_appearance;
+mod data_migration;
 
 use coolapk::client::CoolapkClient;
 use coolapk::commands::{get_user_plugins, save_user_plugins, claim_user_plugin};
@@ -1042,6 +1043,9 @@ fn is_main_window_navigation_allowed(url: &tauri::Url) -> bool {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // 必须在任何插件读取配置文件之前完成迁移：包身份换成 com.coolapk.windows 之后，
+    // 旧版 com.coolapk.desktop 目录下的登录态、设置、收藏索引都要先搬过来。
+    let migration_report = data_migration::migrate_legacy_app_data();
     let context = tauri::generate_context!();
     #[cfg(desktop)]
     let context = {
@@ -1167,8 +1171,12 @@ pub fn run() {
         })
         .manage(state)
         .manage(agent_bridge::AgentBridgeRuntime::default())
-        .setup(|app| {
+        .setup(move |app| {
             diagnostics::begin_session(app.handle());
+            // 迁移在日志插件初始化之前就完成了，这里补记结果，让诊断日志能追溯。
+            if let Some(report) = migration_report {
+                log::info!("{report}");
+            }
             // 无边框窗口的 Mica 材质与 Snap Layouts 命中区都在这里挂载：
             // 材质要在窗口首次显示前设置，否则会先闪一帧纯色。
             #[cfg(windows)]
