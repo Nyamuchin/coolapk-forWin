@@ -1958,12 +1958,15 @@ async function refreshMobilePage() { await loadFeeds(true); }
   border-right: 1px solid var(--border);
   overflow: hidden;
 }
-
 .feed-toolbar-row {
   display: flex;
   align-items: stretch;
   flex: 0 0 auto;
   min-width: 0;
+  /* 栏目条与下方动态列共用同一条可读宽度，宽屏下才不会一个贴左边一个居中。 */
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
   background: var(--surface);
   border-bottom: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
@@ -1982,6 +1985,10 @@ async function refreshMobilePage() { await loadFeeds(true); }
   gap: 10px;
   min-height: 42px;
   padding: 0 16px;
+  /* 与栏目条、动态列对齐同一条可读宽度。 */
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
   background: var(--surface, #fff);
   border-bottom: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
@@ -2041,6 +2048,9 @@ async function refreshMobilePage() { await loadFeeds(true); }
   overflow-y: auto;
   touch-action: pan-y;
   background-color: var(--background-secondary);
+  /* 两侧对称预留滚动条宽度：滚动条只在右侧，若只留单侧会让居中内容整体左偏半个滚动条宽度，
+     与上方栏目条对不齐；双向预留后两侧留白相等，居中结果才和栏目条一致。 */
+  scrollbar-gutter: stable both-edges;
   /* 软键盘弹出时补出底部留白，否则评论框无法滚到键盘上方。 */
   padding-bottom: calc(var(--keyboard-inset, 0px) + var(--mobile-bottom-overlay-space, 0px));
 }
@@ -2054,6 +2064,11 @@ async function refreshMobilePage() { await loadFeeds(true); }
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* 快捷入口区与动态列同宽，避免宽屏下图标铺满而正文收窄。 */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
   background: var(--surface, #fff);
   border-bottom: 1px solid var(--border);
 }
@@ -2510,6 +2525,10 @@ async function refreshMobilePage() { await loadFeeds(true); }
   flex-direction: column;
   gap: 10px;
   padding: 10px 0;
+  /* 宽屏下动态卡片不再随窗口无限拉伸：超过可读宽度后居中，两侧留白交给容器背景。 */
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
 }
 
 .feed-list-padding :deep(.feed-card) {

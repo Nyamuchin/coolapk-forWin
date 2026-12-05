@@ -48,6 +48,10 @@
   --sidebar-width: 150px;
   --sidebar-collapsed-width: 56px;
   --feed-max-width: 720px;
+  /* 动态流单列的可读宽度上限。2560 宽的窗口下若不加限制，正文行长会到
+   * 2000px 以上，眼睛需要大幅横向扫视，阅读体验比手机还差。1080px 大致
+   * 对应 13 寸屏幕一行 60–70 个汉字，是桌面端长文列表的常用上限。 */
+  --feed-column-max-width: 1080px;
   --right-sidebar-width: 270px;
   /* Windows 自绘标题栏：44–48px 是 Fluent 应用（文件资源管理器、设置、终端）
    * 的实际高度区间，56px 会显得过于厚重，也与下方内容区失去比例感。 */

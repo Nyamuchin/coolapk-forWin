@@ -2443,6 +2443,10 @@ async function refreshMobilePage() { await fetchUserProfile(); await fetchTabFee
   display: flex;
   flex-direction: column;
   gap: 0;
+  /* 与首页一致：窗口拉宽后动态卡片保持可读宽度，居中留白而不是无限拉伸。 */
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
 }
 
 .feed-list :deep(.feed-card),

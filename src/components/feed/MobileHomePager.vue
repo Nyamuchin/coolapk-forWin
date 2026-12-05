@@ -295,7 +295,7 @@ onUnmounted(() => { unbind(); stopObservingResize?.(); });
 <style scoped>
 .mobile-home-pager { container-type: inline-size; display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--surface); }
 .home-main-column { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
-.home-toolbar { display: flex; flex: 0 0 auto; min-width: 0; }
+.home-toolbar { display: flex; flex: 0 0 auto; min-width: 0; /* 栏目条与下方动态列同宽居中，避免宽屏下两者左右错位。 */ width: 100%; max-width: var(--feed-column-max-width, 1080px); margin-inline: auto; }
 .home-toolbar :deep(.feed-tabs-wrapper) { flex: 1; min-width: 0; }
 .desktop-home-pager .home-main-column { border-right: 1px solid var(--border); }
 .pager-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; }

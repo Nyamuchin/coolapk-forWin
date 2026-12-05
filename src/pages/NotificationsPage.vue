@@ -1407,7 +1407,14 @@ async function refreshMobilePage() { await refreshNotifications(); }
 .quick-nav-badge, .notify-unread-badge { display: inline-grid; place-items: center; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: 999px; background: #f44336; color: #fff; font-size: 11px; line-height: 1; }
 .quick-nav-badge { position: absolute; top: -8px; left: calc(50% + 19px); min-width: 17px; height: 17px; font-size: 12px; }
 
-.content-wrapper { min-height: 200px; padding-bottom: var(--space-5); }
+.content-wrapper {
+  min-height: 200px;
+  padding-bottom: var(--space-5);
+  /* 与首页、话题页一致：宽屏下通知卡片保持可读宽度，两侧留白而不是拉满整行。 */
+  width: 100%;
+  max-width: var(--feed-column-max-width, 1080px);
+  margin-inline: auto;
+}
 
 .loading-wrapper, .empty-wrapper {
   padding: var(--space-8) 0;
