@@ -1,5 +1,5 @@
 <template>
-  <div v-pull-refresh="{ refresh: refreshMobilePage, disabled: mobileRefreshBusy }" data-resource-scroll-root class="user-page-wrapper custom-scrollbar" @scroll.passive="handleUserPageScroll">
+  <div v-pull-refresh="{ refresh: refreshMobilePage, disabled: mobileRefreshBusy }" ref="pageScrollRef" data-resource-scroll-root class="user-page-wrapper custom-scrollbar" @scroll.passive="handleUserPageScroll">
     <!-- 全屏加载阻断 -->
     <div v-if="loadingProfile && !profile" class="loading-wrapper-full">
       <LoadingState text="正在获取酷友个人主页..." />
@@ -15,7 +15,7 @@
     <template v-else>
       <div class="app-style-user-card">
         <!-- 极高大图背景 + 沉浸式透明遮罩 -->
-        <div class="banner-cover-area">
+        <div ref="bannerRef" class="banner-cover-area">
           <AppImage v-if="profile.cover" :src="profile.cover" image-class="banner-cover-img" />
           <div class="banner-cover-placeholder" v-else></div>
           <div class="banner-cover-gradient"></div>
@@ -162,20 +162,20 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- App 官方全系 Tab 栏 -->
-        <div class="app-tab-navigation">
-          <div ref="tabScrollContainer" class="tab-scroll-container">
-            <button 
-              v-for="tab in tabs" 
-              :key="tab.key"
-              :class="['app-tab-item', { 'active': activeTab === tab.key }]"
-              @click="activeTab = tab.key"
-            >
-              <span class="tab-text">{{ tab.label }}</span>
-              <span v-if="activeTab === tab.key" class="tab-indicator"></span>
-            </button>
-          </div>
+      <!-- App 官方全系 Tab 栏；封面滚出视口后自己吸顶，并换成玻璃底色。 -->
+      <div ref="tabNavRef" class="app-tab-navigation" :class="{ 'is-docked': shy.collapsed.value }">
+        <div ref="tabScrollContainer" class="tab-scroll-container">
+          <button
+            v-for="tab in tabs"
+            :key="tab.key"
+            :class="['app-tab-item', { 'active': activeTab === tab.key }]"
+            @click="activeTab = tab.key"
+          >
+            <span class="tab-text">{{ tab.label }}</span>
+            <span v-if="activeTab === tab.key" class="tab-indicator"></span>
+          </button>
         </div>
       </div>
 
@@ -584,6 +584,7 @@ import AppCommentHistoryRow from '../components/app/AppCommentHistoryRow.vue';
 import { normalizeApkCommentHistory, type ApkCommentHistoryItem } from '../utils/apkCommentHistory';
 import { getCachedUserProfileSync } from '../utils/userProfilePreloader';
 import { usePageTabTitle } from '../composables/usePageTabTitle';
+import { useShyHeader } from '../composables/useShyHeader';
 import { isTouchMobilePlatform } from '../utils/platform';
 
 const route = useRoute();
@@ -640,6 +641,11 @@ const homeTabCardRows = computed<any[]>(() => (
 ));
 const activeTab = ref('home');
 const tabScrollContainer = ref<HTMLElement | null>(null);
+// 沉浸式大区滚走后由 Tab 栏自己吸顶，滚动容器就是这个页面根节点。
+const pageScrollRef = ref<HTMLElement | null>(null);
+const bannerRef = ref<HTMLElement | null>(null);
+const tabNavRef = ref<HTMLElement | null>(null);
+const shy = useShyHeader({ scrollContainer: pageScrollRef, hero: bannerRef, dock: tabNavRef });
 
 // APK 的 Tab 标题和顺序来自客户端资源；真正的主页卡片和列表内容仍由接口返回。
 // “赞过”是“我的赞”入口，不属于他人公开主页，因此只在自己的主页显示。
@@ -1975,6 +1981,30 @@ async function refreshMobilePage() { await fetchUserProfile(); await fetchTabFee
 .app-tab-navigation {
   border-top: 1px solid var(--border);
   padding: 0 16px;
+  /* 封面滚出视口后自己吸顶：不再依赖卡片容器，卡片的高度变化也影响不到它。 */
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background-color: var(--surface);
+  transition: background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.app-tab-navigation.is-docked {
+  /* 与话题页工具栏同一套玻璃观感：材质透出、正文不透出。 */
+  --tab-glass-tint: color-mix(in srgb, var(--surface) 62%, transparent);
+  background-color: var(--tab-glass-tint);
+  border-top-color: transparent;
+  box-shadow: 0 6px 18px #0000000a, inset 0 -1px 0 color-mix(in srgb, var(--border) 70%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-tab-navigation.is-docked { background-color: var(--surface); }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .app-tab-navigation.is-docked { background-color: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 .tab-scroll-container {
