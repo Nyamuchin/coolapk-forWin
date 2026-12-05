@@ -163,6 +163,20 @@ describe('移动首页一体滑动', () => {
     w.unmount();
     expect(frames.size).toBe(0);
   });
+  it('桌面端缩放窗口后轨道位移按新宽度重算，栏目不会错位', async () => {
+    // 轨道位移是像素值，桌面端不重新测量的话，缩窗后当前栏目会停在旧位置上，
+    // 表现为动态流被挤到视口外、只剩一条空白。
+    const w = mount(MobileHomePager, { props: { mobile: false }, global: { stubs: { HomeTabPanel: Panel, FeedTabs: Tabs, RightSidebar: true, FeedLayoutToggle: true } } });
+    await flushPromises();
+    const track = w.get<HTMLElement>('.pager-track').element;
+    w.findComponent({ name: 'FeedTabs' }).vm.$emit('update:activeKey', 'hot'); finish(); await flushPromises();
+    expect(track.style.transform).toBe('translate3d(-720px,0,0)');
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(480);
+    notifyResize(); await flushPromises();
+    finish(); await flushPromises();
+    expect(track.style.transform).toBe('translate3d(-960px,0,0)');
+    w.unmount();
+  });
   it('跨过移动断点和关闭自动移动布局时保留当前栏目、页面实例与滚动位置', async () => {
     const listeners = new Set<() => void>();
     let narrow = false;

@@ -270,7 +270,9 @@ function wheel(event: WheelEvent) {
   settle(target);
 }
 function measure() {
-  const nextWidth = Math.max(1, viewport.value?.clientWidth || 1);
+  // 宽度必须和 setPosition 用同一把尺子（小数宽度），否则窗口缩放后
+  // 取整的 clientWidth 与小数位移对不上，栏目会一点点偏出去。
+  const nextWidth = Math.max(1, viewportWidth());
   if (nextWidth !== width) { width = nextWidth; resetGesture(); }
   else setPosition(position);
 }
@@ -297,8 +299,10 @@ watch(activeIndex, (index) => { if (!moving.value && !frame) preparePreview(inde
 watch(tabs, () => { if (tabs.value.length && !tabs.value.some(tab => getHomeTabKey(tab) === activeKey.value)) activeKey.value = getHomeTabKey(tabs.value[0]!); if (!drag && !frame) { preparePreview(activeIndex.value); setPosition(activeIndex.value); } });
 function observeViewport() {
   stopObservingResize?.();
-  // 只有触摸拖动需要像素宽度，桌面缩放交给 CSS 处理。
-  stopObservingResize = props.mobile && viewport.value ? observeResizeOnFrame(viewport.value, measure) : undefined;
+  // 轨道位移是像素值，窗口缩放后必须重算，否则栏目会按旧宽度错位。
+  // 桌面端同样要观察：之前只给移动端装监听，缩窗后 transform 停留在旧值，
+  // 当前栏目就偏到视口外面去了。
+  stopObservingResize = viewport.value ? observeResizeOnFrame(viewport.value, measure) : undefined;
   measure();
 }
 onMounted(() => { bind(); void loadTabs(); observeViewport(); });
