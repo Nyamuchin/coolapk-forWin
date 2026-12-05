@@ -59,5 +59,8 @@ update('src-tauri/tauri.conf.json', (text) => {
 });
 update('src-tauri/Cargo.toml', (text) => text.replace(/(^version\s*=\s*")[^"]+(")/m, `$1${version}$2`));
 update('src-tauri/Cargo.lock', (text) => text.replace(/(name = "coolapk_desktop"\r?\nversion = ")[^"]+(")/, `$1${version}$2`));
+// 接口层是独立 crate，版本号与主程序同步，便于对外说明「哪个版本的应用配哪个版本的接口层」。
+update('crates/coolapk-core/Cargo.toml', (text) => text.replace(/(^version\s*=\s*")[^"]+(")/m, `$1${version}$2`));
+update('crates/coolapk-core/Cargo.lock', (text) => text.replace(/(name = "coolapk-core"\r?\nversion = ")[^"]+(")/, `$1${version}$2`));
 
 console.log(`版本已同步为 ${version}`);
