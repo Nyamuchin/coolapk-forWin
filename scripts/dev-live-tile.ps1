@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     【开发/本地测试工具】为酷安桌面客户端启用或停用 Windows 10 动态磁贴。
 
@@ -39,7 +39,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = Resolve-Path "$PSScriptRoot\.."
-$PkgName  = "com.coolapk.desktop"
+$PkgName  = "com.coolapk.windows"
 $ExeName  = "coolapk_desktop.exe"
 $WorkDir  = Join-Path $env:TEMP "coolapk-live-tile"
 
@@ -92,8 +92,8 @@ function New-IdentityManifest([string]$Path) {
     </dependentAssembly>
   </dependency>
   <msix xmlns="urn:schemas-microsoft-com:msix.v1"
-        publisher="CN=coolapk-desktop-dev"
-        packageName="com.coolapk.desktop"
+        publisher="CN=coolapk-windows-dev"
+        packageName="com.coolapk.windows"
         applicationId="CoolapkDesktop" />
 </assembly>
 "@ | Set-Content -Path $Path -Encoding UTF8
@@ -257,7 +257,7 @@ try {
     & $mt -nologo -manifest $backupManifest "-outputresource:${ExePath};#1" | Out-Null
     throw "嵌入身份元素失败，exe 清单已回滚：$($_.Exception.Message)"
 }
-Write-Ok "已嵌入 <msix>（packageName=com.coolapk.desktop, applicationId=CoolapkDesktop）"
+Write-Ok "已嵌入 <msix>（packageName=com.coolapk.windows, applicationId=CoolapkDesktop）"
 
 # ---------------------------------------------------------------- 注册
 

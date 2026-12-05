@@ -8,9 +8,9 @@ static GENERATION: AtomicU64 = AtomicU64::new(0);
 
 fn proxy_url() -> &'static RwLock<Option<String>> { PROXY_URL.get_or_init(|| RwLock::new(None)) }
 
-pub(crate) fn generation() -> u64 { GENERATION.load(Ordering::SeqCst) }
+pub fn generation() -> u64 { GENERATION.load(Ordering::SeqCst) }
 
-pub(crate) fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
+pub fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
     let configured = proxy_url().read().ok().and_then(|value| value.clone());
     match configured {
         Some(url) => builder.proxy(reqwest::Proxy::all(url).expect("已校验的代理地址应保持有效")),
@@ -20,7 +20,7 @@ pub(crate) fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuild
     }
 }
 
-pub(crate) fn update(value: Option<&str>) -> Result<Option<String>, String> {
+pub fn update(value: Option<&str>) -> Result<Option<String>, String> {
     let value = value.map(str::trim).filter(|value| !value.is_empty()).map(str::to_owned);
     if let Some(url) = value.as_deref() { validate(url)?; }
     let mut configured = proxy_url().write().map_err(|_| "无法更新代理设置".to_string())?;
@@ -40,7 +40,7 @@ fn validate(url: &str) -> Result<reqwest::Proxy, String> {
 #[serde(rename_all = "camelCase")]
 pub struct ProxyTestResult { pub status_code: u16, pub elapsed_ms: u128 }
 
-pub(crate) async fn test_connection(url: &str) -> Result<ProxyTestResult, String> {
+pub async fn test_connection(url: &str) -> Result<ProxyTestResult, String> {
     let proxy = validate(url)?;
     // 使用独立客户端测试草稿地址，不修改当前生效的全局代理。
     let client = super::client::base_http_client_builder().proxy(proxy).timeout(Duration::from_secs(10)).redirect(reqwest::redirect::Policy::none()).build().map_err(|_| "创建代理测试客户端失败".to_string())?;

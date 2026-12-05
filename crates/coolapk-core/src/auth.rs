@@ -5,7 +5,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 const APP_ID: &str = "com.coolapk.market";
 // 签名中的版本编码必须与请求头一致，否则服务端会返回“请求验证错误”。
-pub(crate) const APP_CODE: u64 = 2_610_162;
+pub const APP_CODE: u64 = 2_610_162;
 const STD_BASE64_ALPHABET: &[u8; 64] =
     b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 const AUTH_BLOB_B64: &str = include_str!("auth_blob.b64");

@@ -1,0 +1,28 @@
+[package]
+name = "coolapk-core"
+version = "1.50.0"
+description = "酷安 API 客户端核心层（零 Tauri 依赖）"
+authors = ["coolapk-desktop"]
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+flate2 = "1"
+getrandom = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "gzip", "multipart", "rustls-tls", "stream", "socks"] }
+tokio = { version = "1.36", features = ["full"] }
+bcrypt = "0.15"
+md-5 = "0.10"
+base64 = "0.22"
+hex = "0.4"
+hmac = "0.12"
+sha1 = "0.10"
+chrono = "0.4"
+log = "0.4"
+
+# 按平台选择 TLS 校验来源，规则与主 crate 保持一致。
+[target.'cfg(target_vendor = "apple")'.dependencies]
+rustls = { version = "0.23", default-features = false }
+rustls-platform-verifier = "0.7"

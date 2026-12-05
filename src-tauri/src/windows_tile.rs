@@ -344,8 +344,8 @@ mod tests {
     #[test]
     fn packaged_aumid_joins_family_name_and_application_id() {
         assert_eq!(
-            packaged_aumid("com.coolapk.desktop_1k5x5tky3azf6"),
-            "com.coolapk.desktop_1k5x5tky3azf6!CoolapkDesktop"
+            packaged_aumid("com.coolapk.windows_1k5x5tky3azf6"),
+            "com.coolapk.windows_1k5x5tky3azf6!CoolapkDesktop"
         );
         assert_eq!(PACKAGE_APPLICATION_ID, "CoolapkDesktop", "须与 AppxManifest 的 Application/@Id 一致");
     }

@@ -3,7 +3,7 @@ use reqwest::{Client, Url};
 use std::collections::VecDeque;
 use std::sync::{Mutex, OnceLock};
 
-pub(crate) const UPDATE_ALLOWED_HOSTS: &[&str] = &[
+pub const UPDATE_ALLOWED_HOSTS: &[&str] = &[
     "github.com",
     "www.github.com",
     "objects.githubusercontent.com",
@@ -11,11 +11,11 @@ pub(crate) const UPDATE_ALLOWED_HOSTS: &[&str] = &[
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Policy {
+pub enum Policy {
     Follow,
     NoRedirect,
     Download,
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
+    #[cfg(any())]
     DownloadNoRedirect,
     Updater,
 }
@@ -54,7 +54,7 @@ impl Sessions {
             Policy::Download => builder
                 .user_agent("Dalvik/2.1.0 (Linux; U; Android 16; 23113RKC6C Build/AQ3A.250226.002) +CoolMarket/16.6.5-2610162-universal")
                 .redirect(reqwest::redirect::Policy::limited(10)),
-            #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
+            #[cfg(any())]
             Policy::DownloadNoRedirect => builder
                 .user_agent("Dalvik/2.1.0 (Linux; U; Android 16; 23113RKC6C Build/AQ3A.250226.002) +CoolMarket/16.6.5-2610162-universal")
                 .redirect(reqwest::redirect::Policy::none()),
@@ -86,7 +86,7 @@ fn update_redirect_allowed(url: &Url, previous: usize) -> bool {
             .unwrap_or(false)
 }
 
-pub(crate) fn session(url: &str, policy: Policy) -> Result<Client, String> {
+pub fn session(url: &str, policy: Policy) -> Result<Client, String> {
     static SESSIONS: OnceLock<Mutex<Sessions>> = OnceLock::new();
     SESSIONS
         .get_or_init(|| Mutex::new(Sessions::default()))

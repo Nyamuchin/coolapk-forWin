@@ -10,7 +10,7 @@ const KEY: &[u8] = b"xp7j@&!v5]2k#+3z{n9$q^r%[8f1*d4e:c>0l?m/6)yb-=w}";
 const MAX_RESPONSE: usize = 64 * 1024;
 
 #[derive(Default)]
-pub(crate) struct IdentityState {
+pub struct IdentityState {
     pub automatic: bool,
     pub guest_id: Option<String>,
     pub account_id: Option<(String, String)>,
@@ -39,7 +39,7 @@ impl IdentityState {
     }
 }
 
-pub(crate) fn valid_duid(id: &str) -> bool {
+pub fn valid_duid(id: &str) -> bool {
     id.starts_with("DU") && (10..=128).contains(&id.len())
         && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
 }
@@ -85,7 +85,7 @@ fn decode_response(raw: &[u8]) -> Result<String, String> {
     Ok(id.to_string())
 }
 
-pub(crate) async fn generate() -> Result<String, String> {
+pub async fn generate() -> Result<String, String> {
     let body = encode(&new_payload()?)?;
     // 使用应用代理设置并正常验证 TLS；独立客户端不继承账号头或 Cookie，也不跟随跳转。
     let client = super::client::http_client_builder()

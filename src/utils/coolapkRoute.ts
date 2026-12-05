@@ -46,6 +46,8 @@ export function normalizeCoolapkNativeRoute(href: string): string | null {
 }
 
 const COOLAPK_HOST_RE = /^(?:www\.|m\.)?coolapk\.com$/i;
+/** 桌面端自身生成的 coolmarket 深链主机名（含旧身份，保证历史链接仍可用）。 */
+const DESKTOP_DEEP_LINK_HOSTS = new Set(['com.coolapk.windows', 'com.coolapk.desktop']);
 const COOLAPK_DEEP_LINK_HOST_RE = /^(?:(?:www\.|m\.)?coolapk\.com|com\.coolapk\.market)$/i;
 
 /** 识别酷安网页域名；站外地址在点击时直接交给系统浏览器。 */
@@ -82,7 +84,7 @@ export function normalizeCoolapkDeepLink(href: string): string | null {
 
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol === 'coolmarket:' && parsed.hostname === 'com.coolapk.desktop'
+    if (parsed.protocol === 'coolmarket:' && DESKTOP_DEEP_LINK_HOSTS.has(parsed.hostname)
       && !parsed.username && !parsed.password && !parsed.port && !parsed.hash) {
       if (/^\/(notifications|messages)$/.test(parsed.pathname) || /^\/feed\/\d+$/.test(parsed.pathname)) {
         return `${parsed.pathname}${parsed.search}`;

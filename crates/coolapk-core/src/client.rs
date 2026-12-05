@@ -1,5 +1,5 @@
 use super::http_session::{session, Policy as SessionPolicy};
-use crate::coolapk::auth::{APP_CODE, CoolapkAuth};
+use crate::auth::{APP_CODE, CoolapkAuth};
 use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use reqwest::header::{COOKIE, HeaderMap, HeaderValue, LOCATION, SET_COOKIE, USER_AGENT};
 use reqwest::{Client, Method};
@@ -572,7 +572,7 @@ pub struct CoolapkClient {
     auth: RwLock<CoolapkAuth>,
     user_cookie: RwLock<Option<String>>,
     cookie_file: RwLock<Option<PathBuf>>,
-    #[cfg(feature = "web")]
+    #[cfg(any())]
     web_accounts: Option<RwLock<Value>>,
     device_profile: RwLock<DeviceProfile>,
     native_device_profile: DeviceProfile,
@@ -1541,11 +1541,11 @@ fn image_source_url(value: &Value) -> Option<String> {
 /// 构造 HTTP 客户端：Apple 平台改用系统信任库校验 TLS 证书，
 /// 使 Rust 侧与 WKWebView 对系统根证书（含本机 MITM 代理、企业 CA）的信任决策一致。
 /// 其余平台保持 reqwest 默认的内置 Mozilla 根证书。
-pub(crate) fn http_client_builder() -> reqwest::ClientBuilder {
+pub fn http_client_builder() -> reqwest::ClientBuilder {
     super::network_proxy::configure(base_http_client_builder())
 }
 
-pub(crate) fn base_http_client_builder() -> reqwest::ClientBuilder {
+pub fn base_http_client_builder() -> reqwest::ClientBuilder {
     let builder = Client::builder();
     #[cfg(target_vendor = "apple")]
     let builder = match apple_platform_tls_config() {
@@ -1603,7 +1603,7 @@ impl CoolapkClient {
             auth: RwLock::new(CoolapkAuth::new(device_code.clone())),
             user_cookie: RwLock::new(None),
             cookie_file: RwLock::new(None),
-            #[cfg(feature = "web")]
+            #[cfg(any())]
             web_accounts: None,
             device_profile: RwLock::new(DeviceProfile::default()),
             native_device_profile,
@@ -1615,8 +1615,8 @@ impl CoolapkClient {
         }
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) fn new_web() -> Self {
+    #[cfg(any())]
+    pub fn new_web() -> Self {
         let client = Self {
             web_accounts: Some(RwLock::new(json!({ "lastLoginUid": "", "accounts": [] }))),
             ..Self::new()
@@ -1625,8 +1625,8 @@ impl CoolapkClient {
         client
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) fn restore_web_session(snapshot: &Value) -> Result<Self, String> {
+    #[cfg(any())]
+    pub fn restore_web_session(snapshot: &Value) -> Result<Self, String> {
         let client = Self::new_web();
         if let Some(accounts) = snapshot.get("accounts").filter(|value| value.is_object()) {
             client.save_accounts_root(accounts);
@@ -1641,8 +1641,8 @@ impl CoolapkClient {
         Ok(client)
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) fn web_session_snapshot(&self) -> Value {
+    #[cfg(any())]
+    pub fn web_session_snapshot(&self) -> Value {
         json!({
             "accounts": self.load_accounts_root(),
             "cookie": self.get_user_cookie(),
@@ -1650,8 +1650,8 @@ impl CoolapkClient {
         })
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) fn has_web_account_state(&self) -> bool {
+    #[cfg(any())]
+    pub fn has_web_account_state(&self) -> bool {
         self.get_user_cookie().is_some() || self.web_accounts.as_ref().is_some_and(|accounts| {
             let accounts = accounts.read().expect("web account store lock");
             accounts["accounts"].as_array().is_some_and(|items| !items.is_empty())
@@ -1711,7 +1711,7 @@ impl CoolapkClient {
         }
     }
 
-    pub(crate) fn current_uid(&self) -> Option<String> {
+    pub fn current_uid(&self) -> Option<String> {
         Self::cookie_uid(&self.get_user_cookie()?).map(str::to_owned)
     }
 
@@ -1891,7 +1891,7 @@ impl CoolapkClient {
     }
 
     fn save_device_identity_root(&self, root: &Value) -> Result<(), String> {
-        #[cfg(feature = "web")]
+        #[cfg(any())]
         if let Some(accounts) = &self.web_accounts {
             *accounts.write().map_err(|_| "无法保存设备 ID")? = root.clone();
             return Ok(());
@@ -2233,7 +2233,7 @@ impl CoolapkClient {
 
     /// 读取账户库根对象（{ lastLoginUid, accounts: [...] }）
     fn load_accounts_root(&self) -> Value {
-        #[cfg(feature = "web")]
+        #[cfg(any())]
         if let Some(accounts) = &self.web_accounts {
             return accounts.read().expect("web account store lock").clone();
         }
@@ -2247,7 +2247,7 @@ impl CoolapkClient {
     }
 
     fn save_accounts_root(&self, root: &Value) {
-        #[cfg(feature = "web")]
+        #[cfg(any())]
         if let Some(accounts) = &self.web_accounts {
             *accounts.write().expect("web account store lock") = root.clone();
             return;
@@ -2420,8 +2420,8 @@ impl CoolapkClient {
         self.save_account(uid, username, user_avatar, &cookie).await
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) async fn import_web_account(&self, cookie: &str) -> Result<Value, String> {
+    #[cfg(any())]
+    pub async fn import_web_account(&self, cookie: &str) -> Result<Value, String> {
         if cookie.len() > 16 * 1024 || !Self::has_valid_session_cookie(cookie) {
             return Err("请输入包含有效 SESSID 的 Cookie".into());
         }
@@ -4693,16 +4693,16 @@ impl CoolapkClient {
         self.image_data_url(source_url, SessionPolicy::Follow).await
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) fn web_image_needs_account(source_url: &str) -> bool {
+    #[cfg(any())]
+    pub fn web_image_needs_account(source_url: &str) -> bool {
         reqwest::Url::parse(source_url).is_ok_and(|url| {
             matches!(url.host_str(), Some("api.coolapk.com" | "api2.coolapk.com"))
                 && url.path() == "/v6/message/showImage"
         })
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) async fn get_web_image_data_url(&self, source_url: &str) -> Result<String, String> {
+    #[cfg(any())]
+    pub async fn get_web_image_data_url(&self, source_url: &str) -> Result<String, String> {
         let url = reqwest::Url::parse(source_url).map_err(|_| "图片地址无效")?;
         let host = url.host_str().unwrap_or_default();
         let allowed = matches!(host, "image.coolapk.com" | "avatar.coolapk.com" | "static.coolapk.com")
@@ -4816,8 +4816,8 @@ impl CoolapkClient {
         self.fetch_external_page_with_policy(url, SessionPolicy::Follow).await
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) async fn fetch_web_page(&self, raw: &str) -> Result<Value, String> {
+    #[cfg(any())]
+    pub async fn fetch_web_page(&self, raw: &str) -> Result<Value, String> {
         let url = reqwest::Url::parse(raw).map_err(|_| "网页地址无效")?;
         let feed = url.host_str() == Some("www.coolapk.com")
             && url.path().strip_prefix("/feed/").is_some_and(|id| !id.is_empty() && id.bytes().all(|ch| ch.is_ascii_digit()));
@@ -5249,7 +5249,7 @@ impl CoolapkClient {
         })
     }
 
-    pub(crate) async fn request_weibo_video(
+    pub async fn request_weibo_video(
         &self, video_url: &str, range: Option<&str>, redirects: SessionPolicy,
     ) -> Result<reqwest::Response, String> {
         let parsed = reqwest::Url::parse(video_url.trim())
@@ -5397,8 +5397,8 @@ impl CoolapkClient {
         self.live_photo_video_header(video_url, SessionPolicy::Follow).await
     }
 
-    #[cfg(all(feature = "web", any(desktop, not(feature = "native"))))]
-    pub(crate) async fn get_web_live_photo_video_header(&self, video_url: &str) -> Result<String, String> {
+    #[cfg(any())]
+    pub async fn get_web_live_photo_video_header(&self, video_url: &str) -> Result<String, String> {
         let url = reqwest::Url::parse(video_url).map_err(|_| "Live Photo 视频地址无效")?;
         if url.port().is_some() || !url.username().is_empty() || url.password().is_some() {
             return Err("Live Photo 视频地址无效".into());
@@ -6081,7 +6081,7 @@ impl CoolapkClient {
         self.update_collection_item_for_account(collection_ids, cancel_ids, target_id, feed_type, trace, None).await
     }
 
-    pub(crate) async fn update_collection_item_for_account(&self, collection_ids: &str, cancel_ids: &str, target_id: &str,
+    pub async fn update_collection_item_for_account(&self, collection_ids: &str, cancel_ids: &str, target_id: &str,
         feed_type: &str, trace: &str, account_uid: Option<&str>) -> Result<Value, String> {
         let form = [
             ("id", collection_ids.to_string()),
@@ -7812,7 +7812,7 @@ impl CoolapkClient {
     pub async fn upload_publish_video(&self, video: &[u8], name: &str, cover: &[u8], duration: u64) -> Result<Value, String> {
         let response = wrap_api_data(self.api_post("/v6/upload/TXUgcUploadPrepare", &[], &[]).await?)?;
         let signature = response.get("data").and_then(Value::as_str).filter(|value| !value.is_empty()).ok_or("未获得视频上传签名")?;
-        crate::coolapk::video_upload::upload(signature, video, name, cover, duration).await
+        crate::video_upload::upload(signature, video, name, cover, duration).await
     }
 
     pub async fn upload_image(
@@ -8945,7 +8945,7 @@ impl CoolapkClient {
         if uid.is_empty() || uid == "0" || uid == "10000" {
             return Err("官方登录 WebView Cookie 未通过账号校验".to_string());
         }
-        #[cfg(feature = "web")]
+        #[cfg(any())]
         let cookie = if self.web_accounts.is_some() {
             let existing = self.load_accounts();
             if existing.len() >= 10 && !existing.iter().any(|entry| entry["uid"] == uid) {

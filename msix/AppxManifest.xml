@@ -29,14 +29,14 @@
   IgnorableNamespaces="uap uap10 desktop6 rescap">
 
   <Identity
-    Name="com.coolapk.desktop"
-    Publisher="CN=coolapk-desktop-dev"
+    Name="com.coolapk.windows"
+    Publisher="CN=coolapk-windows-dev"
     Version="1.29.0.0"
     ProcessorArchitecture="neutral" />
 
   <Properties>
-    <DisplayName>酷安</DisplayName>
-    <PublisherDisplayName>coolapk-desktop</PublisherDisplayName>
+    <DisplayName>酷安 Windows</DisplayName>
+    <PublisherDisplayName>coolapk-windows</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
     <!--
@@ -78,7 +78,7 @@
         磁贴正常渲染并轮播；带上则没有磁贴可固定。
       -->
       <uap:VisualElements
-        DisplayName="酷安"
+        DisplayName="酷安 Windows"
         Description="非官方酷安桌面客户端"
         BackgroundColor="#00B578"
         Square150x150Logo="Assets\Square150x150Logo.png"

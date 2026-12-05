@@ -16,7 +16,7 @@ fn download_value_to_string(value: &Value) -> Option<String> {
     }
 }
 
-pub(crate) fn download_object_string(value: Option<&Value>, keys: &[&str]) -> Option<String> {
+pub fn download_object_string(value: Option<&Value>, keys: &[&str]) -> Option<String> {
     keys.iter().find_map(|key| {
         value
             .and_then(|item| item.get(*key))
@@ -36,7 +36,7 @@ fn decode_extra_analysis_data(value: &str) -> Option<Value> {
     serde_json::from_slice(&bytes).ok()
 }
 
-pub(crate) fn build_coolapk_download_url(
+pub fn build_coolapk_download_url(
     package_name: &str,
     apk_id: &str,
     version_code: &str,
@@ -57,14 +57,14 @@ pub(crate) fn build_coolapk_download_url(
     Ok(url)
 }
 
-pub(crate) fn is_coolapk_download_host(host: &str) -> bool {
+pub fn is_coolapk_download_host(host: &str) -> bool {
     matches!(
         host.to_ascii_lowercase().as_str(),
         "api.coolapk.com" | "api-dev.coolapk.com"
     )
 }
 
-pub(crate) fn is_windows_reserved_file_name(file_name: &str) -> bool {
+pub fn is_windows_reserved_file_name(file_name: &str) -> bool {
     if !cfg!(windows) {
         return false;
     }
@@ -82,7 +82,7 @@ pub(crate) fn is_windows_reserved_file_name(file_name: &str) -> bool {
         && (b'1'..=b'9').contains(&bytes[3])
 }
 
-pub(crate) fn sanitize_apk_file_name(file_name: &str) -> Result<String, String> {
+pub fn sanitize_apk_file_name(file_name: &str) -> Result<String, String> {
     let mut safe_name = file_name
         .chars()
         .take(160)
@@ -118,7 +118,7 @@ pub(crate) fn sanitize_apk_file_name(file_name: &str) -> Result<String, String> 
     Ok(safe_name)
 }
 
-pub(crate) fn empty_download_verification(value: &Value) -> bool {
+pub fn empty_download_verification(value: &Value) -> bool {
     match value.get("data") {
         None | Some(Value::Null) => true,
         Some(Value::String(data)) => data.trim().is_empty(),
@@ -126,7 +126,7 @@ pub(crate) fn empty_download_verification(value: &Value) -> bool {
     }
 }
 
-pub(crate) async fn resolve_apk_download_url(
+pub async fn resolve_apk_download_url(
     client: &CoolapkClient,
     package_name: &str,
     apk_id: Option<&str>,
@@ -181,7 +181,7 @@ pub(crate) async fn resolve_apk_download_url(
     build_coolapk_download_url(package_name, &resolved_apk_id, &resolved_version_code)
 }
 
-pub(crate) async fn request_apk_download(
+pub async fn request_apk_download(
     client: &CoolapkClient,
     request_url: &reqwest::Url,
     existing_length: u64,
