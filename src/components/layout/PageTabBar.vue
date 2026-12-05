@@ -307,7 +307,7 @@ onUnmounted(() => {
   background: transparent;
   border: 1px solid transparent;
   border-bottom: 0;
-  border-radius: 9px 9px 0 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
   cursor: default;
   outline: none;
   transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
@@ -369,8 +369,8 @@ onUnmounted(() => {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

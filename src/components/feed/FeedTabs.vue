@@ -248,8 +248,8 @@ function handleWheel(e: WheelEvent) {
   align-items: center;
   justify-content: center;
   padding: 8px 6px;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--font-size-sub);
+  font-weight: var(--font-weight-regular);
   color: var(--text-secondary);
   transition: color var(--duration-fast, 0.15s) var(--ease-default, ease);
   min-height: 44px;
@@ -267,7 +267,7 @@ function handleWheel(e: WheelEvent) {
 
 .tab-item.is-active {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* 酷安 APP 标志性绿色下划弧线/胶囊滑块指示器 */
@@ -279,7 +279,7 @@ function handleWheel(e: WheelEvent) {
   width: 22px;
   height: 3.5px;
   background: linear-gradient(90deg, #10b981 0%, #059669 100%);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
   pointer-events: none;
 }
@@ -301,7 +301,7 @@ function handleWheel(e: WheelEvent) {
   background: linear-gradient(to right, transparent, var(--surface) 25%);
   border: none;
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-sub);
   cursor: pointer;
   padding-right: 12px;
   transition: color 0.15s ease;

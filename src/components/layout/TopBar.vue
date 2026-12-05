@@ -1160,16 +1160,16 @@ function handleUserClick() {
   width: 30px;
   height: 30px;
   flex: 0 0 auto;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   user-select: none;
   -webkit-user-drag: none;
 }
 
 .titlebar-brand-name {
   overflow: hidden;
-  font-size: 16px;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.3px;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1291,7 +1291,7 @@ function handleUserClick() {
 .placeholder-text {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--font-size-sub);
   color: var(--text-tertiary);
   white-space: nowrap;
   overflow: hidden;
@@ -1301,7 +1301,7 @@ function handleUserClick() {
 .shortcut-kbd {
   background-color: var(--surface-hover);
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   padding: 2px 6px;
   font-family: inherit;
   font-size: 11px;
@@ -1707,7 +1707,7 @@ function handleUserClick() {
   width: 68px;
   height: 4px;
   background-color: var(--background-secondary, rgba(0, 0, 0, 0.08));
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -1715,7 +1715,7 @@ function handleUserClick() {
 .exp-progress-fill {
   height: 100%;
   background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   transition: width var(--duration-normal) var(--ease-default);
 }
 
@@ -1723,7 +1723,7 @@ function handleUserClick() {
   font-size: 11px;
   color: var(--text-tertiary);
   font-family: var(--font-family-base);
-  font-weight: 550;
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
 
