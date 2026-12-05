@@ -13,7 +13,9 @@
 //! 它们本来就只在「未读数变了」「下载进度变了」这种低频时机被调用。
 #![cfg(windows)]
 
-use windows::Win32::Foundation::{COLORREF, HWND, RECT};
+use std::sync::Mutex;
+
+use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{
     BI_RGB, BITMAPINFO, BITMAPINFOHEADER, ANTIALIASED_QUALITY, CLIP_DEFAULT_PRECIS, CreateBitmap,
     CreateCompatibleDC,
@@ -25,14 +27,19 @@ use windows::Win32::Graphics::Gdi::{
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
 };
+use windows::Win32::UI::Controls::{
+    HIMAGELIST, ILC_COLOR32, ImageList_Create, ImageList_Destroy, ImageList_ReplaceIcon,
+};
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::Shell::Common::{IObjectArray, IObjectCollection};
 use windows::Win32::UI::Shell::{
-    DestinationList, EnumerableObjectCollection, ICustomDestinationList, IShellLinkW, ITaskbarList3,
-    ShellLink, TBPF_NOPROGRESS, TBPF_NORMAL, TaskbarList,
+    DefSubclassProc, DestinationList, EnumerableObjectCollection, ICustomDestinationList,
+    IShellLinkW, ITaskbarList3, SetWindowSubclass, ShellLink, TBPF_NOPROGRESS, TBPF_NORMAL,
+    THB_FLAGS, THB_ICON, THB_TOOLTIP, THBF_ENABLED, THBN_CLICKED, THUMBBUTTON, THUMBBUTTONMASK,
+    TaskbarList,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIconIndirect, DestroyIcon, HICON, ICONINFO,
+    CreateIconIndirect, DestroyIcon, HICON, ICONINFO, WM_COMMAND,
 };
 use windows::core::{HSTRING, Interface};
 
@@ -340,6 +347,205 @@ pub fn route_from_args<I: IntoIterator<Item = String>>(args: I) -> Option<String
     None
 }
 
+// ---- 缩略图工具栏 ----
+
+/// 缩略图工具栏的三个按钮：刷新、搜索、发动态。
+///
+/// 图标用 `Segoe MDL2 Assets` 的字形现画：这套字体是 Windows 10/11 自带的，
+/// 比手画矢量图形省事，而且和系统其它按钮的笔画粗细一致。
+const THUMB_BUTTONS: [(u32, char, &str, &str); 3] = [
+    (1, '\u{E72C}', "刷新", "refresh"),
+    (2, '\u{E721}', "搜索", "search"),
+    (3, '\u{E70F}', "发动态", "publish"),
+];
+
+const THUMB_SUBCLASS_ID: usize = 0xCAFE_0002;
+
+/// 缩略图工具栏的图片列表。窗口存活期间必须一直有效，
+/// 这里刻意不销毁：进程退出时系统会回收，提前释放会让悬停预览画出黑块。
+static THUMB_IMAGES: Mutex<Option<HIMAGELIST>> = Mutex::new(None);
+/// 点按钮时要往前端发事件，事件 API 需要 AppHandle。
+static THUMB_APP: Mutex<Option<tauri::AppHandle>> = Mutex::new(None);
+
+extern "system" fn thumb_command_proc(
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+    _id: usize,
+    _data: usize,
+) -> LRESULT {
+    unsafe {
+        let result = DefSubclassProc(hwnd, msg, wparam, lparam);
+        if msg != WM_COMMAND {
+            return result;
+        }
+        // 高 16 位是通知码，THBN_CLICKED 表示用户点了缩略图工具栏上的按钮。
+        let notification = ((wparam.0 >> 16) & 0xFFFF) as u32;
+        if notification != THBN_CLICKED {
+            return result;
+        }
+        let button = (wparam.0 & 0xFFFF) as u32;
+        let Some((_, _, _, action)) = THUMB_BUTTONS.iter().find(|(id, ..)| *id == button) else {
+            return result;
+        };
+        let action = action.to_string();
+        let app = THUMB_APP.lock().ok().and_then(|slot| slot.clone());
+        if let Some(app) = app {
+            use tauri::{Emitter, Manager};
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
+            let _ = app.emit_to("main", "taskbar:action", action);
+        }
+        result
+    }
+}
+
+/// 画一个 MDL2 字形图标（白色前景、透明背景）。
+fn render_glyph(glyph: char, size: i32) -> Option<HICON> {
+    let size = size.clamp(16, 64);
+    let mut pixels = vec![0u8; (size * size * 4) as usize];
+
+    unsafe {
+        let screen = GetDC(None);
+        if screen.is_invalid() {
+            return None;
+        }
+        let memory = CreateCompatibleDC(Some(screen));
+        let _ = ReleaseDC(None, screen);
+        if memory.is_invalid() {
+            return None;
+        }
+
+        let mut info = BITMAPINFO::default();
+        info.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
+        info.bmiHeader.biWidth = size;
+        info.bmiHeader.biHeight = -size;
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB.0;
+
+        let mut bits: *mut std::ffi::c_void = std::ptr::null_mut();
+        let bitmap = match CreateDIBSection(Some(memory), &info, DIB_RGB_COLORS, &mut bits, None, 0) {
+            Ok(bitmap) => bitmap,
+            Err(_) => {
+                let _ = DeleteDC(memory);
+                return None;
+            }
+        };
+        if bits.is_null() {
+            let _ = DeleteObject(bitmap.into());
+            let _ = DeleteDC(memory);
+            return None;
+        }
+
+        let previous = SelectObject(memory, bitmap.into());
+        // 字形高度取 0.82 倍：MDL2 字形的行高比实际笔画高，撑满会顶到边。
+        let font = CreateFontW(
+            (size as f32 * 0.82) as i32,
+            0,
+            0,
+            0,
+            400,
+            0,
+            0,
+            0,
+            DEFAULT_CHARSET,
+            OUT_DEFAULT_PRECIS,
+            CLIP_DEFAULT_PRECIS,
+            ANTIALIASED_QUALITY,
+            (DEFAULT_PITCH.0 as u32) | (FF_DONTCARE.0 as u32),
+            &wide("Segoe MDL2 Assets"),
+        );
+        let old_font = SelectObject(memory, font.into());
+        let _ = SetBkMode(memory, TRANSPARENT);
+        let _ = SetTextColor(memory, COLORREF(0x00FF_FFFF));
+        let mut rect = RECT { left: 0, top: 0, right: size, bottom: size };
+        let mut label: Vec<u16> = glyph.to_string().encode_utf16().collect();
+        let _ = DrawTextW(memory, &mut label, &mut rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        let _ = SelectObject(memory, old_font);
+        let _ = DeleteObject(font.into());
+        let _ = SelectObject(memory, previous);
+
+        std::ptr::copy_nonoverlapping(bits as *const u8, pixels.as_mut_ptr(), pixels.len());
+        let _ = DeleteObject(bitmap.into());
+        let _ = DeleteDC(memory);
+    }
+
+    // 与角标同理：GDI 只写颜色通道，alpha 要按「画过没有」补。
+    for pixel in pixels.chunks_exact_mut(4) {
+        if pixel[0] != 0 || pixel[1] != 0 || pixel[2] != 0 {
+            pixel[3] = 255;
+        }
+    }
+    icon_from_argb(size, size, &pixels)
+}
+
+/// 安装缩略图工具栏：鼠标悬停任务栏图标时，预览下方出现刷新 / 搜索 / 发动态。
+///
+/// 必须在主线程、窗口创建完成后调用。失败不致命：部分系统设置下
+/// `ThumbBarAddButtons` 会返回失败（例如任务栏被第三方工具接管），此时只是少三个按钮。
+pub fn install_thumbnail_toolbar(window: &tauri::WebviewWindow, app: tauri::AppHandle) {
+    let Some(hwnd) = hwnd_of(window) else { return };
+    let Some(taskbar) = taskbar() else { return };
+    if let Ok(mut slot) = THUMB_APP.lock() {
+        *slot = Some(app);
+    }
+
+    unsafe {
+        let dpi = GetDpiForWindow(hwnd);
+        let scale = if dpi > 96 { dpi as f32 / 96.0 } else { 1.0 };
+        let size = (16.0 * scale).round().max(16.0) as i32;
+
+        let images = ImageList_Create(size, size, ILC_COLOR32, THUMB_BUTTONS.len() as i32, 1);
+        if images.is_invalid() {
+            log::warn!("缩略图工具栏：图片列表创建失败");
+            return;
+        }
+        for (_, glyph, _, _) in THUMB_BUTTONS {
+            let Some(icon) = render_glyph(glyph, size) else { continue };
+            ImageList_ReplaceIcon(images, -1, icon);
+            let _ = DestroyIcon(icon);
+        }
+        if let Err(error) = taskbar.ThumbBarSetImageList(hwnd, images) {
+            log::warn!("缩略图工具栏：设置图片列表失败：{error}");
+            let _ = ImageList_Destroy(Some(images));
+            return;
+        }
+        if let Ok(mut slot) = THUMB_IMAGES.lock() {
+            *slot = Some(images);
+        }
+
+        let buttons: Vec<THUMBBUTTON> = THUMB_BUTTONS
+            .iter()
+            .enumerate()
+            .map(|(index, (id, _, tip, _))| {
+                let mut sz_tip = [0u16; 260];
+                for (slot, unit) in sz_tip.iter_mut().zip(tip.encode_utf16()) {
+                    *slot = unit;
+                }
+                THUMBBUTTON {
+                    dwMask: THUMBBUTTONMASK(THB_ICON.0 | THB_TOOLTIP.0 | THB_FLAGS.0),
+                    iId: *id,
+                    iBitmap: index as u32,
+                    hIcon: HICON::default(),
+                    szTip: sz_tip,
+                    dwFlags: THBF_ENABLED,
+                }
+            })
+            .collect();
+        if let Err(error) = taskbar.ThumbBarAddButtons(hwnd, &buttons) {
+            log::warn!("缩略图工具栏：添加按钮失败：{error}");
+            return;
+        }
+        let _ = SetWindowSubclass(hwnd, Some(thumb_command_proc), THUMB_SUBCLASS_ID, 0);
+        log::info!("缩略图工具栏已安装：刷新 / 搜索 / 发动态");
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -355,5 +561,18 @@ mod tests {
         assert_eq!(route_from_args(["--route=messages".to_string()]), None);
         assert_eq!(route_from_args(["--other".to_string()]), None);
         assert_eq!(route_from_args(Vec::new()), None);
+    }
+
+    #[test]
+    fn thumbnail_buttons_are_distinct() {
+        // 按钮 id 与动作名都不能重复，否则点哪一个都触发同一个动作。
+        let mut ids: Vec<u32> = THUMB_BUTTONS.iter().map(|(id, ..)| *id).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), THUMB_BUTTONS.len());
+        let mut actions: Vec<&str> = THUMB_BUTTONS.iter().map(|(_, _, _, action)| *action).collect();
+        actions.sort_unstable();
+        actions.dedup();
+        assert_eq!(actions.len(), THUMB_BUTTONS.len());
     }
 }

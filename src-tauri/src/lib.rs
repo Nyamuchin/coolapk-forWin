@@ -1241,6 +1241,8 @@ pub fn run() {
                     let _ = window.set_background_color(Some(background));
                     log::info!("窗口材质：{backdrop}");
                     windows_appearance::install_snap_hook(&window);
+                    // 缩略图工具栏要挂在窗口创建完成之后；任务栏对象内部自带 COM 初始化。
+                    windows_taskbar::install_thumbnail_toolbar(&window, app.handle().clone());
                 }
                 // JumpList 只在未打包或已打包但带 AppUserModelID 时才有意义；
                 // 失败不影响主流程，记一条日志即可。

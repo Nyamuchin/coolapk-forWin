@@ -17,6 +17,8 @@ import { useNotificationStore } from './stores/notifications';
 import { useSettingsStore } from './stores/settings';
 import { setupGlobalAlertProxy } from './utils/toast';
 import { normalizeCoolapkDeepLink } from './utils/coolapkRoute';
+import { refreshPageTabGeneration } from './utils/pageTabs';
+import { usePageTabsStore } from './stores/pageTabs';
 import { installDiagnosticLogging, logDiagnostic, logDiagnosticLimited, logWindowErrorDiagnostic, summarizeDiagnosticError } from './utils/diagnosticLogger';
 import { isResizeObserverWarning } from './utils/windowError';
 import { initializeWebViewCompatibility } from './utils/webviewCompatibility';
@@ -39,6 +41,7 @@ app.use(pinia);
 const settingsStore = useSettingsStore(pinia);
 let unregisterDeepLink: (() => void) | null = null;
 let unregisterTrayAction: (() => void) | null = null;
+let unregisterTaskbarAction: (() => void) | null = null;
 
 // 在捕获阶段统一处理富文本、编辑器和表情面板中不冒泡的图片错误。
 document.addEventListener('error', createEmojiImageFallback(url => CoolapkTauriAPI.getImageDataUrl(url, {
@@ -188,6 +191,35 @@ async function setupTrayActions() {
 }
 
 /**
+ * 缩略图工具栏（悬停任务栏图标时预览下方的按钮）的动作。
+ *
+ * 刷新走和 Ctrl+R 同一条通路，这样首页栏目、分页标签的行为完全一致；
+ * 搜索与发动态直接复用应用级浮层，不再各写一套。
+ */
+async function setupTaskbarActions() {
+  if (!isTauri()) return;
+  try {
+    unregisterTaskbarAction = await listen<string>('taskbar:action', async (event) => {
+      const action = String(event.payload || '');
+      if (!action) return;
+      if (action === 'refresh') {
+        refreshPageTabGeneration(usePageTabsStore().tabs, router.currentRoute.value);
+        return;
+      }
+      if (action === 'publish') {
+        useAppStore(pinia).openPublish();
+        return;
+      }
+      if (action === 'search') {
+        useAppStore(pinia).openSearch();
+      }
+    });
+  } catch (error) {
+    console.warn('初始化任务栏缩略图动作失败:', error);
+  }
+}
+
+/**
  * 把未读数同步到任务栏角标。
  *
  * 角标是 Windows 用户判断「这个应用有没有新消息」的第一入口，
@@ -293,6 +325,7 @@ async function bootstrap() {
   await setupStartupRoute();
   await setupDeepLinkHandling();
   await setupTrayActions();
+  await setupTaskbarActions();
   setupTaskbarBadge();
   logDiagnostic('info', 'app', 'ready');
   const readyAt = Date.now();
