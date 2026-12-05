@@ -609,11 +609,11 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--font-size-title-md);
 }
 
 .header-title {
-  font-size: 17px;
+  font-size: var(--font-size-title-md);
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
@@ -621,7 +621,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .header-desc {
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   color: var(--text-secondary);
   margin: 4px 0 0;
 }
@@ -637,7 +637,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: var(--font-size-title-sm);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -669,7 +669,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 
 .nested-channel-parent {
   color: var(--text-tertiary, #999);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 
 .nested-channel-grid {
@@ -694,13 +694,13 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .section-title {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .channel-badge {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   font-weight: 600;
   padding: 1px 7px;
   border-radius: var(--radius-card);
@@ -712,7 +712,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 600;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
@@ -822,7 +822,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .tile-label {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -864,7 +864,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .channel-floating-mirror .tile-label {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   color: #10b981;
 }
@@ -885,7 +885,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--font-size-micro);
   cursor: pointer;
   box-shadow: 0 2px 4px rgba(239, 68, 68, 0.4);
   transition: transform 0.15s ease;
@@ -909,7 +909,7 @@ useAndroidBackButton(() => props.visible, handleClose);
 }
 
 .add-icon {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   color: #10b981;
 }
 
@@ -927,7 +927,7 @@ useAndroidBackButton(() => props.visible, handleClose);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 600;
   padding: 8px 18px;
   border-radius: var(--radius-card);

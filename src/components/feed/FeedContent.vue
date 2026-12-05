@@ -226,7 +226,7 @@ watch(
   border-radius: var(--radius-sm);
   color: var(--brand-primary, #10b981);
   background: var(--brand-soft, rgba(16, 185, 129, 0.1));
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 600;
   line-height: 1.35;
   vertical-align: 2px;
@@ -235,7 +235,7 @@ watch(
 
 .answer-title-badge i,
 .question-title-badge i {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .feed-body {
@@ -283,7 +283,7 @@ watch(
 
 .expand-btn {
   color: var(--brand-primary, #10b981);
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   margin-top: 6px;
   padding: 3px 10px;

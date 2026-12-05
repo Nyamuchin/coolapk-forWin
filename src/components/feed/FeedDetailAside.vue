@@ -333,7 +333,7 @@ onMounted(() => {
   border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
 }

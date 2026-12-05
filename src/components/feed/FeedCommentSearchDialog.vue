@@ -82,7 +82,7 @@ async function loadAll() {
 .reply-search-bar { display: flex; align-items: center; gap: 10px; padding-inline: 12px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-hover); color: var(--text-secondary); }
 .reply-search-bar:focus-within { border-color: var(--brand-primary); }
 .reply-search-bar input { flex: 1; min-width: 0; min-height: 42px; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; }
-.reply-search-scope { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 42px; color: var(--text-secondary); font-size: 13px; }
+.reply-search-scope { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 42px; color: var(--text-secondary); font-size: var(--font-size-sub); }
 .reply-search-scope button, .reply-search-more { min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
 .reply-search-scope button:hover, .reply-search-more:hover { background: var(--surface-hover); }
 .reply-search-scope button:disabled { opacity: 0.55; cursor: wait; }

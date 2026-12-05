@@ -210,7 +210,7 @@ function openViewer(index: number, event?: MouseEvent) {
   align-items: center;
   gap: 5px;
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
@@ -298,7 +298,7 @@ function openViewer(index: number, event?: MouseEvent) {
   right: 8px;
   background: rgba(0, 0, 0, 0.6);
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-card);

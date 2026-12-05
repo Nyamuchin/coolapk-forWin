@@ -255,7 +255,7 @@ function retryVideo() {
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.52);
-  font-size: 20px;
+  font-size: var(--font-size-title-lg);
   transform: translate(-50%, -50%);
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
@@ -273,7 +273,7 @@ function retryVideo() {
   border-radius: var(--radius-sm);
   color: #fff;
   background: rgba(0, 0, 0, 0.68);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 1.4;
 }
 
@@ -285,7 +285,7 @@ function retryVideo() {
   border-radius: var(--radius-sm);
   color: #fff;
   background: rgba(127, 29, 29, 0.82);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 1.4;
   border: 0;
   cursor: pointer;

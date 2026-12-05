@@ -65,7 +65,7 @@ function selectLayout(layout: FeedLayout) {
   border-radius: var(--radius-control);
   color: var(--text-tertiary);
   background: transparent;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   cursor: pointer;
   transition: color var(--duration-fast) var(--ease-default), background-color var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
 }

@@ -259,8 +259,8 @@ function normalizeTimestamp(value: number | string): number | null {
 </script>
 
 <style scoped>
-.self-only-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--surface-hover); color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
-.self-only-badge i { font-size: 10px; }
+.self-only-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--surface-hover); color: var(--text-secondary); font-size: var(--font-size-micro); white-space: nowrap; }
+.self-only-badge i { font-size: var(--font-size-micro); }
 .feed-header {
   position: relative;
   z-index: 1;
@@ -338,14 +338,14 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .question-badge i {
-  font-size: 14px;
+  font-size: var(--font-size-body);
 }
 
 .verify-badge {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   color: #f59e0b;
   background: rgba(245, 158, 11, 0.12);
   padding: 1px 7px;
@@ -355,11 +355,11 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .verify-icon {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .user-level {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   font-weight: 800;
   padding: 1px 7px;
   border-radius: var(--radius-sm);
@@ -371,7 +371,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .meta-row {
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   color: var(--text-tertiary);
   margin-top: 3px;
   display: flex;
@@ -387,7 +387,7 @@ function normalizeTimestamp(value: number | string): number | null {
 
 .meta-dot {
   color: var(--border-dark, rgba(0, 0, 0, 0.2));
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .edited-badge {
@@ -396,7 +396,7 @@ function normalizeTimestamp(value: number | string): number | null {
   gap: 4px;
   padding: 0;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 1.4;
   background: transparent;
   cursor: pointer;
@@ -404,7 +404,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .edited-badge i {
-  font-size: 10px;
+  font-size: var(--font-size-micro);
 }
 
 .edited-badge:hover {
@@ -415,7 +415,7 @@ function normalizeTimestamp(value: number | string): number | null {
 
 .source-tag {
   color: var(--brand-primary, #10b981);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 500;
   background-color: var(--brand-soft, rgba(16, 185, 129, 0.1));
   padding: 1px 8px;
@@ -426,7 +426,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .source-icon {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .source-tag.clickable {
@@ -445,14 +445,14 @@ function normalizeTimestamp(value: number | string): number | null {
   gap: 4px;
   background-color: var(--background-secondary, rgba(0, 0, 0, 0.04));
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   padding: 1px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
 
 .device-icon {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   color: var(--brand-primary);
 }
 
@@ -464,7 +464,7 @@ function normalizeTimestamp(value: number | string): number | null {
   color: #ffffff;
   padding: 3px 10px;
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 800;
   box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
   font-style: italic;
@@ -472,7 +472,7 @@ function normalizeTimestamp(value: number | string): number | null {
 }
 
 .rank-icon {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 /* IP 属地微胶囊 */
@@ -482,14 +482,14 @@ function normalizeTimestamp(value: number | string): number | null {
   gap: 4px;
   background-color: var(--background-secondary, rgba(0, 0, 0, 0.04));
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   padding: 1px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
 }
 
 .ip-icon {
-  font-size: 10.5px;
+  font-size: var(--font-size-micro);
   color: #0284c7;
 }
 

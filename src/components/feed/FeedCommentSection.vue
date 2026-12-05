@@ -2552,7 +2552,7 @@ async function handleSend() {
 .official-detail-comments .comment-toolbar { position: sticky; top: 60px; z-index: 5; align-items: center; gap: 8px; margin-bottom: 8px; background: var(--surface); padding: 6px 0 8px; border: 0; scroll-margin-top: 70px; }
 .official-detail-comments .comment-toolbar-main { gap: 6px 10px; }
 .official-detail-comments .comment-toolbar-main:not(:last-child) .comment-title,
-.official-detail-comments .comment-title { font-size: 14px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+.official-detail-comments .comment-title { font-size: var(--font-size-body); font-weight: 400; line-height: 1.4; white-space: nowrap; }
 .official-detail-comments .comment-sort {
   display: inline-flex;
   border-radius: var(--radius-pill, 999px);
@@ -2567,7 +2567,7 @@ async function handleSend() {
 }
 .official-detail-comments .comment-sort-button {
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 16px;
   padding: 3px 10px;
   border: 0;
@@ -2608,7 +2608,7 @@ async function handleSend() {
   background-image: var(--detail-control-gradient, none);
   box-shadow: var(--detail-control-shadow, none);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   -webkit-backdrop-filter: blur(10px) saturate(140%);
   backdrop-filter: blur(10px) saturate(140%);
 }
@@ -2621,13 +2621,13 @@ async function handleSend() {
 .official-detail-comments .comment-row { padding: 10px 0 16px; border: 0; gap: 10px; background: transparent; }
 .official-detail-comments .comment-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; gap: 0; }
 .official-detail-comments .comment-meta { grid-row: 1; grid-column: 1 / -1; }
-.official-detail-comments .comment-username { color: var(--brand-primary); font-size: 14px; font-weight: 400; }
+.official-detail-comments .comment-username { color: var(--brand-primary); font-size: var(--font-size-body); font-weight: 400; }
 .official-detail-comments .level-tag, .official-detail-comments .verify-tag { display: none; }
-.official-detail-comments .comment-text { grid-row: 2; grid-column: 1 / -1; font-size: 15px; line-height: 1.65; margin: 4px 0 10px; }
+.official-detail-comments .comment-text { grid-row: 2; grid-column: 1 / -1; font-size: var(--font-size-title-sm); line-height: 1.65; margin: 4px 0 10px; }
 .official-detail-comments .comment-image-grid { grid-row: 3; grid-column: 1 / -1; }
-.official-detail-comments .comment-detail-row { grid-row: 4; grid-column: 1; color: var(--text-tertiary); font-size: 11px; align-self: center; }
+.official-detail-comments .comment-detail-row { grid-row: 4; grid-column: 1; color: var(--text-tertiary); font-size: var(--font-size-micro); align-self: center; }
 .official-detail-comments .comment-actions { grid-row: 4; grid-column: 2; justify-content: flex-end; margin: 0; gap: 14px; }
-.official-detail-comments .comment-actions button { font-size: 11px; color: var(--text-tertiary); }
+.official-detail-comments .comment-actions button { font-size: var(--font-size-micro); color: var(--text-tertiary); }
 /* 已点赞状态优先于详情按钮的默认灰色，图标与计数一起沿用主题色。 */
 .official-detail-comments .comment-like-btn.is-liked { color: var(--brand-primary); }
 .official-detail-comments .comment-actions i { font-size: 18px; }
@@ -2636,11 +2636,11 @@ async function handleSend() {
 .official-detail-comments .sub-reply-row { display: block; padding: 2px 0; }
 .official-detail-comments .sub-reply-avatar, .official-detail-comments .sub-reply-row .user-hover-trigger:has(.sub-reply-avatar), .official-detail-comments .sub-reply-actions { display: none; }
 .official-detail-comments .sub-reply-main { display: block; }
-.official-detail-comments .sub-reply-meta { display: inline; font-size: 14px; line-height: 1.65; }
+.official-detail-comments .sub-reply-meta { display: inline; font-size: var(--font-size-body); line-height: 1.65; }
 .official-detail-comments .sub-reply-meta :deep(.user-hover-trigger) { display: inline; }
 .official-detail-comments .sub-target-user { color: var(--brand-primary); }
 .official-detail-comments .sub-user { color: var(--brand-primary); font-weight: 400; }
-.official-detail-comments .sub-reply-text { display: inline; font-size: 14px; line-height: 1.65; }
+.official-detail-comments .sub-reply-text { display: inline; font-size: var(--font-size-body); line-height: 1.65; }
 .official-detail-comments .sub-reply-text::before { content: '：'; }
 .inline-composer-layer { display: contents; }
 /* 挂在 body 上，避免帖子容器的变换/裁切和桌面侧栏遮挡；使用键盘上方的可视视口。 */
@@ -2668,10 +2668,10 @@ async function handleSend() {
 /* 话题与分栏详情复用同一套侧栏评论间距和背景。 */
 .feed-comment-section.aside-comments { margin-top: 0; padding: 0; background: transparent; border: none; box-shadow: none; }
 
-.comment-inline-search { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 12px; color: var(--text-secondary); font-size: 12px; }
+.comment-inline-search { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 12px; color: var(--text-secondary); font-size: var(--font-size-caption); }
 .comment-search-field { display: flex; align-items: center; flex: 1 1 220px; gap: 8px; min-width: 0; padding-inline: 10px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-hover); }
 .comment-search-field:focus-within { border-color: var(--text-secondary); }
-.comment-search-field input { flex: 1; min-width: 0; min-height: 36px; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; font-size: 14px; }
+.comment-search-field input { flex: 1; min-width: 0; min-height: 36px; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--font-size-body); }
 .comment-inline-search button { min-height: 36px; padding-inline: 9px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text-primary); font: inherit; cursor: pointer; }
 .comment-inline-search button:disabled { opacity: 0.55; cursor: wait; }
 .feed-comment-section :deep(mark.search-highlight) { padding-inline: 1px; border-radius: var(--radius-xs); background: color-mix(in srgb, #eab308 34%, var(--surface)); color: var(--text-primary); }
@@ -2910,7 +2910,7 @@ async function handleSend() {
   background: rgba(0, 0, 0, 0.65);
   color: #fff;
   border: none;
-  font-size: 10px;
+  font-size: var(--font-size-micro);
   cursor: pointer;
   display: flex;
   align-items: center;

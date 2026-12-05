@@ -37,14 +37,14 @@ function publish() { if (!auth.isLoggedIn) { auth.openLoginModal(); return; } ap
 .product-summary { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--text-primary); text-align: left; }
 .product-logo { width: 42px; height: 48px; flex: 0 0 42px; }
 .product-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.product-copy > span { font-size: 16px; overflow-wrap: anywhere; }
-.product-copy small { display: inline-block; color: var(--brand-primary); border: 1px solid var(--brand-primary); border-radius: var(--radius-xs); margin-right: 6px; padding: 0 3px; font-size: 11px; }
-.product-copy em { color: var(--text-secondary); font-style: normal; font-size: 12px; }
+.product-copy > span { font-size: var(--font-size-title-md); overflow-wrap: anywhere; }
+.product-copy small { display: inline-block; color: var(--brand-primary); border: 1px solid var(--brand-primary); border-radius: var(--radius-xs); margin-right: 6px; padding: 0 3px; font-size: var(--font-size-micro); }
+.product-copy em { color: var(--text-secondary); font-style: normal; font-size: var(--font-size-caption); }
 .product-score { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .product-score strong { font-size: 24px; }
 .product-score i { font-size: 9px; padding: 2px; margin: 1px; border-radius: var(--radius-xs); background: var(--text-tertiary); color: white; }
 .product-score i.filled { background: #ffb500; }
 .product-actions { display: flex; gap: 12px; margin-top: 16px; }
-.product-actions button { flex: 1; min-height: 32px; border: 1px solid var(--brand-primary); border-radius: var(--radius-sm); background: transparent; color: var(--brand-primary); font: inherit; font-size: 14px; }
+.product-actions button { flex: 1; min-height: 32px; border: 1px solid var(--brand-primary); border-radius: var(--radius-sm); background: transparent; color: var(--brand-primary); font: inherit; font-size: var(--font-size-body); }
 .product-actions button:last-child { background: var(--brand-soft); border-color: transparent; }
 </style>

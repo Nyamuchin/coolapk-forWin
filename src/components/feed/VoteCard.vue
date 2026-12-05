@@ -292,12 +292,12 @@ async function submitVote() {
   border-radius: var(--radius-sm);
   background: var(--brand-soft);
   color: var(--brand-primary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 
 .vote-title {
   color: var(--text-primary);
-  font-size: 14.5px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -309,14 +309,14 @@ async function submitVote() {
   background: var(--surface);
   border: 1px solid var(--border-light);
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   white-space: nowrap;
 }
 
 .vote-total,
 .vote-hint {
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -395,7 +395,7 @@ async function submitVote() {
   border: 2px solid var(--border);
   border-radius: 50%;
   color: var(--text-inverse);
-  font-size: 10px;
+  font-size: var(--font-size-micro);
   transition: border-color var(--duration-fast) var(--ease-default), background-color var(--duration-fast) var(--ease-default);
 }
 
@@ -408,7 +408,7 @@ async function submitVote() {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 500;
 }
 
@@ -423,12 +423,12 @@ async function submitVote() {
 
 .vote-option-count {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 
 .vote-option-percent {
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 600;
 }
 
@@ -445,7 +445,7 @@ async function submitVote() {
   flex: 0 0 36px;
   border-left: 1px solid var(--border-light);
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   transition: background-color var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
 }
 
@@ -469,7 +469,7 @@ async function submitVote() {
   padding: 2px 4px 2px 0;
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   transition: color var(--duration-fast) var(--ease-default);
 }
 
@@ -515,7 +515,7 @@ async function submitVote() {
   border-radius: var(--radius-pill);
   background: var(--brand-primary);
   color: var(--text-inverse);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 600;
   transition: background-color var(--duration-fast) var(--ease-default), opacity var(--duration-fast) var(--ease-default);
 }
@@ -534,7 +534,7 @@ async function submitVote() {
   align-items: center;
   gap: 5px;
   color: var(--brand-primary);
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   font-weight: 500;
 }
 

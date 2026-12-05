@@ -54,7 +54,7 @@ defineProps<{ links: FeedRelatedLink[] }>();
 .related-links-title {
   margin: 0;
   color: var(--text-tertiary);
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold, 600);
   letter-spacing: 0.02em;
   line-height: 1.4;
@@ -111,7 +111,7 @@ defineProps<{ links: FeedRelatedLink[] }>();
 .related-link-text {
   margin: 0;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-medium, 500);
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -130,7 +130,7 @@ defineProps<{ links: FeedRelatedLink[] }>();
   border-radius: var(--radius-sm);
   background-color: var(--brand-soft);
   color: var(--brand-primary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   font-weight: var(--font-weight-semibold, 600);
   line-height: 1.35;
 }
@@ -141,7 +141,7 @@ defineProps<{ links: FeedRelatedLink[] }>();
   gap: 5px;
   min-width: 0;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
@@ -173,12 +173,12 @@ defineProps<{ links: FeedRelatedLink[] }>();
 }
 
 :deep(.app-image-container.related-link-thumb .image-error) {
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 
 .related-link-arrow {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   color: var(--text-tertiary);
   opacity: 0.7;
   transition: transform var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default), opacity var(--duration-fast) var(--ease-default);

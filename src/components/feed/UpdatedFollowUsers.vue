@@ -98,13 +98,13 @@ async function openLink(url: string, title = '') {
 .updated-user { display: flex; flex: 0 0 64px; flex-direction: column; align-items: center; gap: 2px; min-width: 0; border: none; padding: 2px; background: transparent; color: var(--text-primary); cursor: pointer; }
 .updated-user:hover { background: var(--surface-hover); }
 .updated-user:focus-visible, .updates-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-.updates-toggle { position: absolute; top: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: 40px; min-height: 44px; border: 0; padding: 0 5px 0 11px; background: linear-gradient(to right, transparent, var(--surface) 45%); color: var(--text-tertiary); font-size: 11px; cursor: pointer; }
+.updates-toggle { position: absolute; top: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: 40px; min-height: 44px; border: 0; padding: 0 5px 0 11px; background: linear-gradient(to right, transparent, var(--surface) 45%); color: var(--text-tertiary); font-size: var(--font-size-micro); cursor: pointer; }
 .updates-toggle i { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; }
 .updates-toggle:hover i, .updates-toggle:focus-visible i { background: var(--surface-hover); color: var(--text-secondary); }
 .user-avatar { position: relative; width: 48px; height: 48px; }
-.special-follow { position: absolute; right: -1px; bottom: 0; color: #ffb300; font-size: 12px; }
+.special-follow { position: absolute; right: -1px; bottom: 0; color: #ffb300; font-size: var(--font-size-caption); }
 .entry-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-hover); color: var(--text-secondary); font-size: 24px; }
 .updated-users-icon { border-radius: var(--radius-card); color: var(--text-primary); }
 .entity-icon { width: 48px; height: 48px; }
-.updated-user-name { width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; line-height: 20px; text-align: center; }
+.updated-user-name { width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--font-size-caption); line-height: 20px; text-align: center; }
 </style>

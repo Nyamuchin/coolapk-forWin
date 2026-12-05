@@ -85,7 +85,7 @@ function openQuote() {
   background: var(--recovery-bg, var(--background));
   color: var(--text-secondary);
   text-align: left;
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   transition: border-color var(--duration-fast) var(--ease-default), background-color var(--duration-fast) var(--ease-default);
 }
 .recovery-price { cursor: pointer; }
@@ -100,7 +100,7 @@ function openQuote() {
   border-radius: var(--radius-sm);
   background: var(--brand-soft);
   color: var(--brand-primary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 .recovery-copy {
   display: flex;
@@ -111,13 +111,13 @@ function openQuote() {
 }
 .recovery-title {
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 600;
   line-height: 1.3;
 }
 .recovery-sub {
   color: var(--text-tertiary);
-  font-size: 11.5px;
+  font-size: var(--font-size-caption);
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -132,13 +132,13 @@ function openQuote() {
 }
 .recovery-price strong {
   color: var(--brand-primary);
-  font-size: 16px;
+  font-size: var(--font-size-title-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .recovery-arrow {
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   transition: color var(--duration-fast) var(--ease-default), transform var(--duration-fast) var(--ease-default);
 }
 .recovery-price:hover .recovery-arrow {
@@ -156,7 +156,7 @@ function openQuote() {
   border-radius: var(--radius-pill);
   background: var(--brand-soft);
   color: var(--brand-primary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 500;
   cursor: pointer;
 }

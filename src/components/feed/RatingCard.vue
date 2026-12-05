@@ -915,7 +915,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 .owner-badge {
   background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--font-size-micro);
   font-weight: 600;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
@@ -928,7 +928,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   display: flex;
   gap: 3px;
   color: #d1d5db;
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 
 .star-rating-stars .active {
@@ -936,7 +936,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .score-text {
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 700;
   color: #d97706;
   background: #fef3c7;
@@ -948,7 +948,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-4);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   color: var(--text-tertiary);
   background-color: var(--background-secondary, rgba(0, 0, 0, 0.02));
   padding: 6px 12px;
@@ -969,7 +969,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   display: inline-flex;
   gap: 1px;
   color: var(--border-strong, #d1d5db);
-  font-size: 10px;
+  font-size: var(--font-size-micro);
 }
 
 .sub-stars .active {
@@ -978,12 +978,12 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 
 .sub-score {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .sub-description {
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .filter-rating-badge {
@@ -993,7 +993,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   border: 1px solid color-mix(in srgb, var(--danger, #ef4444) 45%, transparent);
   border-radius: var(--radius-pill);
   color: var(--danger, #ef4444);
-  font-size: 10px;
+  font-size: var(--font-size-micro);
 }
 
 .rating-body {
@@ -1021,7 +1021,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 .rating-comment-label {
   flex: 0 0 auto;
   color: var(--brand-primary, #10b981);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-weight: 700;
   line-height: 1.8;
 }
@@ -1072,7 +1072,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .device-title {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 2px 0;
@@ -1082,7 +1082,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .device-count {
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   color: var(--text-tertiary);
   margin: 0;
 }
@@ -1104,7 +1104,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 .mini-stars {
   display: flex;
   gap: 2px;
-  font-size: 10px;
+  font-size: var(--font-size-micro);
   color: #fbbf24;
 }
 
@@ -1131,7 +1131,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   background: var(--surface, #ffffff);
   border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
@@ -1154,7 +1154,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 }
 
 .btn-floating-collapse i {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 .floating-collapse-fade-enter-active,

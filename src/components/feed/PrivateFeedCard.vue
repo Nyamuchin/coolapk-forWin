@@ -65,7 +65,7 @@ const cardLabel = computed(() => {
   overflow-wrap: anywhere;
 }
 .private-feed-title {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   line-height: 1.35;
   color: var(--text-primary);
@@ -75,7 +75,7 @@ const cardLabel = computed(() => {
 }
 .private-feed-summary {
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -87,7 +87,7 @@ const cardLabel = computed(() => {
   align-items: center;
   gap: 4px;
   margin-top: 2px;
-  font-size: 11.5px;
+  font-size: var(--font-size-caption);
   color: var(--text-tertiary);
 }
 .private-feed-meta i {

@@ -122,15 +122,15 @@ function handleKey(event: KeyboardEvent) {
 <style scoped>
 .stats-chart { min-width: 0; margin: 0; --chart-color: var(--brand-primary); }
 figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-h4 { margin: 0; font-size: 15px; font-weight: 650; }
-.chart-unknown, .chart-value span, .chart-empty { color: var(--text-secondary); font-size: 13px; }
+h4 { margin: 0; font-size: var(--font-size-title-sm); font-weight: 650; }
+.chart-unknown, .chart-value span, .chart-empty { color: var(--text-secondary); font-size: var(--font-size-sub); }
 .chart-unknown { flex-shrink: 0; }
 .chart-value { display: flex; gap: 8px; align-items: baseline; min-height: 30px; margin: 0 0 8px; }
 .chart-value strong { font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .chart-value span { min-width: 0; overflow-wrap: anywhere; }
 .chart-frame { display: grid; grid-template-columns: minmax(2.25em, auto) minmax(0, 1fr); gap: 8px; padding: 7px 6px 25px 0; }
 .chart-y-axis { display: flex; flex-direction: column; justify-content: space-between; margin-block: -0.55em; text-align: right; }
-.chart-y-axis, .chart-x-label { font-size: 11px; line-height: 1.1; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.chart-y-axis, .chart-x-label { font-size: var(--font-size-micro); line-height: 1.1; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .chart-plot { position: relative; height: clamp(220px, 36vh, 360px); min-width: 0; cursor: crosshair; touch-action: pan-y; }
 .chart-plot:focus-visible { outline: 2px solid var(--chart-color); outline-offset: 3px; }
 svg { display: block; width: 100%; height: 100%; overflow: visible; }

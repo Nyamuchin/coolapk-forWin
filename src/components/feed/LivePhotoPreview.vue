@@ -465,7 +465,7 @@ watch(() => props.gifAutoPlay, enabled => {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 500;
   font-family: var(--font-family-base);
   line-height: 1.2;
@@ -505,14 +505,14 @@ watch(() => props.gifAutoPlay, enabled => {
   border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.65);
   color: #ffffff;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   font-family: var(--font-family-base);
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
 
 .gif-error-placeholder i {
-  font-size: 11px;
+  font-size: var(--font-size-micro);
 }
 
 @keyframes live-ring-pulse {

@@ -195,7 +195,7 @@ watch(
 .interaction-description {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 
 .interaction-state {
@@ -254,7 +254,7 @@ watch(
   border: 0;
   background: transparent;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -270,14 +270,14 @@ watch(
   gap: 5px;
   margin-top: 3px;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 
 .interaction-message {
   margin: 7px 0 0;
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -286,7 +286,7 @@ watch(
 .interaction-arrow {
   flex: 0 0 auto;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 
 .interaction-footer {
@@ -305,7 +305,7 @@ watch(
   border-radius: var(--radius-pill, 999px);
   background: var(--surface);
   color: var(--brand-primary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   cursor: pointer;
 }
 
@@ -317,6 +317,6 @@ watch(
 
 .interaction-no-more {
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 </style>

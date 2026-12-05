@@ -328,7 +328,7 @@ defineExpose({ notifyShareSuccess });
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   cursor: pointer;
 }
 
@@ -371,7 +371,7 @@ defineExpose({ notifyShareSuccess });
 }
 
 .action-icon {
-  font-size: 15px;
+  font-size: var(--font-size-title-sm);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -415,10 +415,10 @@ defineExpose({ notifyShareSuccess });
   box-shadow: 0 8px 28px #00000012, inset 0 1px 1px #ffffff65;
 }
 .official-detail-actions::before { content: ''; position: absolute; inset: 0 0 0 44%; z-index: -1; pointer-events: none; }
-.official-detail-actions .official-write-comment { height: 100%; margin-right: 10px; min-width: 0; color: var(--text-primary); font: inherit; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; cursor: pointer; }
+.official-detail-actions .official-write-comment { height: 100%; margin-right: 10px; min-width: 0; color: var(--text-primary); font: inherit; font-size: var(--font-size-title-md); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; cursor: pointer; }
 .official-detail-actions .official-write-comment svg { width: 22px; height: 22px; flex-shrink: 0; }
 .official-detail-actions > .action-group, .official-detail-actions > .action-btn { min-width: 0; height: 100%; }
-.official-detail-actions .action-btn { flex-direction: column; gap: 2px; padding: 4px 0; color: var(--text-primary); font-size: 10px; }
+.official-detail-actions .action-btn { flex-direction: column; gap: 2px; padding: 4px 0; color: var(--text-primary); font-size: var(--font-size-micro); }
 .official-detail-actions .action-icon { width: 22px; height: 22px; }
 .official-detail-actions > .action-group:first-of-type { order: 2; }
 .official-detail-actions > .comment-btn { order: 1; }

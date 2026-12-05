@@ -132,7 +132,7 @@ async function save() {
 
 .price-field-label {
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   font-weight: 500;
 }
 
@@ -151,7 +151,7 @@ async function save() {
   padding: 6px 10px;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: var(--font-size-sub);
   font-weight: 500;
   transition: background-color var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
 }
@@ -200,7 +200,7 @@ async function save() {
 
 .price-currency {
   color: var(--danger);
-  font-size: 16px;
+  font-size: var(--font-size-title-md);
   font-weight: 700;
 }
 
@@ -212,7 +212,7 @@ async function save() {
   background: transparent;
   color: var(--text-primary);
   caret-color: var(--brand-primary);
-  font-size: 17px;
+  font-size: var(--font-size-title-md);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -223,13 +223,13 @@ async function save() {
 
 .price-input::placeholder {
   color: var(--text-tertiary);
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 400;
 }
 
 .price-unit {
   color: var(--text-tertiary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 
 .price-negotiable-note {
@@ -242,7 +242,7 @@ async function save() {
   border-radius: var(--radius-control);
   background: var(--background);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 
 .price-negotiable-note i {
@@ -260,6 +260,6 @@ async function save() {
   border-radius: var(--radius-control);
   background: rgba(240, 68, 68, 0.08);
   color: var(--danger);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
 }
 </style>

@@ -141,7 +141,7 @@ async function loadMore() {
   padding: 6px 10px;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: var(--font-size-sub);
   font-weight: 500;
   transition: background-color var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
 }
@@ -199,7 +199,7 @@ async function loadMore() {
 .vote-detail-user {
   display: inline-block;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-default);
@@ -213,7 +213,7 @@ async function loadMore() {
 .vote-detail-message {
   margin: 4px 0 0;
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: var(--font-size-sub);
   line-height: 1.55;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -229,7 +229,7 @@ async function loadMore() {
   border-radius: var(--radius-control);
   background: rgba(240, 68, 68, 0.08);
   color: var(--danger);
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
 }
 
 .vote-detail-more {

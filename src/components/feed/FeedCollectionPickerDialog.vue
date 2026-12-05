@@ -222,7 +222,7 @@ function confirm() {
 .collection-picker-tag,
 .collection-picker-status {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   color: var(--brand-primary);
 }
 

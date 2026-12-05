@@ -153,7 +153,7 @@ async function sendCard() {
   background: transparent;
   color: var(--text-primary);
   text-align: left;
-  font-size: 14px;
+  font-size: var(--font-size-body);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-default);
 }
@@ -170,7 +170,7 @@ async function sendCard() {
 }
 .share-contact-chevron {
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--font-size-caption);
 }
 .share-confirm {
   display: flex;
@@ -192,12 +192,12 @@ async function sendCard() {
   gap: 6px;
 }
 .share-recipient-label {
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   color: var(--text-secondary);
   flex-shrink: 0;
 }
 .share-recipient-name {
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -217,7 +217,7 @@ async function sendCard() {
   border-radius: var(--radius-card);
   background: rgba(239, 68, 68, 0.08);
   color: var(--danger);
-  font-size: 13px;
+  font-size: var(--font-size-sub);
   line-height: 1.45;
 }
 .share-empty {
@@ -236,12 +236,12 @@ async function sendCard() {
 }
 .share-empty p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-body);
   font-weight: 500;
   color: var(--text-primary);
 }
 .share-empty span {
-  font-size: 12.5px;
+  font-size: var(--font-size-caption);
   color: var(--text-tertiary);
 }
 </style>

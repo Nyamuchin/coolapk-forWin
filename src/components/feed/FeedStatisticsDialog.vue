@@ -171,35 +171,35 @@ void run();
 
 <style scoped>
 .stats-overview { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
-.stats-author, .stats-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 13px; }
+.stats-author, .stats-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: var(--font-size-sub); }
 .stats-author { overflow-wrap: anywhere; }
 .stats-author span, .stats-status, .stats-summary dt { color: var(--text-secondary); }
 .stats-summary { gap: 4px 14px; }
 .stats-summary div { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-.stats-summary dd { margin: 0; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.stats-status { margin: 10px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.stats-summary dd { margin: 0; font-size: var(--font-size-title-md); font-weight: 650; font-variant-numeric: tabular-nums; }
+.stats-status { margin: 10px 0 0; font-size: var(--font-size-sub); overflow-wrap: anywhere; }
 .stats-status button { margin-inline-start: 8px; }
 .stats-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0 16px; }
 .stats-toolbar .stats-status { margin: 0; font-variant-numeric: tabular-nums; }
 .stats-metrics { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-card); background: var(--background-secondary); }
-button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; font-size: var(--font-size-sub); cursor: pointer; }
 .stats-metrics button { border-color: transparent; background: transparent; }
 .stats-metrics button[aria-pressed="true"] { background: var(--surface); border-color: var(--border); font-weight: 600; }
 .stats-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 32px; align-items: start; }
 .device-ranking { min-width: 0; }
 .device-ranking header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.device-ranking h4 { margin: 0; font-size: 15px; font-weight: 650; }
+.device-ranking h4 { margin: 0; font-size: var(--font-size-title-sm); font-weight: 650; }
 .device-ranking header span, .device-rank-number, .device-rank-empty, .device-ranks small { color: var(--text-secondary); }
-.device-ranking header span { flex-shrink: 0; font-size: 13px; }
+.device-ranking header span { flex-shrink: 0; font-size: var(--font-size-sub); }
 .device-ranks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.device-ranks .device-rank-link { display: grid; grid-template-columns: 2.75em minmax(0, 1fr) 5.5em; align-items: baseline; gap: 8px; width: 100%; min-height: 40px; padding: 4px 6px; border: 0; text-align: start; font-size: 13px; font-variant-numeric: tabular-nums; }
+.device-ranks .device-rank-link { display: grid; grid-template-columns: 2.75em minmax(0, 1fr) 5.5em; align-items: baseline; gap: 8px; width: 100%; min-height: 40px; padding: 4px 6px; border: 0; text-align: start; font-size: var(--font-size-sub); font-variant-numeric: tabular-nums; }
 .device-rank-link:hover { background: var(--surface-hover); }
 .device-ranks strong { text-align: right; white-space: nowrap; }
 .device-ranks small { margin-inline-start: 3px; font-size: inherit; font-weight: normal; }
 .device-rank-model { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .device-rank-track { height: 7px; overflow: hidden; border-radius: var(--radius-sm); background: var(--background-secondary); }
 .device-rank-bar { height: 100%; border-radius: inherit; background: var(--info); transition: width 180ms ease-out; }
-.device-rank-empty { margin: 0; padding: 22px 14px; border-radius: var(--radius-card); background: var(--background-secondary); font-size: 13px; }
+.device-rank-empty { margin: 0; padding: 22px 14px; border-radius: var(--radius-card); background: var(--background-secondary); font-size: var(--font-size-sub); }
 .device-rank-more { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .device-rank-bar { transition: none; } }
 </style>
