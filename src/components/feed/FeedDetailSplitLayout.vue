@@ -30,6 +30,7 @@
 import { computed, onActivated, onMounted, onUnmounted, ref, watch } from 'vue';
 import { observeResizeOnFrame } from '../../utils/observeResizeOnFrame';
 import { usePersistedColumnResize } from '../../composables/usePersistedColumnResize';
+import { FEED_SPLIT_LEFT_MIN_WIDTH, FEED_SPLIT_RIGHT_MIN_WIDTH, feedSplitLeftWidth } from '../../utils/layoutBreakpoints';
 import FeedCard from './FeedCard.vue';
 import FeedDetailAside from './FeedDetailAside.vue';
 
@@ -47,9 +48,18 @@ watch(() => props.targetReplyId, id => { if (id) activeTab.value = 'replies'; },
 const container = ref<HTMLElement | null>(null);
 const containerWidth = ref(1000);
 const availableWidth = computed(() => Math.max(1, containerWidth.value - 8));
+// 左栏默认宽度对齐 UWP 的 Pane1Length：普通动态 420、图文 520。拖动仍然可覆盖。
+const articleFeed = computed(() => {
+  const feed = props.feed;
+  if (!feed) return false;
+  return feed.feedType === 'feedArticle'
+    || feed.feed_type === 'feedArticle'
+    || Number(feed.isHtmlArticle ?? feed.is_html_article ?? 0) === 1;
+});
+const defaultLeftWidth = computed(() => feedSplitLeftWidth(articleFeed.value));
 // 缩小窗口只限制显示宽度，不覆盖用户已经保存的位置。
-const limits = computed(() => ({ min: Math.min(420, availableWidth.value * .5), max: availableWidth.value - Math.min(320, availableWidth.value * .4) }));
-const { visibleWidth: leftWidth, dragging, startResize, resetWidth, restoreWidth, resizeWithKeyboard } = usePersistedColumnResize({ storageKey: 'coolapk_feed_detail_left_width', defaultWidth: () => availableWidth.value * .45, limits: () => limits.value });
+const limits = computed(() => ({ min: Math.min(FEED_SPLIT_LEFT_MIN_WIDTH, availableWidth.value * .5), max: availableWidth.value - Math.min(FEED_SPLIT_RIGHT_MIN_WIDTH, availableWidth.value * .4) }));
+const { visibleWidth: leftWidth, dragging, startResize, resetWidth, restoreWidth, resizeWithKeyboard } = usePersistedColumnResize({ storageKey: 'coolapk_feed_detail_left_width', defaultWidth: () => defaultLeftWidth.value, limits: () => limits.value });
 let stopObserving: (() => void) | undefined;
 function measureWidth() { containerWidth.value = container.value?.getBoundingClientRect().width || containerWidth.value; }
 onMounted(() => {

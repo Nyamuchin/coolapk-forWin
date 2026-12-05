@@ -102,6 +102,7 @@ import { routeNavigationIsHistory } from '../../utils/routeScroll';
 import { logDiagnostic } from '../../utils/diagnosticLogger';
 import { animateTransformSlide, cancelTransformSlide, isRouteTransitionActive, readTranslateOffset } from '../../utils/compositorMotion';
 import { isRouteContainerMorphing } from '../../utils/containerTransform';
+import { isCompactNavigation } from '../../utils/layoutBreakpoints';
 
 const route = useRoute();
 const router = useRouter();
@@ -112,7 +113,8 @@ const imageViewerVisible = computed(() => Boolean(appStore.activeImageViewer) &&
 const mobileNavigationOpen = ref(false);
 const readingViewportWidth = ref(window.innerWidth);
 const sidebarViewportWidth = ref(readingViewportWidth.value);
-const compactSidebar = computed(() => sidebarViewportWidth.value <= 1100);
+// 折叠阈值与 UWP NavigationView 对齐（1008），见 utils/layoutBreakpoints.ts。
+const compactSidebar = computed(() => isCompactNavigation(sidebarViewportWidth.value));
 const hideHomeRightSidebar = computed(() => {
   const width = sidebarViewportWidth.value;
   if (width <= 1200) return true;

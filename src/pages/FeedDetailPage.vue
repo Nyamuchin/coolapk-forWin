@@ -71,7 +71,7 @@ import {
 } from '../utils/relatedLinks';
 import { logDiagnostic, summarizeDiagnosticError } from '../utils/diagnosticLogger';
 import FeedRelatedLinks from '../components/feed/FeedRelatedLinks.vue';
-import { useMobileLayout, useOfficialMobileFeedDetail, useWideSplitLayout } from '../composables/useOfficialMobileFeedDetail';
+import { useFeedSplitLayout, useMobileLayout, useOfficialMobileFeedDetail } from '../composables/useOfficialMobileFeedDetail';
 import { usePageTabTitle } from '../composables/usePageTabTitle';
 import { useSettingsStore } from '../stores/settings';
 import { provideDetailImageScope } from '../composables/useNoImageMode';
@@ -219,7 +219,15 @@ onDeactivated(() => { detailActive.value = false; stopHeaderObservation(); stopE
 // 触摸设备上它也是 false，于是平板会误入分栏。与点击侧（FeedCard 的
 // opensDetailOnClick 同样用 mobileLayout）保持同一判据。
 const mobileLayout = useMobileLayout();
-const isWideEnoughForSplit = useWideSplitLayout();
+// 图文动态要更宽才分栏：UWP 里图文用 876、普通动态用 804（TwoPaneView.MinWideModeWidth）。
+const isArticleFeed = computed(() => {
+  const feed = feedDetail.value;
+  if (!feed) return false;
+  return feed.feedType === 'feedArticle'
+    || feed.feed_type === 'feedArticle'
+    || Number(feed.isHtmlArticle ?? feed.is_html_article ?? 0) === 1;
+});
+const isWideEnoughForSplit = useFeedSplitLayout(() => isArticleFeed.value);
 // 右侧评论由总开关决定，与点击动态是否进入详情页无关；仍只在桌面宽窗口分栏。
 const useSplitLayout = computed(() =>
   settingsStore.settings.desktopCommentsOnRight

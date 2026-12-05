@@ -67,7 +67,8 @@ describe('AppShell', () => {
       PageTabBar: PageTabBarStub, NetworkStatusBanner: NetworkStatusBannerStub, MobileTopBar: MobileTopBarStub, MobileBottomNav: MobileBottomNavStub } } });
     try {
       const sidebar = wrapper.get('.main-sidebar-stub');
-      for (const width of [1196, 1204, 1096, 1104, 1096]) {
+      // 折叠阈值现在是 UWP NavigationView 的 1008：在 1000~1016 之间来回拖动。
+      for (const width of [1000, 1016, 996, 1012, 1000]) {
         window.innerWidth = width;
         window.dispatchEvent(new Event('resize'));
         await vi.advanceTimersByTimeAsync(40);
@@ -373,7 +374,8 @@ describe('AppShell', () => {
     Object.assign(routeState.value, { path: '/', fullPath: '/' });
     await nextTick();
     await wrapper.get('.open-right-comments').trigger('click');
-    Object.defineProperty(window, 'innerWidth', { value: 900, configurable: true, writable: true });
+    // 分栏阈值对齐 UWP 的 804：缩到窗口最小宽度 800 时会回退单栏并收起右侧评论。
+    Object.defineProperty(window, 'innerWidth', { value: 800, configurable: true, writable: true });
     window.dispatchEvent(new Event('resize'));
     await nextTick();
     expect(wrapper.find('.right-comments-stub').exists()).toBe(false);
