@@ -36,6 +36,9 @@
 
   --border: #e3e6e8;
   --border-light: #eceeef;
+  /* 悬停/聚焦时的描边加深一级。Windows 的卡片反馈几乎全靠描边，
+   * 只把 1px 线画得更清楚，比加投影更接近 Fluent 的克制感。 */
+  --border-strong: #cdd3d8;
   --divider: #eceef0;
 
   --shadow-dialog: 0 12px 32px rgba(0, 0, 0, 0.12);
@@ -75,6 +78,7 @@
 
   --border: #292c31;
   --border-light: #222529;
+  --border-strong: #3d4249;
   --divider: #23262a;
 
   --shadow-dialog: 0 12px 32px rgba(0, 0, 0, 0.55);

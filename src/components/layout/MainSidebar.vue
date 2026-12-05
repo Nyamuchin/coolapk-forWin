@@ -519,11 +519,11 @@ function getNavTitle(item: { key: string; label: string }): string {
   height: 40px;
   padding: 0 10px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   color: var(--text-secondary);
   font-size: var(--font-size-sub);
   font-weight: var(--font-weight-medium);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   line-height: 1;
   text-decoration: none;
   background: transparent;
@@ -534,8 +534,7 @@ function getNavTitle(item: { key: string; label: string }): string {
     background-color var(--duration-fast) var(--ease-default),
     border-color var(--duration-fast) var(--ease-default),
     color var(--duration-fast) var(--ease-default),
-    box-shadow var(--duration-fast) var(--ease-default),
-    transform var(--duration-fast) var(--ease-default);
+    box-shadow var(--duration-fast) var(--ease-default);
 }
 
 .nav-item:hover {
@@ -558,6 +557,26 @@ function getNavTitle(item: { key: string; label: string }): string {
   box-shadow: var(--sidebar-active-shadow);
   color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
+}
+
+/* UWP NavigationView 的选中态是「左侧 3px 竖条 + 淡色底」，不是整块高亮。
+ * 竖条贴在条目的左边缘，圆角跟随条目，选中位置在长列表里一眼可见。 */
+.nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: var(--radius-xs, 2px);
+  background-color: var(--brand-primary);
+  transform: translateY(-50%);
+}
+
+.main-sidebar.is-collapsed .nav-item.is-active::before,
+.main-sidebar.is-compact .nav-item.is-active::before {
+  left: 2px;
+  height: 14px;
 }
 
 .nav-item.is-active .nav-icon {

@@ -2205,11 +2205,11 @@ defineExpose({
 .feed-card {
   position: relative;
   background-color: var(--surface);
-  border-radius: var(--radius-card, 14px);
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   padding: var(--feed-card-padding, 16px) 18px;
   margin-bottom: var(--feed-card-gap, 12px);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   overflow: hidden;
 }
@@ -2286,8 +2286,17 @@ defineExpose({
 }
 
 .feed-card:hover {
-  background-color: var(--surface);
-  border-color: var(--border);
+  /* 桌面端鼠标是常驻输入设备，卡片必须对"悬停"给出可见反馈，否则用户判断不出
+   * 这一整块是否可点。移动端没有指针，这段只在 hover 可用的设备上生效。 */
+  border-color: var(--border-strong, var(--border));
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: none) {
+  .feed-card:hover {
+    border-color: var(--border);
+    box-shadow: none;
+  }
 }
 
 .feed-card.is-detail-mode {
@@ -2295,8 +2304,8 @@ defineExpose({
 }
 
 .feed-card.is-detail-mode:hover {
-  background-color: var(--surface);
   border-color: var(--border);
+  box-shadow: none;
 }
 
 .question-stats {

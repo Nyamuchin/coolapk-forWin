@@ -168,7 +168,8 @@ describe('设置页面交互', () => {
     expect(settings.settings.showPageTabBar).toBe(false);
     expect(settings.settings.disableAutoMobileMode).toBe(true);
     expect(settings.settings.desktopCommentsOnRight).toBe(false);
-    expect(settings.settings.fontSize).toBe(16);
+    // 默认正文 14px，点一次「+」到 15px（旧默认值也是 15，曾被误当成"没变"）。
+    expect(settings.settings.fontSize).toBe(15);
     const appearanceRows = wrapper.findAll('.setting-row');
     const desktopDetailRow = appearanceRows.find((row) => row.text().includes('点击动态进入详情页'))!;
     await desktopDetailRow.find('.switch-input').setValue(true);

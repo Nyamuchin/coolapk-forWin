@@ -2531,11 +2531,12 @@ async function refreshMobilePage() { await loadFeeds(true); }
   margin-inline: auto;
 }
 
+/* 桌面窗口里每条动态是独立卡片：保留四边描边与圆角。
+ * 移动端那种「去掉左右边框、圆角归零、卡片连成一片」的列表观感只在手机上没有违和感，
+ * 放到 1440 宽的桌面窗口里会显得像一张没有分组的表格。 */
 .feed-list-padding :deep(.feed-card) {
   margin-bottom: 0;
-  border-right: 0;
-  border-left: 0;
-  border-radius: 0;
+  border-radius: var(--radius-card);
 }
 
 .feed-list-padding.is-double-column {
@@ -2559,8 +2560,8 @@ async function refreshMobilePage() { await loadFeeds(true); }
   display: block;
   width: 100%;
   margin-bottom: 0;
-  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.08));
-  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   overflow: hidden;
   break-inside: avoid;
 }

@@ -5,34 +5,62 @@
   --app-safe-area-right: var(--android-safe-area-right, env(safe-area-inset-right, 0px));
   --app-safe-area-bottom: var(--android-safe-area-bottom, env(safe-area-inset-bottom, 0px));
   --app-safe-area-left: var(--android-safe-area-left, env(safe-area-inset-left, 0px));
-  /* 基础字号规范 */
-  --font-family-system: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  /* 基础字号规范
+   * Windows 版按 Fluent 2 的类型阶梯取值（Caption 12 / Body 14 / BodyStrong 14 /
+   * Subtitle 16 / Title 20）。原移动端基线正文 15.5px 在 1440 宽的窗口里显得虚胖，
+   * 且与系统设置、文件资源管理器的字号对不上，切换应用时会有明显的"网页感"。
+   * 中文字形在 14px 下由微软雅黑 UI 渲染，仍是同一套感知尺寸。 */
+  --font-family-system: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-family-base: var(--font-family-system);
-  --font-size-title-lg: 24px;
-  --font-size-title-md: 19px;
-  --font-size-title-sm: 17px;
-  --font-size-body: 15.5px;
-  --font-size-sub: 14.5px;
-  --font-size-caption: 13px;
-  --font-size-btn: 14.5px;
+  --font-size-title-lg: 20px;
+  --font-size-title-md: 16px;
+  --font-size-title-sm: 15px;
+  --font-size-body: 14px;
+  --font-size-sub: 13px;
+  --font-size-caption: 12px;
+  --font-size-btn: 13px;
 
   --font-weight-regular: 400;
-  --font-weight-medium: 550;
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 650;
+  --font-weight-bold: 700;
 
-  --line-height-body: 1.65;
-  --line-height-sub: 1.55;
-  --line-height-caption: 1.45;
+  --line-height-body: 1.6;
+  --line-height-sub: 1.5;
+  --line-height-caption: 1.4;
 
-  /* 基础圆角规范 */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-control: 8px;
-  --radius-card: 10px;
-  --radius-dialog: 14px;
-  --radius-large: 18px;
+  /* 基础圆角规范
+   * 取值对齐 WinUI 的 ControlCornerRadius = 4 与 OverlayCornerRadius = 8：
+   * 控件（按钮、输入框、标签页）用 4px 才是 Windows 的手感，卡片/浮层用 8px。
+   * 原 10/14/18 的柔和圆角是移动端审美，在桌面窗口里会显得发"圆润"。 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-dialog: 8px;
+  --radius-large: 8px;
   --radius-pill: 9999px;
+  /* 旧代码里还散落着 --radius-md / --radius-lg / --radius-xl / --radius-full
+   * 这四个名字，原定义在已删除的 designTokens.css 里。补成同一套阶梯的别名，
+   * 避免这些位置的圆角退化成 0 或落到各自写的兜底值上，造成同类控件圆角不一。 */
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-dialog);
+  --radius-full: var(--radius-pill);
+
+  /* 高度层级（Fluent 2 Elevation）
+   * Windows 的阴影很克制，几乎由 1px 描边承担层级；这里保留两档极轻投影，
+   * 只在卡片悬停与弹层时叠加，避免出现移动端那种厚重的大范围投影。 */
+  --shadow-flat: 0 0 2px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 0 2px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 0 2px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 32px 64px rgba(0, 0, 0, 0.19), 0 2px 21px rgba(0, 0, 0, 0.15);
+  /* 旧代码里有 24 处直接写 var(--shadow-sm/md/lg) 却从未定义过这几个名字，
+   * 浏览器遇到未知变量会把整条 box-shadow 判为无效——那些卡片其实一直没有阴影。
+   * 这里补成同一套高度阶梯的别名，既修好历史遗漏，也不改动调用点。 */
+  --shadow-sm: var(--shadow-flat);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-hover);
 
   /* 基础间距系统 */
   --space-1: 4px;

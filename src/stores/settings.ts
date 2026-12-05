@@ -7,6 +7,7 @@ import { invoke as invokeRuntime, isWebBuild } from '../api/runtime';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { resolveDeviceIdentity } from '../utils/devicePresets';
 import { resolveDesktopCommentsOnRight } from '../utils/desktopCommentsPreference';
+import { DEFAULT_FONT_SIZE, resolveFontSize } from '../utils/fontSizePreference';
 import { normalizeSearchTabOrder } from '../utils/searchTabOrder';
 import { normalizeLightBackground, buildLightBackground } from '../utils/lightBackground';
 import { buildCustomThemeColors } from '../utils/themeColors';
@@ -154,7 +155,8 @@ const defaultSettings: AppSettings = {
   density: 'standard',
   feedLayout: 'single',
   fontFamily: '',
-  fontSize: 15,
+  fontSize: DEFAULT_FONT_SIZE,
+  fontSizeDefaultMigrated: true,
   zoom: DEFAULT_ZOOM,
   zoomManuallySet: false,
   sidebarCollapsed: false,
@@ -345,7 +347,8 @@ export function normalizeSettings(value: unknown): AppSettings {
   if (isOneOf(source.messageEnterBehavior, ['send', 'newline'])) result.messageEnterBehavior = source.messageEnterBehavior;
   if (isOneOf(source.imageOpenMode, ['internal', 'system'])) result.imageOpenMode = source.imageOpenMode;
   if (isOneOf(source.updateChannel, ['stable', 'beta'])) result.updateChannel = source.updateChannel;
-  result.fontSize = readNumber(source.fontSize, result.fontSize, 12, 20);
+  result.fontSize = readNumber(resolveFontSize(source.fontSize, source.fontSizeDefaultMigrated), result.fontSize, 12, 20);
+  result.fontSizeDefaultMigrated = true;
   result.zoom = readNumber(source.zoom, result.zoom, MIN_ZOOM, MAX_ZOOM);
   result.zoomManuallySet = readBoolean(source.zoomManuallySet, result.zoomManuallySet);
   result.sidebarCollapsed = readBoolean(source.sidebarCollapsed, result.sidebarCollapsed);

@@ -17,10 +17,12 @@
   white-space: nowrap;
 }
 
-/* 全局现代极简浅灰细滚动条（替代系统粗重深黑滑块） */
+/* 全局滚动条：Win11 的资源管理器、设置都用 12px 左右的细滚动条，
+ * 6px 在 4K/高缩放下几乎点不中，这里按桌面指针的命中面积放宽到 10px。
+ * 轨道透明、滑块用描边级灰色，悬停加深，不抢内容区的注意力。 */
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 *::-webkit-scrollbar-track {
@@ -28,13 +30,16 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--border, rgba(0, 0, 0, 0.16));
+  background: var(--border-strong, rgba(0, 0, 0, 0.22));
+  border: 2px solid transparent;
+  background-clip: content-box;
   border-radius: var(--radius-pill, 9999px);
   transition: background-color 0.2s ease;
 }
 
 *::-webkit-scrollbar-thumb:hover {
   background: var(--text-tertiary, rgba(0, 0, 0, 0.35));
+  background-clip: content-box;
 }
 
 *::-webkit-scrollbar-corner {
@@ -49,16 +54,18 @@
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--border, rgba(0, 0, 0, 0.16));
+  background: var(--border-strong, rgba(0, 0, 0, 0.22));
+  border: 2px solid transparent;
+  background-clip: content-box;
   border-radius: var(--radius-pill);
 }
 

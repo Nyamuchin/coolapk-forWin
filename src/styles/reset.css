@@ -29,6 +29,19 @@ button, input, select, textarea {
   background: none;
 }
 
+/* Windows 是键盘与鼠标并存的平台：键盘 Tab 走一遍界面必须能看见焦点在哪。
+ * 上面关掉了默认 outline（它在暗色界面里是一圈刺眼的蓝框），这里用 Fluent 的
+ * 2px 强调色描边补回来，且只对键盘操作生效，鼠标点击不出现。 */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 button {
   cursor: pointer;
 }

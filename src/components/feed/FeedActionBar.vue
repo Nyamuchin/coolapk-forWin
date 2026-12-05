@@ -252,10 +252,12 @@ defineExpose({ notifyShareSuccess });
   min-width: 0;
   gap: 5px;
   color: var(--text-tertiary);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--font-size-btn);
+  font-weight: var(--font-weight-medium);
   padding: 6px 6px;
-  border-radius: 18px;
+  /* 操作按钮是控件不是胶囊：4px 圆角与 Fluent 的其他按钮保持一致，
+   * 18px 的全圆角在桌面窗口里会显得像手机上的浮动标签。 */
+  border-radius: var(--radius-control);
   background: transparent;
   border: none;
   cursor: pointer;

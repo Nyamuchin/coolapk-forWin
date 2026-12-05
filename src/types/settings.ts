@@ -142,6 +142,8 @@ export interface AppSettings {
   feedLayout: FeedLayout;
   fontFamily: FontFamily;
   fontSize: number;
+  /** 正文字号默认值由 15px 改为 Fluent 的 14px 后应用的一次性迁移；之后尊重用户手动调整。 */
+  fontSizeDefaultMigrated: boolean;
   zoom: number;
   zoomManuallySet: boolean;
   sidebarCollapsed: boolean;

@@ -236,7 +236,7 @@ describe('settings store', () => {
     theme: 'system',
     density: 'standard',
     fontFamily: '',
-    fontSize: 15,
+    fontSize: 14,
     zoom: 100,
     accentColor: 'green',
     collapseLines: 12,
