@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
+import { watch } from 'vue';
 import { getCurrent, onOpenUrl } from '@tauri-apps/plugin-deep-link';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '@tauri-apps/api/core';
@@ -12,6 +13,7 @@ import { router } from './router';
 import { CoolapkTauriAPI } from './api/coolapk';
 import { isWebBuild } from './api/runtime';
 import { useAppStore } from './stores/app';
+import { useNotificationStore } from './stores/notifications';
 import { useSettingsStore } from './stores/settings';
 import { setupGlobalAlertProxy } from './utils/toast';
 import { normalizeCoolapkDeepLink } from './utils/coolapkRoute';
@@ -185,6 +187,50 @@ async function setupTrayActions() {
   }
 }
 
+/**
+ * 把未读数同步到任务栏角标。
+ *
+ * 角标是 Windows 用户判断「这个应用有没有新消息」的第一入口，
+ * 比窗口内的红点更早被看到；关闭到托盘后更是唯一的提示。
+ * 用 watch 而不是在每个改未读数的地方手动调用：未读数有十来处写入点，
+ * 集中在 store 上监听才能保证不漏。
+ */
+function setupTaskbarBadge() {
+  if (!isTauri()) return;
+  const notifications = useNotificationStore(pinia);
+  let last = -1;
+  watch(
+    () => notifications.unreadCount,
+    (count) => {
+      const value = Math.max(0, Number(count) || 0);
+      if (value === last) return;
+      last = value;
+      invoke('set_taskbar_badge', { count: value }).catch((error) => {
+        logDiagnostic('warn', 'app', 'taskbar_badge_failed', summarizeDiagnosticError(error));
+      });
+    },
+    { immediate: true },
+  );
+}
+
+/**
+ * 处理 JumpList 传进来的 `--route=`。
+ *
+ * 原生侧在窗口创建前就把参数存起来了，这里取走并跳转；
+ * 取走后原生存的那份会清空，热重载或二次挂载不会重复跳。
+ */
+async function setupStartupRoute() {
+  if (!isTauri()) return;
+  try {
+    const route = await invoke<string | null>('take_startup_route');
+    if (!route || !route.startsWith('/')) return;
+    await router.isReady();
+    if (router.resolve(route).matched.length) await router.push(route);
+  } catch (error) {
+    logDiagnostic('warn', 'app', 'startup_route_unavailable', summarizeDiagnosticError(error));
+  }
+}
+
 async function prepareWebImageRequests() {
   if (!isWebBuild || !navigator.serviceWorker) return;
   const workers = navigator.serviceWorker;
@@ -244,8 +290,10 @@ async function bootstrap() {
   // 设置文件在应用挂载前读取；缩放等依赖 #app 的外观设置需在挂载后再应用一次。
   settingsStore.applyAppearance();
   await applyWindowBackdrop();
+  await setupStartupRoute();
   await setupDeepLinkHandling();
   await setupTrayActions();
+  setupTaskbarBadge();
   logDiagnostic('info', 'app', 'ready');
   const readyAt = Date.now();
   window.setInterval(() => {

@@ -8,6 +8,8 @@ pub mod download_manager;
 mod windows_tile;
 #[cfg(windows)]
 mod windows_appearance;
+#[cfg(windows)]
+mod windows_taskbar;
 mod data_migration;
 
 use coolapk::client::CoolapkClient;
@@ -194,6 +196,9 @@ static CLOSE_TO_TRAY: AtomicBool = AtomicBool::new(false);
 static START_MINIMIZED: AtomicBool = AtomicBool::new(false);
 static REMEMBER_WINDOW_STATE: AtomicBool = AtomicBool::new(true);
 static ALWAYS_ON_TOP: AtomicBool = AtomicBool::new(false);
+
+/// 启动参数里的 `--route=`（JumpList 任务），由前端在启动时取走。
+static STARTUP_ROUTE: Mutex<Option<String>> = Mutex::new(None);
 
 /// 恢复主窗口，供托盘、单实例和 macOS Dock 重新打开事件共用。
 #[cfg(desktop)]
@@ -640,6 +645,42 @@ fn get_window_backdrop() -> String {
     }
 }
 
+/// 未读数角标：传 0 或 null 清除。
+///
+/// 前端在通知仓库的未读数变化时调用；任务栏角标是 Windows 用户判断
+/// 「这个应用有没有新消息」的第一入口，比窗口内的红点更早被看到。
+#[tauri::command]
+fn set_taskbar_badge(app: tauri::AppHandle, count: Option<u32>) -> Result<(), String> {
+    #[cfg(windows)]
+    if let Some(window) = app.get_webview_window("main") {
+        windows_taskbar::set_badge(&window, count)?;
+    }
+    #[cfg(not(windows))]
+    let _ = (app, count);
+    Ok(())
+}
+
+/// 任务栏进度条：`total` 传 0 表示清除（下载完成或取消时用）。
+#[tauri::command]
+fn set_taskbar_progress(app: tauri::AppHandle, completed: u64, total: u64) -> Result<(), String> {
+    #[cfg(windows)]
+    if let Some(window) = app.get_webview_window("main") {
+        windows_taskbar::set_progress(&window, completed, total)?;
+    }
+    #[cfg(not(windows))]
+    let _ = (app, completed, total);
+    Ok(())
+}
+
+/// 取走启动参数里的 `--route=`（JumpList 任务用），取一次就清空。
+///
+/// 不用 deep link 是因为 JumpList 的 `IShellLinkW` 只能传命令行参数；
+/// 走深链会额外依赖协议注册是否成功，命令行参数在便携版里也照样有效。
+#[tauri::command]
+fn take_startup_route() -> Option<String> {
+    STARTUP_ROUTE.lock().ok().and_then(|mut slot| slot.take())
+}
+
 #[tauri::command]
 fn set_window_theme(app: tauri::AppHandle, theme: Option<String>) -> Result<(), String> {
     if let Some(w) = app.get_webview_window("main") {
@@ -1046,6 +1087,11 @@ pub fn run() {
     // 必须在任何插件读取配置文件之前完成迁移：包身份换成 com.coolapk.windows 之后，
     // 旧版 com.coolapk.desktop 目录下的登录态、设置、收藏索引都要先搬过来。
     let migration_report = data_migration::migrate_legacy_app_data();
+    // JumpList 的任务项以 `--route=/xxx` 传参，先在这里收好，等前端启动后来取。
+    #[cfg(windows)]
+    if let Ok(mut slot) = STARTUP_ROUTE.lock() {
+        *slot = windows_taskbar::route_from_args(std::env::args());
+    }
     let context = tauri::generate_context!();
     #[cfg(desktop)]
     let context = {
@@ -1195,6 +1241,15 @@ pub fn run() {
                     let _ = window.set_background_color(Some(background));
                     log::info!("窗口材质：{backdrop}");
                     windows_appearance::install_snap_hook(&window);
+                }
+                // JumpList 只在未打包或已打包但带 AppUserModelID 时才有意义；
+                // 失败不影响主流程，记一条日志即可。
+                windows_taskbar::ensure_app_user_model_id();
+                match windows_taskbar::apply_jump_list() {
+                    Ok(()) => log::info!("任务栏跳转列表已写入：发动态 / 搜索 / 消息 / 收藏"),
+                    // 未打包的调试程序没有 Start 菜单登记，shell 会拒绝写入用户任务；
+                    // 安装成 MSIX/NSIS 后身份由清单给出，这里才会成功。属预期降级。
+                    Err(error) => log::warn!("JumpList 未写入（未打包运行时属预期）：{error}"),
                 }
             }
             #[cfg(any(target_os = "windows", target_os = "linux"))]
@@ -1728,6 +1783,9 @@ pub fn run() {
             set_window_theme,
             set_snap_button_rect,
             get_window_backdrop,
+            set_taskbar_badge,
+            set_taskbar_progress,
+            take_startup_route,
             set_window_background_color,
             set_android_system_bar_theme,
             get_android_safe_area,
