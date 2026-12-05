@@ -127,7 +127,7 @@ defineProps<{ links: FeedRelatedLink[] }>();
   vertical-align: 1px;
   margin-right: 6px;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background-color: var(--brand-soft);
   color: var(--brand-primary);
   font-size: 11px;

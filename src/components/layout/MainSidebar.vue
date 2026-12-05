@@ -706,7 +706,7 @@ function getNavTitle(item: { key: string; label: string }): string {
   padding: 0;
   gap: 0;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .main-sidebar.is-collapsed .nav-badge,

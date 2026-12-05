@@ -1054,7 +1054,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
 .device-thumb {
   width: 46px;
   height: 46px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   flex-shrink: 0;
   background: #fff;
@@ -1130,7 +1130,7 @@ defineExpose({ toggleComments, handleCollapseComments, showComments });
   padding: 7px 15px;
   background: var(--surface, #ffffff);
   border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);

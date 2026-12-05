@@ -49,7 +49,7 @@ function selectLayout(layout: FeedLayout) {
   margin-right: 12px;
   padding: 3px;
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.08));
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--background-secondary, rgba(0, 0, 0, 0.03));
 }
 
@@ -62,7 +62,7 @@ function selectLayout(layout: FeedLayout) {
   height: 28px;
   padding: 0 9px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   color: var(--text-tertiary);
   background: transparent;
   font-size: 12px;

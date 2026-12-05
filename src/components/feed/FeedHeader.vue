@@ -259,7 +259,7 @@ function normalizeTimestamp(value: number | string): number | null {
 </script>
 
 <style scoped>
-.self-only-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; background: var(--surface-hover); color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+.self-only-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--surface-hover); color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
 .self-only-badge i { font-size: 10px; }
 .feed-header {
   position: relative;

@@ -422,7 +422,7 @@ watch(() => props.gifAutoPlay, enabled => {
   height: auto;
   max-height: 520px;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .live-photo-preview.is-single.is-long :deep(.grid-img img) {
@@ -459,7 +459,7 @@ watch(() => props.gifAutoPlay, enabled => {
   z-index: 2;
   display: inline-block;
   padding: 3px 8px 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.78);
   color: #222222;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
@@ -502,7 +502,7 @@ watch(() => props.gifAutoPlay, enabled => {
   gap: 6px;
   padding: 5px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.65);
   color: #ffffff;
   font-size: 12px;

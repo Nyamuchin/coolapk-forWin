@@ -181,8 +181,8 @@ void run();
 .stats-status button { margin-inline-start: 8px; }
 .stats-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0 16px; }
 .stats-toolbar .stats-status { margin: 0; font-variant-numeric: tabular-nums; }
-.stats-metrics { display: inline-flex; gap: 4px; padding: 3px; border-radius: 9px; background: var(--background-secondary); }
-button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.stats-metrics { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-card); background: var(--background-secondary); }
+button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .stats-metrics button { border-color: transparent; background: transparent; }
 .stats-metrics button[aria-pressed="true"] { background: var(--surface); border-color: var(--border); font-weight: 600; }
 .stats-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 32px; align-items: start; }
@@ -197,9 +197,9 @@ button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); b
 .device-ranks strong { text-align: right; white-space: nowrap; }
 .device-ranks small { margin-inline-start: 3px; font-size: inherit; font-weight: normal; }
 .device-rank-model { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
-.device-rank-track { height: 7px; overflow: hidden; border-radius: 4px; background: var(--background-secondary); }
+.device-rank-track { height: 7px; overflow: hidden; border-radius: var(--radius-sm); background: var(--background-secondary); }
 .device-rank-bar { height: 100%; border-radius: inherit; background: var(--info); transition: width 180ms ease-out; }
-.device-rank-empty { margin: 0; padding: 22px 14px; border-radius: 8px; background: var(--background-secondary); font-size: 13px; }
+.device-rank-empty { margin: 0; padding: 22px 14px; border-radius: var(--radius-card); background: var(--background-secondary); font-size: 13px; }
 .device-rank-more { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .device-rank-bar { transition: none; } }
 </style>

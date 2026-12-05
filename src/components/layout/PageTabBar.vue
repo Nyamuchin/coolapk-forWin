@@ -326,7 +326,7 @@ onUnmounted(() => {
   width: 2px;
   content: '';
   background: var(--brand-primary);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }
 
 .page-tab.drop-before::before {
@@ -391,7 +391,7 @@ onUnmounted(() => {
   color: var(--text-tertiary);
   background: transparent;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   opacity: 0;
   cursor: pointer;
 }
@@ -418,7 +418,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   background: transparent;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
@@ -457,7 +457,7 @@ onUnmounted(() => {
   color: var(--text-primary);
   background: transparent;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   font-size: 12px;
   text-align: left;
   cursor: pointer;

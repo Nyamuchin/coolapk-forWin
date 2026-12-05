@@ -140,8 +140,8 @@ svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .chart-guide { stroke: var(--chart-color); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
 .chart-marker { position: absolute; width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--chart-color); transform: translate(-50%, -50%); pointer-events: none; }
 .chart-x-label { position: absolute; top: calc(100% + 9px); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
-.chart-empty { margin: 0; padding: 22px 14px; border-radius: 8px; background: var(--background-secondary); }
-.chart-replies { min-height: 36px; padding-inline: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.chart-empty { margin: 0; padding: 22px 14px; border-radius: var(--radius-card); background: var(--background-secondary); }
+.chart-replies { min-height: 36px; padding-inline: 10px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text-primary); font: inherit; cursor: pointer; }
 .chart-replies:not(:disabled):hover { background: var(--surface-hover); }
 .chart-replies:disabled { opacity: 0.55; cursor: default; }
 </style>

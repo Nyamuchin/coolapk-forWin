@@ -195,7 +195,7 @@ function confirm() {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: var(--text-inverse);
   background: var(--surface);
 }

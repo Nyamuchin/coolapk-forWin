@@ -79,16 +79,16 @@ async function loadAll() {
 </script>
 
 <style scoped>
-.reply-search-bar { display: flex; align-items: center; gap: 10px; padding-inline: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-hover); color: var(--text-secondary); }
+.reply-search-bar { display: flex; align-items: center; gap: 10px; padding-inline: 12px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-hover); color: var(--text-secondary); }
 .reply-search-bar:focus-within { border-color: var(--brand-primary); }
 .reply-search-bar input { flex: 1; min-width: 0; min-height: 42px; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; }
 .reply-search-scope { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 42px; color: var(--text-secondary); font-size: 13px; }
-.reply-search-scope button, .reply-search-more { min-height: 36px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
+.reply-search-scope button, .reply-search-more { min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
 .reply-search-scope button:hover, .reply-search-more:hover { background: var(--surface-hover); }
 .reply-search-scope button:disabled { opacity: 0.55; cursor: wait; }
 .reply-search-results { list-style: none; padding: 0; margin: 0; }
 .reply-search-results li { border-top: 1px solid var(--border-light); }
-.reply-search-results button { display: grid; gap: 4px; width: 100%; padding: 10px 8px; border: 0; border-radius: 6px; text-align: start; background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
+.reply-search-results button { display: grid; gap: 4px; width: 100%; padding: 10px 8px; border: 0; border-radius: var(--radius-sm); text-align: start; background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
 .reply-search-results button:hover { background: var(--surface-hover); }
 .reply-search-results span { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; color: var(--text-secondary); }
 .reply-search-empty { margin: 12px 0; color: var(--text-secondary); }

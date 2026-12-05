@@ -2133,19 +2133,19 @@ defineExpose({
 
 <style scoped>
 .feed-pinned-label { position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: #f44336; font-size: 12px; }
-.feed-target-chip.rating-detail-target { display: flex; width: 100%; max-width: 680px; height: auto; min-height: 80px; border-radius: 10px; padding: 14px; gap: 12px; background: var(--background-secondary); align-items: center; }
+.feed-target-chip.rating-detail-target { display: flex; width: 100%; max-width: 680px; height: auto; min-height: 80px; border-radius: var(--radius-card); padding: 14px; gap: 12px; background: var(--background-secondary); align-items: center; }
 .rating-detail-target .target-chip-media { width: 46px; height: 46px; min-width: 46px; max-width: 46px; min-height: 46px; max-height: 46px; }
 .rating-detail-target :deep(.target-chip-logo) { width: 46px !important; height: 46px !important; }
 .rating-detail-target .target-chip-text { flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; }
 .rating-detail-target .target-chip-title,.rating-detail-target .target-chip-subtitle { max-width: 100%; }
 .rating-detail-target .target-chip-title { display: flex; gap: 6px; align-items: center; font-size: 16px; }
-.rating-target-type { border: 1px solid var(--brand-primary); color: var(--brand-primary); border-radius: 4px; padding: 1px 4px; font-size: 12px; }
+.rating-target-type { border: 1px solid var(--brand-primary); color: var(--brand-primary); border-radius: var(--radius-sm); padding: 1px 4px; font-size: 12px; }
 .rating-target-score { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
 .rating-target-score strong { font-size: 28px; line-height: 1; }
 .rating-target-score > span { display: flex; gap: 3px; }
-.rating-target-score i { display: grid; place-items: center; width: 12px; height: 12px; font-size: 8px; border-radius: 2px; background: var(--border-color); color: white; }
+.rating-target-score i { display: grid; place-items: center; width: 12px; height: 12px; font-size: 8px; border-radius: var(--radius-xs); background: var(--border-color); color: white; }
 .rating-target-score i.active { background: #ffb900; }
-.official-hot-reply { position: relative; display: block; width: 100%; border: 0; border-radius: 9px; margin-top: 12px; padding: 28px 10px 12px; background: var(--surface-hover); text-align: left; color: var(--text-primary); font: inherit; }
+.official-hot-reply { position: relative; display: block; width: 100%; border: 0; border-radius: var(--radius-card); margin-top: 12px; padding: 28px 10px 12px; background: var(--surface-hover); text-align: left; color: var(--text-primary); font: inherit; }
 .hot-reply-likes { position: absolute; top: 0; left: 0; background: var(--brand-primary); color: white; border-radius: 9px 0 7px 0; padding: 2px 10px; font-size: 11px; }
 .hot-reply-copy { font-size: 14px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hot-reply-user { color: var(--brand-primary); }
@@ -2189,7 +2189,7 @@ defineExpose({
 .is-official-mobile-detail .more-menu { position: fixed; top: calc(70px + var(--app-safe-area-top, 0px)); right: 12px; z-index: 70; }
  .is-official-mobile-detail .more-menu-backdrop { z-index: 65; background: #0009; }
 .is-official-mobile-detail .official-share-sheet { top: auto; bottom: 0; left: 0; right: 0; border-radius: 14px 14px 0 0; border: 0; max-height: 75vh; overflow-y: auto; padding: 12px 0 0; background: var(--surface); }
-.official-share-handle { width: 32px; height: 4px; margin: 0 auto 20px; border-radius: 3px; background: var(--border); }
+.official-share-handle { width: 32px; height: 4px; margin: 0 auto 20px; border-radius: var(--radius-xs); background: var(--border); }
 .official-share-tools, .official-share-destinations { display: flex; gap: 0; padding: 0 12px; }
 .official-share-tools { margin-bottom: 36px; }
 .official-share-destinations { overflow-x: auto; margin-bottom: 30px; }
@@ -2199,7 +2199,7 @@ defineExpose({
 .official-share-tools i, .official-share-destinations i { font-size: 22px; }
 .official-share-cancel { width: 100%; border: 0; padding: 18px 0 max(18px, env(safe-area-inset-bottom)); background: var(--background-secondary); color: var(--text-primary); font: inherit; font-size: 16px; cursor: pointer; }
 .desktop-share-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(280px, calc(100vw - 48px)); padding: 8px; border-bottom: 1px solid var(--border-light); }
-.desktop-share-tools button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 0; border-radius: 8px; background: transparent; color: var(--text-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.desktop-share-tools button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--text-primary); font: inherit; font-size: 12px; cursor: pointer; }
 .desktop-share-tools button:hover { background: var(--surface-hover); color: var(--brand-primary); }
 .desktop-share-tools i { font-size: 20px; }
 .feed-card {
@@ -2335,7 +2335,7 @@ defineExpose({
   max-width: 680px;
   padding: 6px 12px;
   margin: 8px 0;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: var(--background-secondary);
   color: var(--text-primary);
   text-decoration: none;
@@ -2351,7 +2351,7 @@ defineExpose({
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .shared-link-copy {
@@ -2375,7 +2375,7 @@ defineExpose({
 .quoted-feed-box {
   background: var(--background-secondary, rgba(0, 0, 0, 0.03));
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   padding: 10px 14px;
   margin: 8px 0;
   display: flex;
@@ -2444,7 +2444,7 @@ defineExpose({
   width: fit-content;
   height: 30px;
   padding: 0 10px 0 5px;
-  border-radius: 15px;
+  border-radius: var(--radius-pill);
   background: var(--background-secondary, rgba(0, 0, 0, 0.04));
   border: 1px solid var(--border-light, rgba(0, 0, 0, 0.06));
   cursor: pointer;
@@ -2466,7 +2466,7 @@ defineExpose({
   max-width: 20px;
   min-height: 20px;
   max-height: 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -2477,7 +2477,7 @@ defineExpose({
 .target-chip-logo {
   width: 20px !important;
   height: 20px !important;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: transparent !important;
 }
 
@@ -2485,13 +2485,13 @@ defineExpose({
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .target-chip-icon {
   width: 20px;
   height: 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2565,7 +2565,7 @@ defineExpose({
   padding: 7px 15px;
   background: var(--surface, #ffffff);
   border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
@@ -2691,7 +2691,7 @@ defineExpose({
 
 .history-version.is-current {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--brand-primary);
   background-color: var(--brand-soft);
 }
@@ -2722,7 +2722,7 @@ defineExpose({
   font-size: 11px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   letter-spacing: 0.2px;
 }
 
@@ -2757,7 +2757,7 @@ defineExpose({
   border-bottom: 1.5px solid var(--diff-insert-border, #10b981);
   padding: 1px 4px;
   margin: 0 1px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   font-weight: 600;
   display: inline;
 }
@@ -2769,7 +2769,7 @@ defineExpose({
   opacity: 0.85;
   padding: 1px 4px;
   margin: 0 1px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   font-weight: normal;
   display: inline;
 }

@@ -148,7 +148,7 @@ async function sendCard() {
   width: 100%;
   min-height: 48px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   padding: 8px 10px;
   background: transparent;
   color: var(--text-primary);
@@ -182,7 +182,7 @@ async function sendCard() {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--background-secondary);
 }
 .share-recipient-info {
@@ -208,13 +208,13 @@ async function sendCard() {
   display: flex;
   justify-content: center;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--background-secondary);
 }
 .share-error {
   margin: 0;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: rgba(239, 68, 68, 0.08);
   color: var(--danger);
   font-size: 13px;

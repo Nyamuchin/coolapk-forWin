@@ -2523,7 +2523,7 @@ async function handleSend() {
   background: var(--primary-light, rgba(0, 190, 100, 0.1));
   outline: 2px solid var(--primary-color, #00b968);
   outline-offset: -2px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   scroll-margin-block: 80px;
   animation: notificationCommentPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2632,7 +2632,7 @@ async function handleSend() {
 .official-detail-comments .comment-like-btn.is-liked { color: var(--brand-primary); }
 .official-detail-comments .comment-actions i { font-size: 18px; }
 .official-detail-comments .sub-reply-thread { grid-row: 5; grid-column: 1 / -1; margin: 12px 0 0; }
-.official-detail-comments .sub-reply-thread { border: 0; padding: 8px; border-radius: 8px; background: var(--surface-hover); }
+.official-detail-comments .sub-reply-thread { border: 0; padding: 8px; border-radius: var(--radius-card); background: var(--surface-hover); }
 .official-detail-comments .sub-reply-row { display: block; padding: 2px 0; }
 .official-detail-comments .sub-reply-avatar, .official-detail-comments .sub-reply-row .user-hover-trigger:has(.sub-reply-avatar), .official-detail-comments .sub-reply-actions { display: none; }
 .official-detail-comments .sub-reply-main { display: block; }
@@ -2650,7 +2650,7 @@ async function handleSend() {
 .official-composer-layer .comment-rich-editor { flex-shrink: 0; min-height: 52px; max-height: min(120px, calc(var(--app-viewport-height, 100dvh) * .2)); }
 .official-composer-layer .comment-media-preview { flex-shrink: 0; max-height: 76px; overflow-y: auto; }
 .official-composer-emoji,
-.aside-composer-emoji { height: min(320px, calc(var(--app-viewport-height, 100dvh) * .4)); min-height: 0; flex-shrink: 1; margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.aside-composer-emoji { height: min(320px, calc(var(--app-viewport-height, 100dvh) * .4)); min-height: 0; flex-shrink: 1; margin-top: 8px; border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
 .official-composer-emoji :deep(.categorized-emoji-panel),
 .aside-composer-emoji :deep(.categorized-emoji-panel) { height: 100%; }
 .desktop-reply-composer .comment-composer-box { width: min(640px, 100%); align-self: center; }
@@ -2669,12 +2669,12 @@ async function handleSend() {
 .feed-comment-section.aside-comments { margin-top: 0; padding: 0; background: transparent; border: none; box-shadow: none; }
 
 .comment-inline-search { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 12px; color: var(--text-secondary); font-size: 12px; }
-.comment-search-field { display: flex; align-items: center; flex: 1 1 220px; gap: 8px; min-width: 0; padding-inline: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-hover); }
+.comment-search-field { display: flex; align-items: center; flex: 1 1 220px; gap: 8px; min-width: 0; padding-inline: 10px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-hover); }
 .comment-search-field:focus-within { border-color: var(--text-secondary); }
 .comment-search-field input { flex: 1; min-width: 0; min-height: 36px; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; font-size: 14px; }
-.comment-inline-search button { min-height: 36px; padding-inline: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.comment-inline-search button { min-height: 36px; padding-inline: 9px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text-primary); font: inherit; cursor: pointer; }
 .comment-inline-search button:disabled { opacity: 0.55; cursor: wait; }
-.feed-comment-section :deep(mark.search-highlight) { padding-inline: 1px; border-radius: 3px; background: color-mix(in srgb, #eab308 34%, var(--surface)); color: var(--text-primary); }
+.feed-comment-section :deep(mark.search-highlight) { padding-inline: 1px; border-radius: var(--radius-xs); background: color-mix(in srgb, #eab308 34%, var(--surface)); color: var(--text-primary); }
 .comment-toolbar {
   --comment-toolbar-action-size: 30px;
   --comment-toolbar-action-inset: 4px;
@@ -2753,7 +2753,7 @@ async function handleSend() {
   align-items: center;
   gap: 3px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-muted, var(--surface));
   border: 1px solid var(--border-light);
   overflow-x: auto;
@@ -2775,7 +2775,7 @@ async function handleSend() {
 
 .comment-sort-button {
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 5px 12px;
   color: var(--text-secondary);
   background: transparent;
@@ -3224,7 +3224,7 @@ async function handleSend() {
   background: var(--background-secondary);
   color: var(--text-secondary);
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
 }
 
@@ -3234,7 +3234,7 @@ async function handleSend() {
   gap: 4px;
   max-width: min(280px, 45vw);
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #fff6e8;
   color: #d87a00;
   font-size: 0.68rem;
@@ -3510,7 +3510,7 @@ async function handleSend() {
   border: 0;
   background: transparent;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 0.78rem;
   color: var(--brand-primary);
   font-weight: 600;

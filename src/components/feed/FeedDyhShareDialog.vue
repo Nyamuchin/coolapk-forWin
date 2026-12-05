@@ -77,12 +77,12 @@ watch(() => [props.isOpen, props.feedId] as const, ([open]) => { reset(); if (op
 </script>
 <style scoped>
 .dyh-share-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-.dyh-share-tabs button { flex: 1; border: 0; border-radius: 22px; padding: 10px; background: var(--surface-hover); color: var(--text-secondary); font: inherit; cursor: pointer; }
+.dyh-share-tabs button { flex: 1; border: 0; border-radius: var(--radius-pill); padding: 10px; background: var(--surface-hover); color: var(--text-secondary); font: inherit; cursor: pointer; }
 .dyh-share-tabs button.active { color: var(--brand-primary); background: var(--brand-soft); }
-.dyh-share-search { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-primary); font: inherit; }
+.dyh-share-search { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text-primary); font: inherit; }
 .dyh-share-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; }
-.dyh-share-logo { width: 36px; height: 36px; border-radius: 8px; }
-.dyh-share-submit { width: 100%; border: 0; padding: 12px; border-radius: 24px; background: var(--brand-primary); color: white; font: inherit; cursor: pointer; }
+.dyh-share-logo { width: 36px; height: 36px; border-radius: var(--radius-card); }
+.dyh-share-submit { width: 100%; border: 0; padding: 12px; border-radius: var(--radius-pill); background: var(--brand-primary); color: white; font: inherit; cursor: pointer; }
 .dyh-share-submit:disabled { opacity: .5; cursor: default; }
 .dyh-share-more, .dyh-share-error button { border: 0; background: transparent; color: var(--brand-primary); padding: 8px; font: inherit; cursor: pointer; }
 .dyh-share-error { color: var(--danger); }

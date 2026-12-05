@@ -36,7 +36,7 @@ const cardLabel = computed(() => {
   max-width: 320px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   color: var(--text-primary);
   background: var(--surface);
   text-decoration: none;
@@ -52,7 +52,7 @@ const cardLabel = computed(() => {
   width: 52px;
   height: 52px;
   flex: 0 0 52px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--border-light, var(--border));
 }

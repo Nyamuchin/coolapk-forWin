@@ -104,7 +104,7 @@ async function openLink(url: string, title = '') {
 .user-avatar { position: relative; width: 48px; height: 48px; }
 .special-follow { position: absolute; right: -1px; bottom: 0; color: #ffb300; font-size: 12px; }
 .entry-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-hover); color: var(--text-secondary); font-size: 24px; }
-.updated-users-icon { border-radius: 12px; color: var(--text-primary); }
+.updated-users-icon { border-radius: var(--radius-card); color: var(--text-primary); }
 .entity-icon { width: 48px; height: 48px; }
 .updated-user-name { width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; line-height: 20px; text-align: center; }
 </style>

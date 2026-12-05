@@ -325,7 +325,7 @@ defineExpose({ notifyShareSuccess });
   min-width: 22px;
   padding: 6px 3px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-tertiary);
   font-size: 12px;
@@ -407,7 +407,7 @@ defineExpose({ notifyShareSuccess });
 .official-detail-actions::before,
 .official-detail-actions .official-write-comment {
   border: 1px solid var(--detail-glass-edge);
-  border-radius: 32px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   background: linear-gradient(150deg, #ffffff55, transparent 50%, #ffffff10), var(--detail-glass-tint);
   -webkit-backdrop-filter: blur(22px) saturate(165%);

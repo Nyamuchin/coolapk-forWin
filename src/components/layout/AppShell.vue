@@ -695,7 +695,7 @@ onUnmounted(() => {
     height: 60px;
     padding: 6px 4px !important;
     border: 1px solid var(--border-light);
-    border-radius: 13px;
+    border-radius: var(--radius-card);
     background: var(--surface-hover);
     box-shadow: none;
     font-size: 12px;

@@ -67,7 +67,7 @@ withDefaults(
 
 .skeleton-line {
   height: 12px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   position: relative;
   overflow: hidden;
   background-color: var(--background-secondary);
