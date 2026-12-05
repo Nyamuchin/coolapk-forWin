@@ -95,17 +95,20 @@ jobs:
         shell: bash
         run: npm run version:set -- "${GITHUB_REF_NAME#v}"
 
-      - name: 构建并上传 Release
-        uses: tauri-apps/tauri-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tagName: ${{ github.ref_name }}
-          releaseName: 酷安 ${{ github.ref_name }}
-          releaseBody: |
-            适用于 Windows 10 19041 及以上（Windows 11 获得完整 Mica 材质与圆角）。
+      # productName 是中文「酷安」，Windows runner 上打包器会把它从文件名里丢掉，
+      # 产出形如 `_1.0.0_x64-setup.exe` 的包。这里构建完统一改成 ASCII 名再上传，
+      # 保证下载链接稳定可读（安装后的开始菜单仍然显示「酷安」）。
+      - name: 构建安装包
+        run: npm run tauri build -- --bundles nsis
 
-            安装包为当前用户级安装，无需管理员权限；系统需自带 Microsoft Edge WebView2 运行时。
-          releaseDraft: false
-          prerelease: false
-          args: --bundles nsis
+      - name: 重命名并上传安装包
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          $source = Get-ChildItem 'src-tauri/target/release/bundle/nsis/*.exe' | Select-Object -First 1
+          if (-not $source) { throw '没有找到 NSIS 安装包' }
+          $target = "coolapk-forWin_${version}_x64-setup.exe"
+          Rename-Item -Path $source.FullName -NewName $target
+          gh release upload $env:GITHUB_REF_NAME "src-tauri/target/release/bundle/nsis/$target" --clobber
