@@ -37,6 +37,15 @@ describe('酷安站内路由', () => {
     expect(normalizeCoolapkDeepLink('coolmarket://com.coolapk.windows.evil/messages')).toBeNull();
     expect(normalizeCoolapkDeepLink('coolmarket://user@com.coolapk.windows/messages')).toBeNull();
   });
+
+  it('coolapk 与 coolmarket 两个协议都能唤起，站外主机仍然拒绝', () => {
+    expect(normalizeCoolapkDeepLink('coolapk://com.coolapk.windows/feed/123')).toBe('/feed/123');
+    expect(normalizeCoolapkDeepLink('coolapk://com.coolapk.windows/notifications')).toBe('/notifications');
+    expect(normalizeCoolapkDeepLink('coolapk://m.coolapk.com/feed/73789197')).toBe('/feed/73789197');
+    expect(normalizeCoolapkDeepLink('coolapk://evil.example/feed/123')).toBeNull();
+    expect(normalizeCoolapkDeepLink('coolapk://com.coolapk.windows.evil/feed/123')).toBeNull();
+    expect(normalizeCoolapkDeepLink('mailto:a@b.c')).toBeNull();
+  });
   it('只把酷安动态详情链接识别为可直达动态', () => {
     expect(normalizeCoolapkFeedLink('https://www.coolapk.com/#/feed/73789197?rid=12')).toBe('/feed/73789197?rid=12');
     expect(normalizeCoolapkFeedLink('coolmarket://m.coolapk.com/feed/73789197')).toBe('/feed/73789197');

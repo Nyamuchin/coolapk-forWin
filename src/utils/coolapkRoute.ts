@@ -46,8 +46,10 @@ export function normalizeCoolapkNativeRoute(href: string): string | null {
 }
 
 const COOLAPK_HOST_RE = /^(?:www\.|m\.)?coolapk\.com$/i;
-/** 桌面端自身生成的 coolmarket 深链主机名（含旧身份，保证历史链接仍可用）。 */
+/** 桌面端自身生成的深链主机名（含旧身份，保证历史链接仍可用）。 */
 const DESKTOP_DEEP_LINK_HOSTS = new Set(['com.coolapk.windows', 'com.coolapk.desktop']);
+/** 官方 APK 注册的两个协议：coolmarket 用于站外分享，coolapk 用于应用内唤起。 */
+const DEEP_LINK_PROTOCOLS = new Set(['coolmarket:', 'coolapk:']);
 const COOLAPK_DEEP_LINK_HOST_RE = /^(?:(?:www\.|m\.)?coolapk\.com|com\.coolapk\.market)$/i;
 
 /** 识别酷安网页域名；站外地址在点击时直接交给系统浏览器。 */
@@ -77,21 +79,23 @@ function extractCoolapkPath(href: string): string | null {
   }
 }
 
-/** 将酷安网页生成的 coolmarket 深链转换为桌面端原生路由。 */
+/** 将酷安网页生成的 coolmarket / coolapk 深链转换为桌面端原生路由。 */
 export function normalizeCoolapkDeepLink(href: string): string | null {
   const raw = String(href || '').trim();
   if (!raw) return null;
 
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol === 'coolmarket:' && DESKTOP_DEEP_LINK_HOSTS.has(parsed.hostname)
+    const protocol = parsed.protocol.toLowerCase();
+    // 官方 APK 注册了两个协议：coolmarket 用于站外分享，coolapk 用于应用内唤起。
+    if (DEEP_LINK_PROTOCOLS.has(protocol) && DESKTOP_DEEP_LINK_HOSTS.has(parsed.hostname)
       && !parsed.username && !parsed.password && !parsed.port && !parsed.hash) {
       if (/^\/(notifications|messages)$/.test(parsed.pathname) || /^\/feed\/\d+$/.test(parsed.pathname)) {
         return `${parsed.pathname}${parsed.search}`;
       }
       return null;
     }
-    if (parsed.protocol.toLowerCase() !== 'coolmarket:' || !COOLAPK_DEEP_LINK_HOST_RE.test(parsed.hostname) || parsed.username || parsed.password || parsed.port) return null;
+    if (!DEEP_LINK_PROTOCOLS.has(protocol) || !COOLAPK_DEEP_LINK_HOST_RE.test(parsed.hostname) || parsed.username || parsed.password || parsed.port) return null;
     const webHost = COOLAPK_HOST_RE.test(parsed.hostname) ? parsed.hostname : 'www.coolapk.com';
     return normalizeCoolapkRoute(`https://${webHost}${parsed.pathname}${parsed.search}${parsed.hash}`);
   } catch {
