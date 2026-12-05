@@ -6,6 +6,7 @@
       </svg>
     </button>
     <button
+      ref="maximizeButton"
       type="button"
       class="window-control-button"
       :aria-label="isMaximized ? '还原' : '最大化'"
@@ -28,12 +29,66 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+import { invoke, isTauri } from '@tauri-apps/api/core';
+
 defineProps<{ isMaximized: boolean }>();
 defineEmits<{
   minimize: [];
   'toggle-maximize': [];
   close: [];
 }>();
+
+// Win11 的 Snap 面板只在系统把鼠标判成「悬停在最大化按钮」时才弹出。
+// 无边框窗口没有系统按钮，只能把自绘按钮的位置报给后端，由 WM_NCHITTEST
+// 子类化钩子把该区域改判成 HTMAXBUTTON。坐标用 CSS 逻辑像素，DPI 换算在 Rust 侧做。
+const maximizeButton = ref<HTMLElement | null>(null);
+const nativeRuntime = isTauri();
+let frame = 0;
+let observer: ResizeObserver | null = null;
+
+function reportRect() {
+  if (!nativeRuntime) return;
+  const element = maximizeButton.value;
+  if (!element) return;
+  const rect = element.getBoundingClientRect();
+  const visible = rect.width > 0 && rect.height > 0;
+  void invoke('set_snap_button_rect', {
+    x: visible ? Math.round(rect.left) : 0,
+    y: visible ? Math.round(rect.top) : 0,
+    width: visible ? Math.round(rect.width) : 0,
+    height: visible ? Math.round(rect.height) : 0,
+  }).catch(() => undefined);
+}
+
+function schedule() {
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    reportRect();
+  });
+}
+
+onMounted(() => {
+  reportRect();
+  window.addEventListener('resize', schedule);
+  if (typeof ResizeObserver !== 'undefined' && maximizeButton.value) {
+    observer = new ResizeObserver(schedule);
+    observer.observe(maximizeButton.value);
+  }
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', schedule);
+  observer?.disconnect();
+  observer = null;
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0;
+  // 全屏时整组按钮会 v-if 消失，必须主动清空命中区，否则那片区域仍是 HTMAXBUTTON。
+  if (nativeRuntime) {
+    void invoke('set_snap_button_rect', { x: 0, y: 0, width: 0, height: 0 }).catch(() => undefined);
+  }
+});
 </script>
 
 <style scoped>

@@ -6,6 +6,8 @@ pub mod diagnostics;
 mod performance_diagnostics;
 pub mod download_manager;
 mod windows_tile;
+#[cfg(windows)]
+mod windows_appearance;
 mod system_theme;
 
 use coolapk::client::CoolapkClient;
@@ -594,6 +596,34 @@ fn set_close_to_tray(enabled: bool) {
     CLOSE_TO_TRAY.store(enabled, Ordering::SeqCst);
 }
 
+/// 启动时预判深浅色，用于在首帧前决定 Mica 材质与 WebView 底色。
+/// 只读 `settings.json` 的进程内缓存，读不到就跟随系统。
+#[cfg(windows)]
+fn startup_theme_is_dark(app: &tauri::AppHandle) -> bool {
+    use tauri_plugin_store::StoreExt;
+    let theme = app
+        .store("settings.json")
+        .ok()
+        .and_then(|store| store.get("theme"))
+        .and_then(|value| value.as_str().map(str::to_owned));
+    match theme.as_deref() {
+        Some("dark") => true,
+        Some("light") => false,
+        _ => windows_appearance::system_is_dark(),
+    }
+}
+
+/// 前端把自绘最大化按钮的位置同步过来，Win11 才能在该区域弹出 Snap 面板。
+#[tauri::command]
+fn set_snap_button_rect(app: tauri::AppHandle, x: i32, y: i32, width: i32, height: i32) {
+    #[cfg(windows)]
+    if let Some(window) = app.get_webview_window("main") {
+        windows_appearance::set_snap_button_rect(&window, x, y, width, height);
+    }
+    #[cfg(not(windows))]
+    let _ = (app, x, y, width, height);
+}
+
 #[tauri::command]
 fn set_window_theme(app: tauri::AppHandle, theme: Option<String>) -> Result<(), String> {
     if let Some(w) = app.get_webview_window("main") {
@@ -603,6 +633,10 @@ fn set_window_theme(app: tauri::AppHandle, theme: Option<String>) -> Result<(), 
             _ => None,
         };
         w.set_theme(tauri_theme).map_err(|e| e.to_string())?;
+        // 无边框窗口没有系统标题栏，但系统绘制的边框、圆角与阴影仍跟随
+        // `DWMWA_USE_IMMERSIVE_DARK_MODE`；不一起切换会留下一条浅色边。
+        #[cfg(windows)]
+        windows_appearance::set_dark_titlebar(&w, theme.as_deref() == Some("dark"));
     }
     Ok(())
 }
@@ -1018,9 +1052,6 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_store::Builder::default().build());
 
-    #[cfg(mobile)]
-    let builder = builder.plugin(tauri_plugin_geolocation::init());
-
     #[cfg(desktop)]
     let builder = builder
         // 单实例插件必须先注册，才能把外部 deep link 转发到已运行的实例。
@@ -1105,6 +1136,21 @@ pub fn run() {
         .manage(agent_bridge::AgentBridgeRuntime::default())
         .setup(|app| {
             diagnostics::begin_session(app.handle());
+            // 无边框窗口的 Mica 材质与 Snap Layouts 命中区都在这里挂载：
+            // 材质要在窗口首次显示前设置，否则会先闪一帧纯色。
+            #[cfg(windows)]
+            {
+                if let Some(window) = app.get_webview_window("main") {
+                    // 启动时按启动状态文件里的主题预判，避免先白后黑。
+                    let dark = startup_theme_is_dark(app.handle());
+                    // 材质不可用（Win10）或 WebView 尚未绘制时，先铺一层与主题一致的底色，
+                    // 否则会先闪一帧白。
+                    let _ = window.set_background_color(Some(windows_appearance::window_background(dark)));
+                    let backdrop = windows_appearance::apply_backdrop(&window, dark);
+                    log::info!("窗口材质：{backdrop}");
+                    windows_appearance::install_snap_hook(&window);
+                }
+            }
             #[cfg(target_os = "linux")]
             system_theme::monitor(app.handle().clone());
             #[cfg(any(target_os = "windows", target_os = "linux"))]
@@ -1601,6 +1647,7 @@ pub fn run() {
             get_platform_info,
             set_close_to_tray,
             set_window_theme,
+            set_snap_button_rect,
             set_window_background_color,
             system_theme::get_linux_system_theme,
             set_android_system_bar_theme,
