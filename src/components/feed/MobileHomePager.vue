@@ -58,10 +58,24 @@ const viewport = ref<HTMLElement | null>(null), track = ref<HTMLElement | null>(
 const tabBar = ref<{ setSwipeProgress?: (position: number) => void } | null>(null);
 const previewRange = ref<[number, number]>([0, 0]);
 let position = 0, width = 1, moveFrame = 0, pendingPosition = 0;
+function viewportWidth() {
+  // getBoundingClientRect 给的是小数（flex 分配后常见 1015.40625），
+  // clientWidth 会被取整，用它算位移会在换栏目时累积误差，所以优先用小数宽度。
+  return viewport.value?.getBoundingClientRect().width || viewport.value?.clientWidth || width || 1;
+}
 function setPosition(value: number) {
   position = value;
-  // 与栏目 left 使用同一百分比基准，轨道随宽度变化同步对齐，不等待 JS 测量。
-  if (track.value) track.value.style.transform = `translate3d(${-value * 100}%,0,0)`;
+  // 位移必须落在整数像素上：视口宽度由 flex 算出，常见 1015.40625 这种小数，
+  // 用 -100% 会得到小数位移；而轨道带 will-change: transform 已是独立合成层，
+  // 合成器按小数偏移采样会把整层文字与图片重采样一遍，表现为动态流整体发虚
+  // （侧栏、右栏不在该层里，所以只有中间发糊）。
+  // 桌面端栏目是整页切换，吸附到整数像素不会看到位置跳动；移动端拖动时按 1/8 像素取整，
+  // 既保留跟手精度，又避免持续重采样。
+  if (track.value) {
+    const offset = -value * viewportWidth();
+    const snapped = props.mobile ? Math.round(offset * 8) / 8 : Math.round(offset);
+    track.value.style.transform = `translate3d(${snapped}px,0,0)`;
+  }
   if (props.mobile) tabBar.value?.setSwipeProgress?.(value);
 }
 function flushMove() {

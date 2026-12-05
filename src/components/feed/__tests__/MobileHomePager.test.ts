@@ -141,18 +141,22 @@ describe('移动首页一体滑动', () => {
     const track = w.get<HTMLElement>('.pager-track').element;
     const viewport = w.get('.pager-viewport').element;
     const before = track.style.transform;
-    expect(before).toContain('-100%');
+    // 位移按整数像素下发（视口宽 360 → 第二个栏目是 -360px）。
+    // 早先用 -100% 会把 flex 算出的小数宽度带进合成层，整层被重采样后发虚。
+    expect(before).toContain('-360px');
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(480);
     notifyResize(); notifyResize();
     await flushPromises();
     expect(track.style.transform).toBe(before);
     expect(frames.size).toBe(1);
     finish(); await flushPromises();
-    expect(track.style.transform).toBe(before);
+    // 视口变宽后栏目仍停在第二页，但像素位移要跟着新宽度重算。
+    expect(track.style.transform).toBe('translate3d(-480px,0,0)');
     pointer(viewport, 'pointerdown', 300);
     pointer(window, 'pointermove', 180);
     tick(); await flushPromises();
-    expect(track.style.transform).toContain('-125%');
+    // 拖动 120px / 视口 480px = 0.25 页，落在 -600px。
+    expect(track.style.transform).toContain('-600px');
     pointer(window, 'pointercancel', 180);
     finish(); await flushPromises();
     notifyResize();
@@ -193,7 +197,8 @@ describe('移动首页一体滑动', () => {
   it('拖动中同时移动页面与指示条，松手完成相邻切页', async () => {
     const w = await render(), viewport = w.find('.pager-viewport').element;
     pointer(viewport, 'pointerdown', 300); now = 100; pointer(window, 'pointermove', 156); tick(); await flushPromises();
-    expect(Number.parseFloat(w.get<HTMLElement>('.pager-track').element.style.transform.split('translate3d(')[1]!)).toBeCloseTo(-140);
+    // 轨道用像素位移：起始页 1、拖动 144px（视口 360）→ 1.4 页 → -504px。
+    expect(Number.parseFloat(w.get<HTMLElement>('.pager-track').element.style.transform.split('translate3d(')[1]!)).toBeCloseTo(-504);
     expect(progress).toHaveBeenLastCalledWith(1.4);
     pointer(window, 'pointerup', 156); finish(); await flushPromises();
     expect(w.findComponent({ name: 'FeedTabs' }).props('activeKey')).toBe('hot'); w.unmount();

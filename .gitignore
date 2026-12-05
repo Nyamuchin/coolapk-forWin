@@ -48,3 +48,5 @@ coolapk_all_decompiled/
 .run-out.txt
 .run-err.txt
 .build-err.txt
+
+.cmp-*.png
