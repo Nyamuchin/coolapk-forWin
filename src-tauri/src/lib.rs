@@ -76,6 +76,9 @@ use diagnostics::{get_diagnostic_logs, get_diagnostic_logs_tail, clear_diagnosti
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use tauri::Manager;
+// 托盘菜单要把动作转成前端事件，需要 Emitter trait 提供的 emit_to。
+#[cfg(desktop)]
+use tauri::Emitter;
 #[cfg(desktop)]
 use tauri::WindowEvent;
 
@@ -1331,25 +1334,63 @@ pub fn run() {
 
             #[cfg(desktop)]
             {
-            // 系统托盘图标：常驻后台、快捷恢复窗口与退出
-            // Linux 托盘库由运行环境动态加载；缺失时仍要让主窗口正常启动。
-            #[cfg(target_os = "linux")]
-            let tray_available = ["libayatana-appindicator3.so.1", "libappindicator3.so.1", "libayatana-appindicator3.so", "libappindicator3.so"].iter().any(|name| unsafe { libloading::Library::new(*name).is_ok() });
-            #[cfg(not(target_os = "linux"))]
-            let tray_available = true;
-            if !tray_available { log::warn!("runtime.tray_unavailable: 未找到可加载的 AppIndicator 库，跳过托盘初始化"); }
-            if let Some(icon) = app.default_window_icon().cloned().filter(|_| tray_available) {
-                use tauri::menu::{Menu, MenuItem};
-                use tauri::tray::TrayIconBuilder;
+            // 系统托盘图标：常驻后台、快捷恢复窗口与退出。
+            if let Some(icon) = app.default_window_icon().cloned() {
+                use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+                use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder};
 
+                // 托盘菜单对齐 Windows 桌面应用的惯例：高频动作（发动态、搜索）在上，
+                // 窗口控制居中，退出单独一组并加分隔线，避免误点退出。
+                let publish = MenuItem::with_id(app, "publish", "发动态", true, None::<&str>)?;
+                let search = MenuItem::with_id(app, "search", "搜索", true, None::<&str>)?;
+                let notifications =
+                    MenuItem::with_id(app, "notifications", "通知", true, None::<&str>)?;
+                let messages = MenuItem::with_id(app, "messages", "私信", true, None::<&str>)?;
+                let favorites = MenuItem::with_id(app, "favorites", "收藏", true, None::<&str>)?;
                 let show = MenuItem::with_id(app, "show", "显示主窗口", true, None::<&str>)?;
                 let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
-                let menu = Menu::with_items(app, &[&show, &quit])?;
+                let separator = PredefinedMenuItem::separator(app)?;
+                let menu = Menu::with_items(
+                    app,
+                    &[
+                        &publish,
+                        &search,
+                        &notifications,
+                        &messages,
+                        &favorites,
+                        &separator,
+                        &show,
+                        &quit,
+                    ],
+                )?;
 
                 let tray_builder = TrayIconBuilder::with_id("main-tray")
                     .icon(icon)
+                    // 托盘提示文字与任务栏一致，便于在多窗口任务栏里辨认。
+                    .tooltip("酷安")
                     .menu(&menu)
                     .on_menu_event(|app, event| match event.id.as_ref() {
+                        // 菜单项先还原窗口再切页，避免在最小化状态下只改路由却看不见。
+                        "publish" => {
+                            show_main_window(app);
+                            let _ = app.emit_to("main", "tray:navigate", "publish");
+                        }
+                        "search" => {
+                            show_main_window(app);
+                            let _ = app.emit_to("main", "tray:navigate", "search");
+                        }
+                        "notifications" => {
+                            show_main_window(app);
+                            let _ = app.emit_to("main", "tray:navigate", "/notifications");
+                        }
+                        "messages" => {
+                            show_main_window(app);
+                            let _ = app.emit_to("main", "tray:navigate", "/messages");
+                        }
+                        "favorites" => {
+                            show_main_window(app);
+                            let _ = app.emit_to("main", "tray:navigate", "/favorites");
+                        }
                         "show" => {
                             show_main_window(app);
                         }
@@ -1359,13 +1400,10 @@ pub fn run() {
                             app.exit(0)
                         }
                         _ => {}
-                    });
-
-                #[cfg(any(target_os = "windows", target_os = "macos"))]
-                let tray_builder = tray_builder
+                    })
+                    // 左键单击直接恢复窗口，右键才弹菜单 —— 与 Windows 平台惯例一致。
                     .show_menu_on_left_click(false)
                     .on_tray_icon_event(|tray, event| {
-                        use tauri::tray::{MouseButton, MouseButtonState};
                         if let tauri::tray::TrayIconEvent::Click {
                             button: MouseButton::Left,
                             button_state: MouseButtonState::Up,
@@ -1377,8 +1415,8 @@ pub fn run() {
                         }
                     });
 
-                // Linux 保留托盘实现的默认左键菜单行为，避免菜单弹出与窗口恢复同时触发。
                 let _tray = tray_builder.build(app)?;
+                log::info!("托盘图标已创建：左键还原窗口，右键打开菜单");
             }
             }
 

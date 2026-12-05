@@ -45,3 +45,6 @@ coolapk_all_decompiled/
 .shot-*.png
 .build-out.txt
 .build-err.txt
+.run-out.txt
+.run-err.txt
+.build-err.txt

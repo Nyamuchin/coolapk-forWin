@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import { getCurrent, onOpenUrl } from '@tauri-apps/plugin-deep-link';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './styles/index.css';
 import App from './App.vue';
@@ -10,6 +11,7 @@ import { initializeAndroidSafeArea } from './utils/androidSafeArea';
 import { router } from './router';
 import { CoolapkTauriAPI } from './api/coolapk';
 import { isWebBuild } from './api/runtime';
+import { useAppStore } from './stores/app';
 import { useSettingsStore } from './stores/settings';
 import { setupGlobalAlertProxy } from './utils/toast';
 import { normalizeCoolapkDeepLink } from './utils/coolapkRoute';
@@ -34,6 +36,7 @@ const pinia = createPinia();
 app.use(pinia);
 const settingsStore = useSettingsStore(pinia);
 let unregisterDeepLink: (() => void) | null = null;
+let unregisterTrayAction: (() => void) | null = null;
 
 // 在捕获阶段统一处理富文本、编辑器和表情面板中不冒泡的图片错误。
 document.addEventListener('error', createEmojiImageFallback(url => CoolapkTauriAPI.getImageDataUrl(url, {
@@ -153,6 +156,35 @@ async function setupDeepLinkHandling() {
   }
 }
 
+/**
+ * 托盘菜单里的快捷项。
+ *
+ * 原生侧先把窗口还原再发事件，所以这里只负责切页或打开浮层；
+ * 事件名与 `src-tauri/src/lib.rs` 里的托盘菜单 id 保持一致。
+ */
+async function setupTrayActions() {
+  if (!isTauri()) return;
+  try {
+    unregisterTrayAction = await listen<string>('tray:navigate', async (event) => {
+      const action = String(event.payload || '');
+      if (!action) return;
+      if (action === 'publish') {
+        useAppStore(pinia).openPublish();
+        return;
+      }
+      if (action === 'search') {
+        useAppStore(pinia).openSearch();
+        return;
+      }
+      if (!action.startsWith('/')) return;
+      await router.isReady();
+      if (router.resolve(action).matched.length) await router.push(action);
+    });
+  } catch (error) {
+    console.warn('初始化托盘菜单动作失败:', error);
+  }
+}
+
 async function prepareWebImageRequests() {
   if (!isWebBuild || !navigator.serviceWorker) return;
   const workers = navigator.serviceWorker;
@@ -213,6 +245,7 @@ async function bootstrap() {
   settingsStore.applyAppearance();
   await applyWindowBackdrop();
   await setupDeepLinkHandling();
+  await setupTrayActions();
   logDiagnostic('info', 'app', 'ready');
   const readyAt = Date.now();
   window.setInterval(() => {

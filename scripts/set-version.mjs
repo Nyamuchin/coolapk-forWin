@@ -49,12 +49,12 @@ update('package-lock.json', (text) => {
 update('src-tauri/tauri.conf.json', (text) => {
   const config = JSON.parse(text);
   config.version = version;
-  config.bundle.android = { ...config.bundle.android, versionCode: parsed.code };
-  const stage = parsed.beta ?? 999;
-  // Apple build versions use three numeric components; reserve the final stage above every beta.
-  const appleBuild = `${parsed.major * 100 + parsed.minor}.${parsed.patch * 10 + Math.floor(stage / 100)}.${stage % 100}`;
-  config.bundle.iOS = { ...config.bundle.iOS, bundleVersion: appleBuild };
-  config.bundle.macOS = { ...config.bundle.macOS, bundleVersion: appleBuild };
+  // 本客户端只发布 Windows 安装包，不再写入 Android / iOS / macOS 的构建号字段。
+  if (config.bundle) {
+    delete config.bundle.android;
+    delete config.bundle.iOS;
+    delete config.bundle.macOS;
+  }
   return JSON.stringify(config, null, 2) + '\n';
 });
 update('src-tauri/Cargo.toml', (text) => text.replace(/(^version\s*=\s*")[^"]+(")/m, `$1${version}$2`));
