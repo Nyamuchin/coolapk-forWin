@@ -1028,8 +1028,6 @@ pub fn run() {
             // 重复启动时聚焦已有实例的主窗口；深链事件由插件转发给前端。
             show_main_window(app);
         }))
-        // 解锁 WKWebView 对 rAF 的半刷新率钳制（144Hz 屏 72→144），失败时仅告警降级
-        .plugin(tauri_plugin_macos_fps::init())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
@@ -1107,8 +1105,6 @@ pub fn run() {
         .manage(agent_bridge::AgentBridgeRuntime::default())
         .setup(|app| {
             diagnostics::begin_session(app.handle());
-            #[cfg(target_os = "android")]
-            coolapk::android_notifications::initialize_inline_replies(app.state::<AppState>().client.clone());
             #[cfg(target_os = "linux")]
             system_theme::monitor(app.handle().clone());
             #[cfg(any(target_os = "windows", target_os = "linux"))]
@@ -1749,7 +1745,6 @@ pub fn run() {
             apk_download_partial_exists,
             open_apk_download_directory,
             install_apk_download,
-            coolapk::android_notifications::configure_android_background_notifications,
             get_hot_topics,
             get_picture_list,
             get_update_list,

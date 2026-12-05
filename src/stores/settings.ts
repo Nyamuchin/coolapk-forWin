@@ -225,7 +225,6 @@ const defaultSettings: AppSettings = {
   notifyPm: true,
   likeNotificationMuteUntil: 0,
   desktopNotifications: false,
-  androidBackgroundNotifications: false,
   notificationSound: true,
   notificationPollInterval: 1,
   externalLinkMode: 'internal',
@@ -400,7 +399,6 @@ export function normalizeSettings(value: unknown): AppSettings {
   result.notifyPm = readBoolean(source.notifyPm, result.notifyPm);
   result.likeNotificationMuteUntil = normalizeLikeNotificationMuteUntil(source.likeNotificationMuteUntil);
   result.desktopNotifications = readBoolean(source.desktopNotifications, result.desktopNotifications);
-  result.androidBackgroundNotifications = readBoolean(source.androidBackgroundNotifications, result.androidBackgroundNotifications);
   result.notificationSound = readBoolean(source.notificationSound, result.notificationSound);
   result.notificationPollInterval = [1, 5, 10, 30].includes(Number(source.notificationPollInterval)) ? Number(source.notificationPollInterval) : result.notificationPollInterval;
   // 关键词屏蔽限制单条长度与总数，防止异常数据无限增长拖慢时间线过滤。

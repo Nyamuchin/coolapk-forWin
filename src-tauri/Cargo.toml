@@ -1,7 +1,7 @@
 [package]
 name = "coolapk_desktop"
 version = "1.50.0"
-description = "基于 Tauri 2、Vue 3 和 Rust 的非官方酷安桌面客户端"
+description = "基于 Tauri 2、Vue 3 和 Rust 的非官方酷安 Windows 客户端"
 authors = ["coolapk-desktop"]
 edition = "2024"
 default-run = "coolapk_desktop"
@@ -23,12 +23,13 @@ tauri-build = { version = "2", features = [], optional = true }
 [dependencies]
 # 酷安接口层：零 Tauri 依赖，可被无头工具与其他前端复用。
 coolapk-core = { path = "../crates/coolapk-core" }
-tauri = { version = "2", features = [], optional = true }
+tauri = { version = "2", features = ["tray-icon"], optional = true }
 tauri-plugin-dialog = { version = "2", optional = true }
 tauri-plugin-notification = { version = "2", optional = true }
 tauri-plugin-deep-link = { version = "2.4.10", optional = true }
-tauri-plugin-http = { version = "2", optional = true }
 tauri-plugin-store = { version = "2", optional = true }
+tauri-plugin-autostart = { version = "2", optional = true }
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"], optional = true }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 flate2 = "1"
@@ -38,7 +39,7 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "coo
 tokio = { version = "1.36", features = ["full"] }
 futures-util = "0.3"
 bcrypt = "0.15"
-# 本地 Agent 接口的 HTTP 层：仅用于回环/UDS 上的极小子集，不参与酷安请求链路。
+# 本地 Agent 接口的 HTTP 层：仅用于回环地址上的极小子集，不参与酷安请求链路。
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
 md-5 = "0.10"
 base64 = "0.22"
@@ -56,64 +57,24 @@ tauri-plugin-opener = { version = "2", optional = true }
 # 磁贴正文按字形簇（grapheme cluster）截断，避免把 ZWJ 组合 emoji 从中间切开。
 # 本就在依赖树中（tauri 间接引入），不增加新 crate。
 unicode-segmentation = { version = "1.13", optional = true }
-
-[dev-dependencies]
-# 用 Router::oneshot 直接打桩调用，无需启动真实应用实例。
-tower = { version = "0.5", features = ["util"] }
-
-[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri = { version = "2", features = ["tray-icon"], optional = true }
-tauri-plugin-autostart = { version = "2", optional = true }
-tauri-plugin-single-instance = { version = "2", features = ["deep-link"], optional = true }
-tauri-plugin-stronghold = { version = "2", optional = true }
-notify-rust = { version = "4.18", optional = true }
-# 关闭 WKWebView 对 requestAnimationFrame 的半刷新率钳制（144Hz 屏上 rAF 被限到 72），
-# 通过 WebKit 私有 _features API 切换 PreferPageRenderingUpdatesNear60FPSEnabled；非 macOS 为 no-op
-tauri-plugin-macos-fps = { version = "0.1", optional = true }
-
-[target.'cfg(windows)'.dependencies]
+# Windows 平台能力：注册表、WebView2 Cookie、磁贴/Toast 通知、AppX 包身份。
 winreg = { version = "0.55", optional = true }
 webview2-com = { version = "0.38.2", optional = true }
 windows = { version = "0.61", features = ["Data_Xml_Dom", "UI_Notifications", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_System_Com", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_UI_Controls_Dialogs"], optional = true }
 
-[target.'cfg(unix)'.dependencies]
-libc = { version = "0.2", optional = true }
-
-[target.'cfg(target_os = "android")'.dependencies]
-jni = { version = "0.21", optional = true }
-
-[target.'cfg(target_os = "ios")'.dependencies]
-objc2 = { version = "0.6", optional = true }
-block2 = { version = "0.6", optional = true }
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSHTTPCookie", "NSException", "NSObjCRuntime"], optional = true }
-
-# Apple 平台改用系统信任库校验 TLS（iOS/macOS 经 Security.framework），
-# 使 Rust 客户端与 WKWebView 对系统根证书（含本机 MITM 代理、企业 CA）的信任决策一致。
-# rustls 必须关闭默认特性：默认会启用 aws-lc-rs，既引入重型 C 依赖，
-# 又会与 reqwest 已启用的 ring 形成多 provider 冲突导致 ClientConfig::builder() panic。
-[target.'cfg(target_vendor = "apple")'.dependencies]
-rustls = { version = "0.23", default-features = false }
-rustls-platform-verifier = "0.7"
-
-[target.'cfg(target_os = "linux")'.dependencies]
-libloading = { version = "0.7", optional = true }
-zbus = { version = "5.18", optional = true }
-
-[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
-tauri-plugin-geolocation = { version = "=2.3.2", optional = true }
+[dev-dependencies]
+# 用 Router::oneshot 直接打桩调用，无需启动真实应用实例。
+tower = { version = "0.5", features = ["util"] }
 
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["native", "tauri/custom-protocol"]
 native = [
     "dep:tauri-build", "dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-plugin-notification",
-    "dep:tauri-plugin-deep-link", "dep:tauri-plugin-http", "dep:tauri-plugin-store", "dep:semver",
+    "dep:tauri-plugin-deep-link", "dep:tauri-plugin-store", "dep:semver",
     "dep:tracing", "dep:opener", "dep:tauri-plugin-log", "dep:tauri-plugin-fs",
-    "dep:tauri-plugin-opener", "dep:unicode-segmentation", "dep:tauri-plugin-autostart", "dep:tauri-plugin-single-instance",
-    "dep:tauri-plugin-stronghold", "dep:notify-rust", "dep:tauri-plugin-macos-fps", "dep:winreg",
-    "dep:webview2-com", "dep:windows", "dep:libc", "dep:jni",
-    "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:libloading",
-    "dep:zbus", "dep:tauri-plugin-geolocation",
+    "dep:tauri-plugin-opener", "dep:unicode-segmentation", "dep:tauri-plugin-autostart",
+    "dep:tauri-plugin-single-instance", "dep:winreg", "dep:webview2-com", "dep:windows",
 ]
 
 [profile.release]

@@ -228,7 +228,6 @@ export interface AppSettings {
   notifyPm: boolean;
   likeNotificationMuteUntil: number;
   desktopNotifications: boolean;
-  androidBackgroundNotifications: boolean;
   notificationSound: boolean;
   notificationPollInterval: number;
   externalLinkMode: ExternalLinkMode;

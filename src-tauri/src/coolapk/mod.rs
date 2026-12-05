@@ -19,7 +19,6 @@ pub mod apk_download {
     pub use coolapk_core::apk_download::*;
 }
 
-pub mod android_notifications;
 pub mod commands;
 #[cfg(windows)]
 mod equipment_cookie_windows;

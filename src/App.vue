@@ -216,9 +216,6 @@ import {
 import { renderReleaseMarkdown } from './utils/markdown';
 import { handleAnchorClick } from './utils/anchorClick';
 import { desktopNotify } from './utils/desktopNotify';
-import { showToast } from './utils/toast';
-import { setupAndroidBackgroundNotifications } from './utils/androidBackgroundNotifications';
-import { useNotificationStore } from './stores/notifications';
 import { registerGlobalHotkeys } from './utils/hotkeys';
 import { CoolapkTauriAPI } from './api/coolapk';
 import { clearResourceCache } from './utils/resourceCache';
@@ -859,38 +856,11 @@ async function restorePendingUpdate(): Promise<boolean> {
 }
 
 const handleCheckForUpdate = () => void checkForUpdate(true);
-let unregisterAndroidBackground: (() => void) | null = null;
-let unregisterAndroidCounts: (() => void) | null = null;
-// 后台计数事件由 Rust 侧轮询发出，payload 不携带账号信息：
-// 注册时快照当前 uid，回调里校验；切号后旧监听丢弃事件，由 uid watcher 重新注册。
-let androidCountsUidSnapshot = '';
-async function registerAndroidCountsListener() {
-  if (unregisterAndroidCounts) {
-    unregisterAndroidCounts();
-    unregisterAndroidCounts = null;
-  }
-  if (isWebBuild || !/android/i.test(navigator.userAgent)) return;
-  androidCountsUidSnapshot = String(authStore.user?.uid || '');
-  if (!androidCountsUidSnapshot) return;
-  unregisterAndroidCounts = await listen('android-background-notification-count', event => {
-    if (String(authStore.user?.uid || '') !== androidCountsUidSnapshot) return;
-    useNotificationStore().applyServerResponse(event.payload);
-  });
-}
-watch(() => String(authStore.user?.uid || ''), () => { void registerAndroidCountsListener(); });
-let unregisterAndroidError: (() => void) | null = null;
 let unregisterAgentBridgeConfirm: (() => void) | null = null;
 
 onMounted(() => {
   if (!isWebBuild) void downloadStore.initialize();
   authStore.initAuth();
-  unregisterAndroidBackground = setupAndroidBackgroundNotifications(() => settingsStore.settings, () => String(authStore.user?.uid || ''));
-  if (!isWebBuild && /android/i.test(navigator.userAgent)) {
-    void registerAndroidCountsListener();
-    void listen<string>('android-background-notification-error', event => {
-      showToast(event.payload, 'info', 6000);
-    }).then(unlisten => { unregisterAndroidError = unlisten; });
-  }
   // Agent 写操作确认：只在本机 MCP 客户端请求时触发，未开启接口时不会收到事件。
   if (!isWebBuild) void registerAgentBridgeConfirm().then(unlisten => { unregisterAgentBridgeConfirm = unlisten; });
   unregisterViewport = setupViewportHeight();
@@ -953,9 +923,6 @@ onUnmounted(() => {
     window.clearTimeout(preloadPublishTimer);
     preloadPublishTimer = null;
   }
-  unregisterAndroidBackground?.();
-  unregisterAndroidCounts?.();
-  unregisterAndroidError?.();
   unregisterAgentBridgeConfirm?.();
   window.removeEventListener('check-for-update', handleCheckForUpdate);
   window.removeEventListener('coolapk:install-update', handleDownloadCenterInstall);
