@@ -1,6 +1,6 @@
 [package]
 name = "coolapk-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "酷安 API 客户端核心层（零 Tauri 依赖）"
 authors = ["coolapk-desktop"]
 edition = "2024"
